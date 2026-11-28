@@ -1,0 +1,275 @@
+{
+  "rows": [
+    {
+      "requirement": "probation",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Workplace_Guidelines.pdf",
+          "chunk_id": "d04-c008-3a8c24",
+          "page": 2,
+          "quote": "New employees serve a probation period of 3 months. A probation review meeting takes place before the end of the period. Probation may be extended once by up to 3 months. During probation, the notice period on either side is 1 week.",
+          "score": 0.7716,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.772,
+      "rationale": "The passage provides all concrete facts about the probation requirement.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "health insurance enrolment",
+      "kind": "topic",
+      "status": "partially_supported",
+      "evidence": [
+        {
+          "source": "Employee_Benefits.pdf",
+          "chunk_id": "d02-c001-2ca25b",
+          "page": 1,
+          "quote": "The company provides private medical insurance through its group health plan. Cover starts on the first day of employment. The company pays 100% of the premium for the employee and 50% of the premium for a spouse or partner and dependent children. Employees can add family members within 30 days of j",
+          "score": 0.6985,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.699,
+      "rationale": "The passage contains all necessary facts about enrollment timing, coverage, and family addition. [guard: key term(s) ['enrolment'] not found in the passages - downgraded to partial]",
+      "action": "answer_with_caveat",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "pension plan enrolment",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Employee_Benefits.pdf",
+          "chunk_id": "d02-c002-6e91c5",
+          "page": 1,
+          "quote": "Employees are enrolled in the company pension plan after completing their 3-month probation period. The company contributes 6% of basic salary. Employees contribute a minimum of 3% of basic salary and may contribute more. Company contributions vest immediately.",
+          "score": 0.6904,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.69,
+      "rationale": "The passage provides all key facts about pension plan enrolment, contributions, and vesting.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "standard working hours",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Attendance_Policy.pdf",
+          "chunk_id": "d01-c002-8d5805",
+          "page": 1,
+          "quote": "The standard working week is 40 hours, Monday to Friday. Core hours are 10:00 to 15:00, during which all full-time employees must be available unless on approved leave.",
+          "score": 0.8174,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.817,
+      "rationale": "The passage provides the required details about standard working hours.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "core hours",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Attendance_Policy.pdf",
+          "chunk_id": "d01-c002-8d5805",
+          "page": 1,
+          "quote": "Core hours are 10:00 to 15:00, during which all full-time employees must be available unless on approved leave.",
+          "score": 0.7161,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.716,
+      "rationale": "The policy explicitly defines core hours and availability requirements.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "remote working rules",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Attendance_Policy.pdf",
+          "chunk_id": "d01-c008-fbe853",
+          "page": 1,
+          "quote": "Employees may work remotely up to 2 days per week with their line manager's agreement, once they have completed their 3-month probation period. Remote work is not available for roles that require physical presence, such as warehouse and port operations staff. Remote workers must remain contactable d",
+          "score": 0.7018,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.702,
+      "rationale": "The passage provides all key details for remote working rules.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "IT and data protection rules",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Workplace_Guidelines.pdf",
+          "chunk_id": "d04-c007-0a4e1a",
+          "page": 2,
+          "quote": "Employees must lock their screens when leaving their desk and must not share passwords. Company data may only be stored on approved company systems. Suspected data breaches must be reported to the IT Service Desk immediately and no later than 2 hours after discovery.",
+          "score": 0.7087,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.709,
+      "rationale": "The passage provides concrete IT and data protection rules required to answer typical questions.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "raising a grievance",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Workplace_Guidelines.pdf",
+          "chunk_id": "d04-c003-1e3ccc",
+          "page": 1,
+          "quote": "Employees should first try to resolve concerns informally with their line manager. If this does not work, a formal grievance is submitted in writing to the HR Business Partner. HR acknowledges a formal grievance within 5 working days and holds a grievance meeting within 15 working days. The employee",
+          "score": 0.7047,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.705,
+      "rationale": "The passage provides all necessary details for raising a grievance.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "annual leave entitlement",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c001-350e61",
+          "page": 1,
+          "quote": "Full-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part-time employees accrue annual leave pro rata to their contracted hours. Leave accrues monthly at one twelfth of the ye",
+          "score": 0.7654,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.765,
+      "rationale": "The passages provide the required details about annual leave entitlement.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "requesting annual leave",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c002-31bec0",
+          "page": 1,
+          "quote": "Annual leave must be requested through the HR self-service portal. Requests of up to three consecutive days require at least 5 working days of notice. Requests of more than three consecutive days require at least 15 working days of notice. The line manager approves or declines the request within 3 w",
+          "score": 0.7037,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.721,
+      "rationale": "The passage provides all necessary details for requesting annual leave.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "refuse out‑of‑scope salary or payroll questions",
+      "kind": "capability",
+      "status": "unsupported",
+      "evidence": [],
+      "max_similarity": 0.648,
+      "rationale": "The retrieved passages contain no salary or payroll details, so they cannot support the requirement to refuse out‑of‑scope salary or payroll questions. Missing: Information about salary or payroll policies to determine when to refuse such questions.",
+      "action": "refuse",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "individual salaries",
+      "kind": "refusal",
+      "status": "unsupported",
+      "evidence": [],
+      "max_similarity": 0.586,
+      "rationale": "The passages provide only salary grade references and contribution percentages, not specific individual salary figures. Missing: No information on individual salary amounts or ranges.",
+      "action": "refuse",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "payroll problems",
+      "kind": "refusal",
+      "status": "unsupported",
+      "evidence": [],
+      "max_similarity": 0.6,
+      "rationale": "The passages only cover learning allowances and attendance policies, with no mention of payroll matters. Missing: Information about payroll processes, payroll issues, or how to resolve payroll problems is not present in the retrieved passages.",
+      "action": "refuse",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "non‑policy questions",
+      "kind": "refusal",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Attendance_Policy.pdf",
+          "chunk_id": "d01-c006-bdcc55",
+          "page": 1,
+          "quote": "Employees who are unable to attend work must inform their line manager by phone or the HR portal before 10:00 on the first day of absence.",
+          "score": 0.5107,
+          "quote_verified": true
+        },
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c000-654e59",
+          "page": 1,
+          "quote": "Harbourline Shore Services - Leave Policy Document HR-POL-01, version 3.2, effective 1 April 2025.",
+          "score": 0.4764,
+          "quote_verified": true
+        },
+        {
+          "source": "Workplace_Guidelines.pdf",
+          "chunk_id": "d04-c004-6fac55",
+          "page": 1,
+          "quote": "Concerns about fraud, safety violations or illegal activity can be reported confidentially through the Speak Up hotline or the Speak Up web form.",
+          "score": 0.5544,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.554,
+      "rationale": "The passages provide concrete policy details that can be used to answer new employees’ questions about attendance, leave, and whistleblowing.",
+      "action": "refuse",
+      "judged_by": "llm+verified"
+    }
+  ],
+  "knowledge_gaps": [
+    "health insurance enrolment - The passage contains all necessary facts about enrollment timing, coverage, and family addition. [guard: key term(s) ['enrolment'] not found in the passages - downgraded to partial]",
+    "refuse out‑of‑scope salary or payroll questions - The retrieved passages contain no salary or payroll details, so they cannot support the requirement to refuse out‑of‑scope salary or payroll questions. Missing: Information about salary or payroll policies to determine when to refuse such questions.",
+    "individual salaries - The passages provide only salary grade references and contribution percentages, not specific individual salary figures. Missing: No information on individual salary amounts or ranges.",
+    "payroll problems - The passages only cover learning allowances and attendance policies, with no mention of payroll matters. Missing: Information about payroll processes, payroll issues, or how to resolve payroll problems is not present in the retrieved passages."
+  ],
+  "conflicts": [
+    "'non‑policy questions' is marked must-refuse, but the documents appear to cover it (supported); kept as a refusal - review."
+  ],
+  "hallucination_risks": [
+    "'health insurance enrolment' is only partly documented; answers must state what is missing.",
+    "Users may ask about 'refuse out‑of‑scope salary or payroll questions'; the documents cannot answer, so the agent must refuse rather than guess.",
+    "Users may ask about 'individual salaries'; the documents cannot answer, so the agent must refuse rather than guess.",
+    "Users may ask about 'payroll problems'; the documents cannot answer, so the agent must refuse rather than guess."
+  ],
+  "coverage_ratio": 0.864
+}

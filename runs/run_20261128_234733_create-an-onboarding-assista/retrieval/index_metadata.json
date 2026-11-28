@@ -1,0 +1,23 @@
+{
+  "backend": "chroma",
+  "embedder": "ollama:nomic-embed-text",
+  "chunks": 38,
+  "chunking": {
+    "strategy": "section_aware",
+    "chunk_size": 600,
+    "chunk_overlap": 90,
+    "csv_rows_per_chunk": 1
+  },
+  "index_path": "data/indexes/6f810becac6bd3eb",
+  "threshold_calibration": {
+    "threshold": 0.618,
+    "method": "midpoint between in-domain p15 and off-domain p90 top-1 cosine",
+    "in_domain_p15": 0.676,
+    "off_domain_p90": 0.58,
+    "in_domain_mean": 0.742,
+    "off_domain_mean": 0.548,
+    "separable": true,
+    "n_in": 16,
+    "n_out": 12
+  }
+}

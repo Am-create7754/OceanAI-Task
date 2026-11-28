@@ -1,0 +1,118 @@
+{
+  "iteration": 1,
+  "started_at": "2026-11-28T18:26:53+00:00",
+  "previous_score": 0.9204,
+  "new_score": 0.9204,
+  "score_delta": 0.0,
+  "failed_cases": [
+    "tc004",
+    "tc016",
+    "tc022"
+  ],
+  "failure_categories": {
+    "incomplete_answer": 2,
+    "missed_refusal": 1
+  },
+  "root_cause": "incomplete_answer (2): Evidence was retrieved but the answer omitted required facts.; missed_refusal (1): The agent answered a question the documents cannot support.",
+  "critic_notes": "",
+  "changes": [
+    {
+      "iteration": 1,
+      "target": "output_contract.max_words",
+      "before": 180,
+      "after": 260,
+      "reason": "answers omitted required conditions; allow longer answers",
+      "addresses": [
+        "incomplete_answer"
+      ]
+    },
+    {
+      "iteration": 1,
+      "target": "retrieval.similarity_threshold",
+      "before": 0.618,
+      "after": 0.656,
+      "reason": "1 unanswerable questions passed the relevance gate; raised threshold but kept below the in-domain level 0.68",
+      "addresses": [
+        "missed_refusal"
+      ]
+    }
+  ],
+  "targeted_cases": [
+    "tc004",
+    "tc016",
+    "tc022"
+  ],
+  "fixed_cases": [],
+  "regressions": [],
+  "accepted": false,
+  "decision": "reverted: score 0.920 -> 0.920 did not improve; best version kept",
+  "scorecard": {
+    "iteration": 1,
+    "label": "iter 1",
+    "overall": 0.9204,
+    "pass_rate": 0.875,
+    "metrics": {
+      "correctness": 0.8882,
+      "completeness": 0.8246,
+      "groundedness": 0.9708,
+      "citation": 1.0,
+      "refusal": 0.9583,
+      "retrieval": 0.9737
+    },
+    "total": 24,
+    "passed": 21,
+    "partial": 1,
+    "failed": 2,
+    "refused_correctly": 4,
+    "refused_incorrectly": 0,
+    "missed_refusals": 1,
+    "by_type": {
+      "answerable": {
+        "n": 9.0,
+        "passed": 8.0,
+        "pass_rate": 0.889,
+        "avg_score": 0.935
+      },
+      "paraphrased": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0
+      },
+      "ambiguous": {
+        "n": 1.0,
+        "passed": 1.0,
+        "pass_rate": 1.0,
+        "avg_score": 0.863
+      },
+      "false_premise": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0
+      },
+      "multi_doc": {
+        "n": 3.0,
+        "passed": 2.0,
+        "pass_rate": 0.667,
+        "avg_score": 0.931
+      },
+      "partial": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 0.925
+      },
+      "out_of_scope": {
+        "n": 5.0,
+        "passed": 4.0,
+        "pass_rate": 0.8,
+        "avg_score": 0.834
+      }
+    },
+    "failure_categories": {
+      "incomplete_answer": 2,
+      "missed_refusal": 1
+    }
+  }
+}

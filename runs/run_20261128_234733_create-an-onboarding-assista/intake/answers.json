@@ -1,0 +1,42 @@
+[
+  {
+    "id": "q1",
+    "question": "Should the assistant provide information on unpaid leave or only on paid benefits?",
+    "why": "Unpaid leave is covered in the benefits guide but not explicitly requested.",
+    "field": "scope",
+    "default_assumption": "Only cover benefits explicitly mentioned in the brief.",
+    "answer": "yes"
+  },
+  {
+    "id": "q2",
+    "question": "Is the assistant allowed to mention the leave policy for annual leave entitlement?",
+    "why": "The brief does not ask for leave entitlements but the policy is available.",
+    "field": "scope",
+    "default_assumption": "Do not answer unless the user explicitly asks about leave entitlements.",
+    "answer": "yes"
+  },
+  {
+    "id": "q3",
+    "question": "Should the assistant explain the overtime policy?",
+    "why": "Overtime is in the attendance policy but not requested.",
+    "field": "scope",
+    "default_assumption": "Do not answer about overtime unless asked.",
+    "answer": "yes"
+  },
+  {
+    "id": "q4",
+    "question": "Is the assistant required to mention the company’s whistleblowing policy?",
+    "why": "Whistleblowing is in the guidelines but not requested.",
+    "field": "scope",
+    "default_assumption": "Do not mention unless asked.",
+    "answer": "yes"
+  },
+  {
+    "id": "q5",
+    "question": "Should the assistant provide the exact dates of policy effective dates?",
+    "why": "The brief does not request dates, only policy content.",
+    "field": "output",
+    "default_assumption": "Omit dates unless the user asks for them.",
+    "answer": "yes"
+  }
+]

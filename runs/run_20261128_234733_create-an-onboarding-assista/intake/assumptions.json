@@ -1,0 +1,44 @@
+[
+  {
+    "text": "Added topic 'annual leave entitlement' so that uploaded document Leave_Policy.pdf is covered",
+    "reason": "intake draft listed no topic for this document",
+    "confidence": "medium",
+    "origin": "documents"
+  },
+  {
+    "text": "Added topic 'requesting annual leave' so that uploaded document Leave_Policy.pdf is covered",
+    "reason": "intake draft listed no topic for this document",
+    "confidence": "medium",
+    "origin": "documents"
+  },
+  {
+    "text": "Should the assistant provide information on unpaid leave or only on paid benefits? -> yes",
+    "reason": "requester answer",
+    "confidence": "high",
+    "origin": "user_answer"
+  },
+  {
+    "text": "Is the assistant allowed to mention the leave policy for annual leave entitlement? -> yes",
+    "reason": "requester answer",
+    "confidence": "high",
+    "origin": "user_answer"
+  },
+  {
+    "text": "Should the assistant explain the overtime policy? -> yes",
+    "reason": "requester answer",
+    "confidence": "high",
+    "origin": "user_answer"
+  },
+  {
+    "text": "Is the assistant required to mention the company’s whistleblowing policy? -> yes",
+    "reason": "requester answer",
+    "confidence": "high",
+    "origin": "user_answer"
+  },
+  {
+    "text": "Should the assistant provide the exact dates of policy effective dates? -> yes",
+    "reason": "requester answer",
+    "confidence": "high",
+    "origin": "user_answer"
+  }
+]

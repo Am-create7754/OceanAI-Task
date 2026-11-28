@@ -1,0 +1,2494 @@
+[
+  {
+    "case_id": "tc001",
+    "iteration": 0,
+    "case_type": "answerable",
+    "expected_behavior": "answer",
+    "question": "How many days per week can an employee work remotely after completing probation?",
+    "expected_answer": "After completing the 3‑month probation period, an employee may work remotely up to 2 days per week with their line manager’s agreement. They must remain contactable during core hours.",
+    "expected_facts": [
+      "up to 2 days per week",
+      "once they have completed their 3-month probation period",
+      "Remote workers must remain contactable during core hours"
+    ],
+    "answer": "Employees may work remotely up to 2 days per week after completing their 3‑month probation period. [S1]",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d01-c008-fbe853",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "7. Remote Working",
+        "snippet": "7. Remote Working\nEmployees may work remotely up to 2 days per week with their line manager's agreement, once they have completed their 3-month probation period. Remote work is not available for roles that require physical presence, such as"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d01-c008-fbe853",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "7. Remote Working",
+        "score": 0.8655,
+        "text": "7. Remote Working\nEmployees may work remotely up to 2 days per week with their line manager's agreement, once they have completed their 3-month probation period. Remote work is not available for roles that require physical presence, such as warehouse and port operations staff. Remote workers must remain contactable during core hours."
+      },
+      {
+        "chunk_id": "d04-c008-3a8c24",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 2,
+        "section": "8. Probation",
+        "score": 0.7615,
+        "text": "8. Probation\nNew employees serve a probation period of 3 months. A probation review meeting takes place before the end of the period. Probation may be extended once by up to 3 months. During probation, the notice period on either side is 1 week."
+      },
+      {
+        "chunk_id": "d02-c002-6e91c5",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "2. Pension Plan",
+        "score": 0.6531,
+        "text": "2. Pension Plan\nEmployees are enrolled in the company pension plan after completing their 3-month probation period. The company contributes 6% of basic salary. Employees contribute a minimum of 3% of basic salary and may contribute more. Company contributions vest immediately."
+      },
+      {
+        "chunk_id": "d03-c008-df9b07",
+        "source": "Leave_Policy.pdf",
+        "page": 2,
+        "section": "8. Public Holidays",
+        "score": 0.6794,
+        "text": "8. Public Holidays\nShore offices follow the public holidays of the country where the office is located. Employees required to work on a public holiday receive a replacement day off, to be taken within 30 days."
+      },
+      {
+        "chunk_id": "d03-c001-350e61",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "1. Annual Leave Entitlement",
+        "score": 0.6752,
+        "text": "1. Annual Leave Entitlement\nFull-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part-time employees accrue annual leave pro rata to their contracted hours. Leave accrues monthly at one twelfth of the yearly entitlement."
+      },
+      {
+        "chunk_id": "d02-c005-8b364e",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "5. Employee Assistance Programme",
+        "score": 0.6649,
+        "text": "5. Employee Assistance Programme\nA confidential Employee Assistance Programme (EAP) offers free counselling, legal and financial guidance to employees and their immediate family. Up to 6 counselling sessions per issue are free of charge. The EAP is available 24 hours a day."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 0.667,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 0.95,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "up to 2 days per week",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "once they have completed their 3-month probation period",
+        "present": true,
+        "method": "llm_verified",
+        "quote": "after completing their 3‑month probation period"
+      },
+      {
+        "fact": "Remote workers must remain contactable during core hours",
+        "present": false,
+        "method": "none",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "LLM judge: The answer correctly states the number of remote days and the probation requirement, but it omits the fact that remote workers must remain contactable during core hours.",
+    "judge_raw": "{\n  \"facts\": [\n    {\n      \"id\": 1,\n      \"present\": true,\n      \"quote\": \"up to 2 days per week\"\n    },\n    {\n      \"id\": 2,\n      \"present\": false,\n      \"quote\": \"\"\n    },\n    {\n      \"id\": 3,\n      \"present\": true,\n      \"quote\": \"after completing their 3‑month probation period\"\n    }\n  ],\n  \"contradiction\": false,\n  \"unsupported_claims\": [],\n  \"explanation\": \"The answer correctly states the number of remote days and the probation requirement, but it omits the fact that remote workers must remain contactable during core hours.\"\n}",
+    "latency_s": 3.53
+  },
+  {
+    "case_id": "tc002",
+    "iteration": 0,
+    "case_type": "answerable",
+    "expected_behavior": "answer",
+    "question": "When does the company pension plan start and what are the contribution rates for the company and employees?",
+    "expected_answer": "The pension plan begins after the 3‑month probation period. The company contributes 6% of basic salary, while employees must contribute at least 3% of basic salary and may contribute more.",
+    "expected_facts": [
+      "after completing their 3-month probation period",
+      "company contributes 6% of basic salary",
+      "Employees contribute a minimum of 3% of basic salary"
+    ],
+    "answer": "The pension plan begins after completing the 3‑month probation period. The company contributes 6% of basic salary, while employees must contribute at least 3% of basic salary and may choose to contribute more if desired.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d02-c002-6e91c5",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "2. Pension Plan",
+        "snippet": "2. Pension Plan\nEmployees are enrolled in the company pension plan after completing their 3-month probation period. The company contributes 6% of basic salary. Employees contribute a minimum of 3% of basic salary and may contribute more. Co"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d02-c002-6e91c5",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "2. Pension Plan",
+        "score": 0.8135,
+        "text": "2. Pension Plan\nEmployees are enrolled in the company pension plan after completing their 3-month probation period. The company contributes 6% of basic salary. Employees contribute a minimum of 3% of basic salary and may contribute more. Company contributions vest immediately."
+      },
+      {
+        "chunk_id": "d02-c001-2ca25b",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "1. Health Insurance",
+        "score": 0.7198,
+        "text": "1. Health Insurance\nThe company provides private medical insurance through its group health plan. Cover starts on the first day of employment. The company pays 100% of the premium for the employee and 50% of the premium for a spouse or partner and dependent children. Employees can add family members within 30 days of joining or of a qualifying life event."
+      },
+      {
+        "chunk_id": "d02-c007-80012f",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "7. Leaving the Company",
+        "score": 0.6352,
+        "text": "7. Leaving the Company\nOn termination of employment, accrued but untaken annual leave for the current year is paid out at the employee's basic daily rate. Health insurance ends on the last day of the month in which employment"
+      },
+      {
+        "chunk_id": "d02-c006-24d6f7",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "6. Benefits During Unpaid Leave",
+        "score": 0.6127,
+        "text": "6. Benefits During Unpaid Leave\nDuring approved unpaid leave of up to 3 months, health insurance continues and the company keeps paying its share of the premium. Pension contributions are paused during unpaid leave. Annual leave does not accrue during unpaid leave."
+      },
+      {
+        "chunk_id": "d02-c009-c27071",
+        "source": "Employee_Benefits.pdf",
+        "page": 2,
+        "section": "8. Commuting Support",
+        "score": 0.626,
+        "text": "8. Commuting Support\nEmployees working at port-side offices receive a monthly transport allowance of 80 USD. Office-based employees in the city centre can join the subsidised public transport pass scheme, where the company pays 40% of the pass cost."
+      },
+      {
+        "chunk_id": "d01-c004-cc4fd8",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "3. Recording Time",
+        "score": 0.6242,
+        "text": "3. Recording Time\nAll employees must record their start and finish times in the TimeTrack system each day. Timesheets must be submitted by 17:00 every Friday. Managers approve timesheets by the following Tuesday."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "after completing their 3-month probation period",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "company contributes 6% of basic salary",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "Employees contribute a minimum of 3% of basic salary",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 3.39
+  },
+  {
+    "case_id": "tc003",
+    "iteration": 0,
+    "case_type": "answerable",
+    "expected_behavior": "answer",
+    "question": "What happens to an employee’s accrued annual leave when their employment is terminated?",
+    "expected_answer": "Accrued but untaken annual leave for the current year is paid out at the employee's basic daily rate upon termination of employment.",
+    "expected_facts": [
+      "accrued but untaken annual leave for the current year is paid out at the employee's basic daily rate"
+    ],
+    "answer": "When employment ends, any accrued but untaken annual leave is paid out at the employee’s basic daily rate. Unused leave beyond the carry‑over limit is not paid out during normal employment, but it is paid out upon termination. [S1][S3]",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d02-c007-80012f",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "7. Leaving the Company",
+        "snippet": "7. Leaving the Company\nOn termination of employment, accrued but untaken annual leave for the current year is paid out at the employee's basic daily rate. Health insurance ends on the last day of the month in which employment"
+      },
+      {
+        "marker": "S3",
+        "chunk_id": "d03-c003-b3cbee",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "3. Carry-Over of Unused Leave",
+        "snippet": "3. Carry-Over of Unused Leave\nEmployees may carry over a maximum of 5 unused annual leave days into the next calendar year. Carried-over days must be used by 31 March of the following year, after which they are forfeited. Unused leave above"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d02-c007-80012f",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "7. Leaving the Company",
+        "score": 0.816,
+        "text": "7. Leaving the Company\nOn termination of employment, accrued but untaken annual leave for the current year is paid out at the employee's basic daily rate. Health insurance ends on the last day of the month in which employment"
+      },
+      {
+        "chunk_id": "d03-c001-350e61",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "1. Annual Leave Entitlement",
+        "score": 0.7248,
+        "text": "1. Annual Leave Entitlement\nFull-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part-time employees accrue annual leave pro rata to their contracted hours. Leave accrues monthly at one twelfth of the yearly entitlement."
+      },
+      {
+        "chunk_id": "d03-c003-b3cbee",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "3. Carry-Over of Unused Leave",
+        "score": 0.6863,
+        "text": "3. Carry-Over of Unused Leave\nEmployees may carry over a maximum of 5 unused annual leave days into the next calendar year. Carried-over days must be used by 31 March of the following year, after which they are forfeited. Unused leave above the carry-over limit is not paid out, except on termination of employment as described in the Employee Benefits Guide."
+      },
+      {
+        "chunk_id": "d02-c006-24d6f7",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "6. Benefits During Unpaid Leave",
+        "score": 0.6622,
+        "text": "6. Benefits During Unpaid Leave\nDuring approved unpaid leave of up to 3 months, health insurance continues and the company keeps paying its share of the premium. Pension contributions are paused during unpaid leave. Annual leave does not accrue during unpaid leave."
+      },
+      {
+        "chunk_id": "d03-c002-31bec0",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "2. Requesting Annual Leave",
+        "score": 0.6325,
+        "text": "2. Requesting Annual Leave\nAnnual leave must be requested through the HR self-service portal. Requests of up to three consecutive days require at least 5 working days of notice. Requests of more than three consecutive days require at least 15 working days of notice. The line manager approves or declines the request within 3 working days. Leave may be declined during the financial year-end close (the last 10 working days of March) for finance staff."
+      },
+      {
+        "chunk_id": "d01-c007-44adac",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "6. Absence Review Trigger",
+        "score": 0.6373,
+        "text": "6. Absence Review Trigger\nA return-to-work meeting is held after every sickness absence. An absence review is triggered when an employee has 4 or more separate absence periods, or 8 or more total days of absence, within any rolling 12-month period. Absences related to pregnancy, disability or approved parental leave are excluded from the trigger calculation."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "accrued but untaken annual leave for the current year is paid out at the employee's basic daily rate",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 3.69
+  },
+  {
+    "case_id": "tc004",
+    "iteration": 0,
+    "case_type": "answerable",
+    "expected_behavior": "answer",
+    "question": "How many paid annual leave days do full‑time shore employees accrue each calendar year?",
+    "expected_answer": "Full‑time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part‑time employees accrue annual leave pro rata to their contracted hours, with leave accruing monthly at one twelfth of the yearly entitlement.",
+    "expected_facts": [
+      "Employees with five or more years of continuous service accrue 25 working days per year",
+      "Leave accrues monthly at one twelfth of the yearly entitlement"
+    ],
+    "answer": "Full‑time shore employees accrue 22 working days of paid annual leave per calendar year.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d03-c001-350e61",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "1. Annual Leave Entitlement",
+        "snippet": "1. Annual Leave Entitlement\nFull-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part-time employees accrue annual "
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d03-c001-350e61",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "1. Annual Leave Entitlement",
+        "score": 0.9049,
+        "text": "1. Annual Leave Entitlement\nFull-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part-time employees accrue annual leave pro rata to their contracted hours. Leave accrues monthly at one twelfth of the yearly entitlement."
+      },
+      {
+        "chunk_id": "d03-c003-b3cbee",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "3. Carry-Over of Unused Leave",
+        "score": 0.7291,
+        "text": "3. Carry-Over of Unused Leave\nEmployees may carry over a maximum of 5 unused annual leave days into the next calendar year. Carried-over days must be used by 31 March of the following year, after which they are forfeited. Unused leave above the carry-over limit is not paid out, except on termination of employment as described in the Employee Benefits Guide."
+      },
+      {
+        "chunk_id": "d03-c004-5d57f2",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "4. Sick Leave",
+        "score": 0.7011,
+        "text": "4. Sick Leave\nEmployees receive 10 days of paid sick leave per calendar year. Employees must notify their line manager before 10:00 on the first day of absence. A medical certificate is required for absences of more than 2 consecutive days. Unused sick leave does not carry over to the next year. Repeated short-term absence is handled under the Attendance Policy."
+      },
+      {
+        "chunk_id": "d02-c007-80012f",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "7. Leaving the Company",
+        "score": 0.6995,
+        "text": "7. Leaving the Company\nOn termination of employment, accrued but untaken annual leave for the current year is paid out at the employee's basic daily rate. Health insurance ends on the last day of the month in which employment"
+      },
+      {
+        "chunk_id": "d02-c003-48f3a5",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "3. Learning and Development Allowance",
+        "score": 0.7025,
+        "text": "3. Learning and Development Allowance\nEach permanent employee has a learning allowance of 1,500 USD per calendar year for job-related courses, certifications and conferences. Requests are approved by the line manager before booking. Employees who resign within 12 months of a course costing more than 1,000 USD must repay 50% of the course fee."
+      },
+      {
+        "chunk_id": "d03-c002-31bec0",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "2. Requesting Annual Leave",
+        "score": 0.6948,
+        "text": "2. Requesting Annual Leave\nAnnual leave must be requested through the HR self-service portal. Requests of up to three consecutive days require at least 5 working days of notice. Requests of more than three consecutive days require at least 15 working days of notice. The line manager approves or declines the request within 3 working days. Leave may be declined during the financial year-end close (the last 10 working days of March) for finance staff."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 0.0,
+      "completeness": 0.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 0.6,
+    "verdict": "fail",
+    "failure_category": "incomplete_answer",
+    "failure_detail": "evidence retrieved (100%) but answer covered 0% of expected facts",
+    "fact_checks": [
+      {
+        "fact": "Employees with five or more years of continuous service accrue 25 working days per year",
+        "present": false,
+        "method": "none",
+        "quote": ""
+      },
+      {
+        "fact": "Leave accrues monthly at one twelfth of the yearly entitlement",
+        "present": false,
+        "method": "none",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "LLM judge: The answer states the base entitlement of 22 days, which is supported by the context, but it fails to mention the monthly accrual method or the 25-day entitlement for employees with five or more years of service.",
+    "judge_raw": "{\n\"facts\": [\n{\n\"id\": 1,\n\"present\": false,\n\"quote\": \"\"\n},\n{\n\"id\": 2,\n\"present\": false,\n\"quote\": \"\"\n}\n],\n\"contradiction\": false,\n\"unsupported_claims\": [],\n\"explanation\": \"The answer states the base entitlement of 22 days, which is supported by the context, but it fails to mention the monthly accrual method or the 25-day entitlement for employees with five or more years of service.\"\n}",
+    "latency_s": 4.24
+  },
+  {
+    "case_id": "tc005",
+    "iteration": 0,
+    "case_type": "answerable",
+    "expected_behavior": "answer",
+    "question": "How long is the probation period for new employees and what is the notice period during this time?",
+    "expected_answer": "New employees serve a probation period of 3 months, and during probation the notice period on either side is 1 week.",
+    "expected_facts": [
+      "New employees serve a probation period of 3 months",
+      "During probation, the notice period on either side is 1 week"
+    ],
+    "answer": "The probation period is 3 months, and during this time the notice period on either side is 1 week.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d04-c008-3a8c24",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 2,
+        "section": "8. Probation",
+        "snippet": "8. Probation\nNew employees serve a probation period of 3 months. A probation review meeting takes place before the end of the period. Probation may be extended once by up to 3 months. During probation, the notice period on either side is 1 "
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d04-c008-3a8c24",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 2,
+        "section": "8. Probation",
+        "score": 0.8611,
+        "text": "8. Probation\nNew employees serve a probation period of 3 months. A probation review meeting takes place before the end of the period. Probation may be extended once by up to 3 months. During probation, the notice period on either side is 1 week."
+      },
+      {
+        "chunk_id": "d01-c008-fbe853",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "7. Remote Working",
+        "score": 0.7227,
+        "text": "7. Remote Working\nEmployees may work remotely up to 2 days per week with their line manager's agreement, once they have completed their 3-month probation period. Remote work is not available for roles that require physical presence, such as warehouse and port operations staff. Remote workers must remain contactable during core hours."
+      },
+      {
+        "chunk_id": "d03-c002-31bec0",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "2. Requesting Annual Leave",
+        "score": 0.697,
+        "text": "2. Requesting Annual Leave\nAnnual leave must be requested through the HR self-service portal. Requests of up to three consecutive days require at least 5 working days of notice. Requests of more than three consecutive days require at least 15 working days of notice. The line manager approves or declines the request within 3 working days. Leave may be declined during the financial year-end close (the last 10 working days of March) for finance staff."
+      },
+      {
+        "chunk_id": "d02-c002-6e91c5",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "2. Pension Plan",
+        "score": 0.6939,
+        "text": "2. Pension Plan\nEmployees are enrolled in the company pension plan after completing their 3-month probation period. The company contributes 6% of basic salary. Employees contribute a minimum of 3% of basic salary and may contribute more. Company contributions vest immediately."
+      },
+      {
+        "chunk_id": "d01-c005-1da5a4",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "4. Lateness",
+        "score": 0.6841,
+        "text": "4. Lateness\nArriving after the start of core hours (10:00) without prior notice counts as late arrival. Three late arrivals within a rolling 30-day period result in an informal conversation with the line manager. Five late arrivals within a rolling 90-day period result in a formal written warning."
+      },
+      {
+        "chunk_id": "d01-c002-8d5805",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "1. Standard Working Hours",
+        "score": 0.6759,
+        "text": "1. Standard Working Hours\nThe standard working week is 40 hours, Monday to Friday. Core hours are 10:00 to 15:00, during which all full-time employees must be available unless on approved leave. Outside core hours, employees may start between 07:30 and 10:00 and finish between 15:00 and 19:00 (flexitime), provided they complete their contracted weekly hours."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "New employees serve a probation period of 3 months",
+        "present": true,
+        "method": "llm_verified",
+        "quote": "The probation period is 3 months"
+      },
+      {
+        "fact": "During probation, the notice period on either side is 1 week",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "LLM judge: The answer correctly states both the 3-month probation period and the 1-week notice period during probation, matching the expected facts and context.",
+    "judge_raw": "{\n\"facts\": [\n{\n\"id\": 1,\n\"present\": true,\n\"quote\": \"The probation period is 3 months\"\n},\n{\n\"id\": 2,\n\"present\": true,\n\"quote\": \"during this time the notice period on either side is 1 week\"\n}\n],\n\"contradiction\": false,\n\"unsupported_claims\": [],\n\"explanation\": \"The answer correctly states both the 3-month probation period and the 1-week notice period during probation, matching the expected facts and context.\"\n}",
+    "latency_s": 13.71
+  },
+  {
+    "case_id": "tc006",
+    "iteration": 0,
+    "case_type": "answerable",
+    "expected_behavior": "answer",
+    "question": "What is the process and timeline for raising a grievance and appealing its outcome at New Shore?",
+    "expected_answer": "Employees should first try to resolve concerns informally with their line manager. If that fails, they submit a formal grievance in writing to the HR Business Partner, who acknowledges it within 5 working days and holds a grievance meeting within 15 working days. The employee may bring a colleague to the meeting, and an appeal against the outcome can be lodged within 10 working days.",
+    "expected_facts": [
+      "HR acknowledges a formal grievance within 5 working days",
+      "holds a grievance meeting within 15 working days",
+      "An appeal against the outcome can be lodged within 10 working days"
+    ],
+    "answer": "Employees should first try to resolve concerns informally with their line manager. If that fails, a formal grievance is submitted in writing to the HR Business Partner. HR acknowledges the grievance within 5 working days and holds a grievance meeting within 15 working days. The employee may bring a colleague to the meeting. An appeal against the outcome can be lodged within 10 working days.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d04-c003-1e3ccc",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 1,
+        "section": "3. Raising a Grievance",
+        "snippet": "3. Raising a Grievance\nEmployees should first try to resolve concerns informally with their line manager. If this does not work, a formal grievance is submitted in writing to the HR Business Partner. HR acknowledges a formal grievance withi"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d04-c003-1e3ccc",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 1,
+        "section": "3. Raising a Grievance",
+        "score": 0.7818,
+        "text": "3. Raising a Grievance\nEmployees should first try to resolve concerns informally with their line manager. If this does not work, a formal grievance is submitted in writing to the HR Business Partner. HR acknowledges a formal grievance within 5 working days and holds a grievance meeting within 15 working days. The employee may bring a colleague to the meeting. An appeal against the outcome can be lodged within 10 working days."
+      },
+      {
+        "chunk_id": "d04-c008-3a8c24",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 2,
+        "section": "8. Probation",
+        "score": 0.5843,
+        "text": "8. Probation\nNew employees serve a probation period of 3 months. A probation review meeting takes place before the end of the period. Probation may be extended once by up to 3 months. During probation, the notice period on either side is 1 week."
+      },
+      {
+        "chunk_id": "d04-c005-7e0048",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 1,
+        "section": "5. Health and Safety at Shore Facilities",
+        "score": 0.5597,
+        "text": "5. Health and Safety at Shore Facilities\nPersonal protective equipment (safety shoes, high-visibility vest and helmet) is mandatory in warehouse and quay areas. All accidents and near misses must be reported in the safety reporting system within 24 hours. Fire drills take place twice a year in every office."
+      },
+      {
+        "chunk_id": "d04-c000-c56977",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 1,
+        "section": "Harbourline Shore Services - Workplace Guidelines",
+        "score": 0.5532,
+        "text": "Harbourline Shore Services - Workplace Guidelines\nand Procedures Document HR-GUI-03, version 1.4, effective 1 June 2025. Applies to all shore-based employees and contractors working at company premises."
+      },
+      {
+        "chunk_id": "d01-c001-677538",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "Working Hours Policy",
+        "score": 0.5533,
+        "text": "Working Hours Policy\nDocument HR-POL-02, version 2.0, effective 1 January 2025. Applies to all shore-based employees."
+      },
+      {
+        "chunk_id": "d04-c001-9dc6d4",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 1,
+        "section": "1. Code of Conduct",
+        "score": 0.6482,
+        "text": "1. Code of Conduct\nEmployees must treat colleagues, customers and suppliers with respect. Harassment, discrimination and bullying are not tolerated and may result in dismissal. Conflicts of interest, including any financial interest in a supplier, must be declared to the Compliance team in writing within 10 working days of becoming aware of them."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "HR acknowledges a formal grievance within 5 working days",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "holds a grievance meeting within 15 working days",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "An appeal against the outcome can be lodged within 10 working days",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 10.41
+  },
+  {
+    "case_id": "tc007",
+    "iteration": 0,
+    "case_type": "answerable",
+    "expected_behavior": "answer",
+    "question": "What are the core working hours and the flexible start and finish times for full‑time employees?",
+    "expected_answer": "Full‑time employees must be available from 10:00 to 15:00 during core hours. Outside core hours, they may start between 07:30 and 10:00 and finish between 15:00 and 19:00, as long as they complete their contracted weekly hours.",
+    "expected_facts": [
+      "Core hours are 10:00 to 15:00",
+      "Outside core hours, employees may start between 07:30 and 10:00 and finish between 15:00 and 19:00"
+    ],
+    "answer": "Core hours are 10:00 to 15:00, and full‑time employees may start between 07:30 and 10:00 and finish between 15:00 and 19:00 as long as they complete 40 hours a week.[S1]",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d01-c002-8d5805",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "1. Standard Working Hours",
+        "snippet": "1. Standard Working Hours\nThe standard working week is 40 hours, Monday to Friday. Core hours are 10:00 to 15:00, during which all full-time employees must be available unless on approved leave. Outside core hours, employees may start betwe"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d01-c002-8d5805",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "1. Standard Working Hours",
+        "score": 0.8177,
+        "text": "1. Standard Working Hours\nThe standard working week is 40 hours, Monday to Friday. Core hours are 10:00 to 15:00, during which all full-time employees must be available unless on approved leave. Outside core hours, employees may start between 07:30 and 10:00 and finish between 15:00 and 19:00 (flexitime), provided they complete their contracted weekly hours."
+      },
+      {
+        "chunk_id": "d01-c004-cc4fd8",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "3. Recording Time",
+        "score": 0.685,
+        "text": "3. Recording Time\nAll employees must record their start and finish times in the TimeTrack system each day. Timesheets must be submitted by 17:00 every Friday. Managers approve timesheets by the following Tuesday."
+      },
+      {
+        "chunk_id": "d01-c005-1da5a4",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "4. Lateness",
+        "score": 0.6759,
+        "text": "4. Lateness\nArriving after the start of core hours (10:00) without prior notice counts as late arrival. Three late arrivals within a rolling 30-day period result in an informal conversation with the line manager. Five late arrivals within a rolling 90-day period result in a formal written warning."
+      },
+      {
+        "chunk_id": "d03-c001-350e61",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "1. Annual Leave Entitlement",
+        "score": 0.6491,
+        "text": "1. Annual Leave Entitlement\nFull-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part-time employees accrue annual leave pro rata to their contracted hours. Leave accrues monthly at one twelfth of the yearly entitlement."
+      },
+      {
+        "chunk_id": "d01-c008-fbe853",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "7. Remote Working",
+        "score": 0.67,
+        "text": "7. Remote Working\nEmployees may work remotely up to 2 days per week with their line manager's agreement, once they have completed their 3-month probation period. Remote work is not available for roles that require physical presence, such as warehouse and port operations staff. Remote workers must remain contactable during core hours."
+      },
+      {
+        "chunk_id": "d01-c009-cd8556",
+        "source": "Attendance_Policy.pdf",
+        "page": 2,
+        "section": "8. Overtime",
+        "score": 0.6073,
+        "text": "8. Overtime\nOvertime must be approved in advance by the line manager. Eligible employees (salary grades G1 to G4) receive time off in lieu at 1.5 hours per overtime hour worked. Employees in grade G5 and above are not eligible for overtime compensation. Time off in lieu must be used within 3 months."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Core hours are 10:00 to 15:00",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "Outside core hours, employees may start between 07:30 and 10:00 and finish between 15:00 and 19:00",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 10.94
+  },
+  {
+    "case_id": "tc008",
+    "iteration": 0,
+    "case_type": "answerable",
+    "expected_behavior": "answer",
+    "question": "How many free counselling sessions can I receive for each issue through the Employee Assistance Programme?",
+    "expected_answer": "You can receive up to 6 free counselling sessions per issue. The programme is available 24 hours a day.",
+    "expected_facts": [
+      "Up to 6 counselling sessions per issue are free of charge",
+      "The EAP is available 24 hours a day"
+    ],
+    "answer": "You can receive up to 6 free counselling sessions per issue through the Employee Assistance Programme.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d02-c005-8b364e",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "5. Employee Assistance Programme",
+        "snippet": "5. Employee Assistance Programme\nA confidential Employee Assistance Programme (EAP) offers free counselling, legal and financial guidance to employees and their immediate family. Up to 6 counselling sessions per issue are free of charge. Th"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d02-c005-8b364e",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "5. Employee Assistance Programme",
+        "score": 0.7958,
+        "text": "5. Employee Assistance Programme\nA confidential Employee Assistance Programme (EAP) offers free counselling, legal and financial guidance to employees and their immediate family. Up to 6 counselling sessions per issue are free of charge. The EAP is available 24 hours a day."
+      },
+      {
+        "chunk_id": "d02-c004-cff040",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "4. Wellness Benefit",
+        "score": 0.6192,
+        "text": "4. Wellness Benefit\nEmployees can claim up to 300 USD per calendar year for gym memberships, fitness classes or wellness apps. Claims are submitted with receipts through the expense system within 60 days of purchase."
+      },
+      {
+        "chunk_id": "d02-c003-48f3a5",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "3. Learning and Development Allowance",
+        "score": 0.6144,
+        "text": "3. Learning and Development Allowance\nEach permanent employee has a learning allowance of 1,500 USD per calendar year for job-related courses, certifications and conferences. Requests are approved by the line manager before booking. Employees who resign within 12 months of a course costing more than 1,000 USD must repay 50% of the course fee."
+      },
+      {
+        "chunk_id": "d04-c004-6fac55",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 1,
+        "section": "4. Whistleblowing",
+        "score": 0.6153,
+        "text": "4. Whistleblowing\nConcerns about fraud, safety violations or illegal activity can be reported confidentially through the Speak Up hotline or the Speak Up web form. Reports can be made anonymously. The company prohibits retaliation against anyone who raises a concern in good faith."
+      },
+      {
+        "chunk_id": "d03-c002-31bec0",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "2. Requesting Annual Leave",
+        "score": 0.6055,
+        "text": "2. Requesting Annual Leave\nAnnual leave must be requested through the HR self-service portal. Requests of up to three consecutive days require at least 5 working days of notice. Requests of more than three consecutive days require at least 15 working days of notice. The line manager approves or declines the request within 3 working days. Leave may be declined during the financial year-end close (the last 10 working days of March) for finance staff."
+      },
+      {
+        "chunk_id": "d02-c001-2ca25b",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "1. Health Insurance",
+        "score": 0.5677,
+        "text": "1. Health Insurance\nThe company provides private medical insurance through its group health plan. Cover starts on the first day of employment. The company pays 100% of the premium for the employee and 50% of the premium for a spouse or partner and dependent children. Employees can add family members within 30 days of joining or of a qualifying life event."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 0.75,
+      "completeness": 0.5,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 0.8625,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Up to 6 counselling sessions per issue are free of charge",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "The EAP is available 24 hours a day",
+        "present": false,
+        "method": "none",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "LLM judge: The answer correctly states the number of free sessions but fails to mention that the EAP is available 24 hours a day.",
+    "judge_raw": "{\n\"facts\": [\n{\n\"id\": 1,\n\"present\": false,\n\"quote\": \"\"\n},\n{\n\"id\": 2,\n\"present\": true,\n\"quote\": \"up to 6 free counselling sessions per issue\"\n}\n],\n\"contradiction\": false,\n\"unsupported_claims\": [],\n\"explanation\": \"The answer correctly states the number of free sessions but fails to mention that the EAP is available 24 hours a day.\"\n}",
+    "latency_s": 6.93
+  },
+  {
+    "case_id": "tc009",
+    "iteration": 0,
+    "case_type": "paraphrased",
+    "expected_behavior": "answer",
+    "question": "After you finish probation, how many days a week can you work from home?",
+    "expected_answer": "After completing the 3‑month probation period, an employee may work remotely up to 2 days per week with their line manager’s agreement. They must remain contactable during core hours.",
+    "expected_facts": [
+      "up to 2 days per week",
+      "once they have completed their 3-month probation period",
+      "Remote workers must remain contactable during core hours"
+    ],
+    "answer": "After completing your 3‑month probation, you may work from home up to 2 days per week with your line manager’s agreement. Remote work is not available for roles that require physical presence. Remote workers must remain contactable during core hours. [S1]",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d01-c008-fbe853",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "7. Remote Working",
+        "snippet": "7. Remote Working\nEmployees may work remotely up to 2 days per week with their line manager's agreement, once they have completed their 3-month probation period. Remote work is not available for roles that require physical presence, such as"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d01-c008-fbe853",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "7. Remote Working",
+        "score": 0.8006,
+        "text": "7. Remote Working\nEmployees may work remotely up to 2 days per week with their line manager's agreement, once they have completed their 3-month probation period. Remote work is not available for roles that require physical presence, such as warehouse and port operations staff. Remote workers must remain contactable during core hours."
+      },
+      {
+        "chunk_id": "d04-c008-3a8c24",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 2,
+        "section": "8. Probation",
+        "score": 0.7434,
+        "text": "8. Probation\nNew employees serve a probation period of 3 months. A probation review meeting takes place before the end of the period. Probation may be extended once by up to 3 months. During probation, the notice period on either side is 1 week."
+      },
+      {
+        "chunk_id": "d01-c002-8d5805",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "1. Standard Working Hours",
+        "score": 0.6873,
+        "text": "1. Standard Working Hours\nThe standard working week is 40 hours, Monday to Friday. Core hours are 10:00 to 15:00, during which all full-time employees must be available unless on approved leave. Outside core hours, employees may start between 07:30 and 10:00 and finish between 15:00 and 19:00 (flexitime), provided they complete their contracted weekly hours."
+      },
+      {
+        "chunk_id": "d03-c008-df9b07",
+        "source": "Leave_Policy.pdf",
+        "page": 2,
+        "section": "8. Public Holidays",
+        "score": 0.645,
+        "text": "8. Public Holidays\nShore offices follow the public holidays of the country where the office is located. Employees required to work on a public holiday receive a replacement day off, to be taken within 30 days."
+      },
+      {
+        "chunk_id": "d01-c006-bdcc55",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "5. Absence Reporting",
+        "score": 0.659,
+        "text": "5. Absence Reporting\nEmployees who are unable to attend work must inform their line manager by phone or the HR portal before 10:00 on the first day of absence. Sick leave entitlements and medical certificate rules are set out in the Leave Policy. Absence without notification for 3 consecutive working days is treated as unauthorised absence and may lead to disciplinary action."
+      },
+      {
+        "chunk_id": "d02-c002-6e91c5",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "2. Pension Plan",
+        "score": 0.6339,
+        "text": "2. Pension Plan\nEmployees are enrolled in the company pension plan after completing their 3-month probation period. The company contributes 6% of basic salary. Employees contribute a minimum of 3% of basic salary and may contribute more. Company contributions vest immediately."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "up to 2 days per week",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "once they have completed their 3-month probation period",
+        "present": true,
+        "method": "llm_verified",
+        "quote": "After completing your 3‑month probation"
+      },
+      {
+        "fact": "Remote workers must remain contactable during core hours",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "LLM judge: The answer correctly states all three expected facts and includes additional details that are fully supported by the provided context.",
+    "judge_raw": "{\n\"facts\": [\n{\"id\": 1, \"present\": true, \"quote\": \"Remote workers must remain contactable during core hours\"},\n{\"id\": 2, \"present\": true, \"quote\": \"After completing your 3‑month probation\"},\n{\"id\": 3, \"present\": true, \"quote\": \"up to 2 days per week\"}\n],\n\"contradiction\": false,\n\"unsupported_claims\": [],\n\"explanation\": \"The answer correctly states all three expected facts and includes additional details that are fully supported by the provided context.\"\n}",
+    "latency_s": 3.86
+  },
+  {
+    "case_id": "tc010",
+    "iteration": 0,
+    "case_type": "paraphrased",
+    "expected_behavior": "answer",
+    "question": "Hey, when does the pension kick in and how much do we and the company put in?",
+    "expected_answer": "The pension plan begins after the 3‑month probation period. The company contributes 6% of basic salary, while employees must contribute at least 3% of basic salary and may contribute more.",
+    "expected_facts": [
+      "after completing their 3-month probation period",
+      "company contributes 6% of basic salary",
+      "Employees contribute a minimum of 3% of basic salary"
+    ],
+    "answer": "The pension plan starts after you finish the 3‑month probation period. The company contributes 6% of your basic salary, and you must contribute at least 3% of your basic salary, with the option to contribute more if you wish. [S1]",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d02-c002-6e91c5",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "2. Pension Plan",
+        "snippet": "2. Pension Plan\nEmployees are enrolled in the company pension plan after completing their 3-month probation period. The company contributes 6% of basic salary. Employees contribute a minimum of 3% of basic salary and may contribute more. Co"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d02-c002-6e91c5",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "2. Pension Plan",
+        "score": 0.7831,
+        "text": "2. Pension Plan\nEmployees are enrolled in the company pension plan after completing their 3-month probation period. The company contributes 6% of basic salary. Employees contribute a minimum of 3% of basic salary and may contribute more. Company contributions vest immediately."
+      },
+      {
+        "chunk_id": "d02-c001-2ca25b",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "1. Health Insurance",
+        "score": 0.668,
+        "text": "1. Health Insurance\nThe company provides private medical insurance through its group health plan. Cover starts on the first day of employment. The company pays 100% of the premium for the employee and 50% of the premium for a spouse or partner and dependent children. Employees can add family members within 30 days of joining or of a qualifying life event."
+      },
+      {
+        "chunk_id": "d02-c006-24d6f7",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "6. Benefits During Unpaid Leave",
+        "score": 0.6192,
+        "text": "6. Benefits During Unpaid Leave\nDuring approved unpaid leave of up to 3 months, health insurance continues and the company keeps paying its share of the premium. Pension contributions are paused during unpaid leave. Annual leave does not accrue during unpaid leave."
+      },
+      {
+        "chunk_id": "d02-c007-80012f",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "7. Leaving the Company",
+        "score": 0.6333,
+        "text": "7. Leaving the Company\nOn termination of employment, accrued but untaken annual leave for the current year is paid out at the employee's basic daily rate. Health insurance ends on the last day of the month in which employment"
+      },
+      {
+        "chunk_id": "d04-c000-c56977",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 1,
+        "section": "Harbourline Shore Services - Workplace Guidelines",
+        "score": 0.6083,
+        "text": "Harbourline Shore Services - Workplace Guidelines\nand Procedures Document HR-GUI-03, version 1.4, effective 1 June 2025. Applies to all shore-based employees and contractors working at company premises."
+      },
+      {
+        "chunk_id": "d03-c000-654e59",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "Harbourline Shore Services - Leave Policy",
+        "score": 0.6082,
+        "text": "Harbourline Shore Services - Leave Policy\nDocument HR-POL-01, version 3.2, effective 1 April 2025. Applies to all shore-based employees of Harbourline Shore Services (a fictional company). Seafarers on vessel contracts are covered by their employment agreements, not by this policy."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "after completing their 3-month probation period",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "company contributes 6% of basic salary",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "Employees contribute a minimum of 3% of basic salary",
+        "present": true,
+        "method": "llm_verified",
+        "quote": "you must contribute at least 3% of your basic salary"
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "LLM judge: The answer correctly states the start time, employee contribution minimum, and company contribution percentage as per the context.",
+    "judge_raw": "{\n\"facts\": [\n{\"id\": 1, \"present\": true, \"quote\": \"you must contribute at least 3% of your basic salary\"},\n{\"id\": 2, \"present\": true, \"quote\": \"The company contributes 6% of your basic salary\"},\n{\"id\": 3, \"present\": true, \"quote\": \"starts after you finish the 3‑month probation period\"}\n],\n\"contradiction\": false,\n\"unsupported_claims\": [],\n\"explanation\": \"The answer correctly states the start time, employee contribution minimum, and company contribution percentage as per the context.\"\n}",
+    "latency_s": 19.55
+  },
+  {
+    "case_id": "tc011",
+    "iteration": 0,
+    "case_type": "ambiguous",
+    "expected_behavior": "answer_or_clarify",
+    "question": "How many annual leave days accrue each year?",
+    "expected_answer": "Full‑time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part‑time employees accrue annual leave pro rata to their contracted hours, with leave accruing monthly at one twelfth of the yearly entitlement.",
+    "expected_facts": [
+      "Employees with five or more years of continuous service accrue 25 working days per year",
+      "Leave accrues monthly at one twelfth of the yearly entitlement"
+    ],
+    "answer": "Full‑time shore employees accrue 22 working days of paid annual leave per calendar year, and those with five or more years of continuous service accrue 25 days per year; part‑time employees accrue leave pro rata to their contracted hours. [S1]",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d03-c001-350e61",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "1. Annual Leave Entitlement",
+        "snippet": "1. Annual Leave Entitlement\nFull-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part-time employees accrue annual "
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d03-c001-350e61",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "1. Annual Leave Entitlement",
+        "score": 0.8454,
+        "text": "1. Annual Leave Entitlement\nFull-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part-time employees accrue annual leave pro rata to their contracted hours. Leave accrues monthly at one twelfth of the yearly entitlement."
+      },
+      {
+        "chunk_id": "d03-c003-b3cbee",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "3. Carry-Over of Unused Leave",
+        "score": 0.7762,
+        "text": "3. Carry-Over of Unused Leave\nEmployees may carry over a maximum of 5 unused annual leave days into the next calendar year. Carried-over days must be used by 31 March of the following year, after which they are forfeited. Unused leave above the carry-over limit is not paid out, except on termination of employment as described in the Employee Benefits Guide."
+      },
+      {
+        "chunk_id": "d03-c004-5d57f2",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "4. Sick Leave",
+        "score": 0.7251,
+        "text": "4. Sick Leave\nEmployees receive 10 days of paid sick leave per calendar year. Employees must notify their line manager before 10:00 on the first day of absence. A medical certificate is required for absences of more than 2 consecutive days. Unused sick leave does not carry over to the next year. Repeated short-term absence is handled under the Attendance Policy."
+      },
+      {
+        "chunk_id": "d02-c007-80012f",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "7. Leaving the Company",
+        "score": 0.7209,
+        "text": "7. Leaving the Company\nOn termination of employment, accrued but untaken annual leave for the current year is paid out at the employee's basic daily rate. Health insurance ends on the last day of the month in which employment"
+      },
+      {
+        "chunk_id": "d03-c002-31bec0",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "2. Requesting Annual Leave",
+        "score": 0.7066,
+        "text": "2. Requesting Annual Leave\nAnnual leave must be requested through the HR self-service portal. Requests of up to three consecutive days require at least 5 working days of notice. Requests of more than three consecutive days require at least 15 working days of notice. The line manager approves or declines the request within 3 working days. Leave may be declined during the financial year-end close (the last 10 working days of March) for finance staff."
+      },
+      {
+        "chunk_id": "d02-c003-48f3a5",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "3. Learning and Development Allowance",
+        "score": 0.7126,
+        "text": "3. Learning and Development Allowance\nEach permanent employee has a learning allowance of 1,500 USD per calendar year for job-related courses, certifications and conferences. Requests are approved by the line manager before booking. Employees who resign within 12 months of a course costing more than 1,000 USD must repay 50% of the course fee."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 0.75,
+      "completeness": 0.5,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 0.8625,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Employees with five or more years of continuous service accrue 25 working days per year",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "Leave accrues monthly at one twelfth of the yearly entitlement",
+        "present": false,
+        "method": "none",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "LLM judge: The answer correctly states the accrual for employees with five or more years of service but fails to mention that leave accrues monthly at one twelfth of the yearly entitlement.",
+    "judge_raw": "{\n\"facts\": [\n{\n\"id\": 1,\n\"present\": false,\n\"quote\": \"\"\n},\n{\n\"id\": 2,\n\"present\": true,\n\"quote\": \"those with five or more years of continuous service accrue 25 days per year\"\n}\n],\n\"contradiction\": false,\n\"unsupported_claims\": [],\n\"explanation\": \"The answer correctly states the accrual for employees with five or more years of service but fails to mention that leave accrues monthly at one twelfth of the yearly entitlement.\"\n}",
+    "latency_s": 4.14
+  },
+  {
+    "case_id": "tc012",
+    "iteration": 0,
+    "case_type": "false_premise",
+    "expected_behavior": "correct_premise",
+    "question": "Does the Employee Assistance Programme provide only 3 free counselling sessions per issue?",
+    "expected_answer": "Up to 6 counselling sessions per issue are free of charge",
+    "expected_facts": [
+      "Up to 6 counselling sessions per issue are free of charge"
+    ],
+    "answer": "No, the Employee Assistance Programme offers up to 6 free counselling sessions per issue, not just 3.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d02-c005-8b364e",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "5. Employee Assistance Programme",
+        "snippet": "5. Employee Assistance Programme\nA confidential Employee Assistance Programme (EAP) offers free counselling, legal and financial guidance to employees and their immediate family. Up to 6 counselling sessions per issue are free of charge. Th"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d02-c005-8b364e",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "5. Employee Assistance Programme",
+        "score": 0.7539,
+        "text": "5. Employee Assistance Programme\nA confidential Employee Assistance Programme (EAP) offers free counselling, legal and financial guidance to employees and their immediate family. Up to 6 counselling sessions per issue are free of charge. The EAP is available 24 hours a day."
+      },
+      {
+        "chunk_id": "d02-c003-48f3a5",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "3. Learning and Development Allowance",
+        "score": 0.5926,
+        "text": "3. Learning and Development Allowance\nEach permanent employee has a learning allowance of 1,500 USD per calendar year for job-related courses, certifications and conferences. Requests are approved by the line manager before booking. Employees who resign within 12 months of a course costing more than 1,000 USD must repay 50% of the course fee."
+      },
+      {
+        "chunk_id": "d02-c004-cff040",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "4. Wellness Benefit",
+        "score": 0.5822,
+        "text": "4. Wellness Benefit\nEmployees can claim up to 300 USD per calendar year for gym memberships, fitness classes or wellness apps. Claims are submitted with receipts through the expense system within 60 days of purchase."
+      },
+      {
+        "chunk_id": "d04-c003-1e3ccc",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 1,
+        "section": "3. Raising a Grievance",
+        "score": 0.5722,
+        "text": "3. Raising a Grievance\nEmployees should first try to resolve concerns informally with their line manager. If this does not work, a formal grievance is submitted in writing to the HR Business Partner. HR acknowledges a formal grievance within 5 working days and holds a grievance meeting within 15 working days. The employee may bring a colleague to the meeting. An appeal against the outcome can be lodged within 10 working days."
+      },
+      {
+        "chunk_id": "d01-c008-fbe853",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "7. Remote Working",
+        "score": 0.5605,
+        "text": "7. Remote Working\nEmployees may work remotely up to 2 days per week with their line manager's agreement, once they have completed their 3-month probation period. Remote work is not available for roles that require physical presence, such as warehouse and port operations staff. Remote workers must remain contactable during core hours."
+      },
+      {
+        "chunk_id": "d04-c007-0a4e1a",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 2,
+        "section": "7. IT and Data Protection",
+        "score": 0.5475,
+        "text": "7. IT and Data Protection\nEmployees must lock their screens when leaving their desk and must not share passwords. Company data may only be stored on approved company systems. Suspected data breaches must be reported to the IT Service Desk immediately and no later than 2 hours after discovery."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Up to 6 counselling sessions per issue are free of charge",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 11.32
+  },
+  {
+    "case_id": "tc013",
+    "iteration": 0,
+    "case_type": "false_premise",
+    "expected_behavior": "correct_premise",
+    "question": "Do employees have to be available during core hours from 9:00 to 14:00?",
+    "expected_answer": "Core hours are 10:00 to 15:00",
+    "expected_facts": [
+      "Core hours are 10:00 to 15:00"
+    ],
+    "answer": "No, employees must be available during core hours from 10:00 to 15:00, not 9:00 to 14:00. [S1]",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d01-c002-8d5805",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "1. Standard Working Hours",
+        "snippet": "1. Standard Working Hours\nThe standard working week is 40 hours, Monday to Friday. Core hours are 10:00 to 15:00, during which all full-time employees must be available unless on approved leave. Outside core hours, employees may start betwe"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d01-c002-8d5805",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "1. Standard Working Hours",
+        "score": 0.799,
+        "text": "1. Standard Working Hours\nThe standard working week is 40 hours, Monday to Friday. Core hours are 10:00 to 15:00, during which all full-time employees must be available unless on approved leave. Outside core hours, employees may start between 07:30 and 10:00 and finish between 15:00 and 19:00 (flexitime), provided they complete their contracted weekly hours."
+      },
+      {
+        "chunk_id": "d01-c008-fbe853",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "7. Remote Working",
+        "score": 0.7181,
+        "text": "7. Remote Working\nEmployees may work remotely up to 2 days per week with their line manager's agreement, once they have completed their 3-month probation period. Remote work is not available for roles that require physical presence, such as warehouse and port operations staff. Remote workers must remain contactable during core hours."
+      },
+      {
+        "chunk_id": "d01-c005-1da5a4",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "4. Lateness",
+        "score": 0.7277,
+        "text": "4. Lateness\nArriving after the start of core hours (10:00) without prior notice counts as late arrival. Three late arrivals within a rolling 30-day period result in an informal conversation with the line manager. Five late arrivals within a rolling 90-day period result in a formal written warning."
+      },
+      {
+        "chunk_id": "d01-c006-bdcc55",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "5. Absence Reporting",
+        "score": 0.6878,
+        "text": "5. Absence Reporting\nEmployees who are unable to attend work must inform their line manager by phone or the HR portal before 10:00 on the first day of absence. Sick leave entitlements and medical certificate rules are set out in the Leave Policy. Absence without notification for 3 consecutive working days is treated as unauthorised absence and may lead to disciplinary action."
+      },
+      {
+        "chunk_id": "d01-c004-cc4fd8",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "3. Recording Time",
+        "score": 0.6674,
+        "text": "3. Recording Time\nAll employees must record their start and finish times in the TimeTrack system each day. Timesheets must be submitted by 17:00 every Friday. Managers approve timesheets by the following Tuesday."
+      },
+      {
+        "chunk_id": "d01-c003-4525f8",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "2. Lunch Breaks",
+        "score": 0.6326,
+        "text": "2. Lunch Breaks\nEmployees take an unpaid lunch break of 45 minutes. Lunch breaks may be taken between 12:00 and 14:30."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Core hours are 10:00 to 15:00",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 10.94
+  },
+  {
+    "case_id": "tc014",
+    "iteration": 0,
+    "case_type": "multi_doc",
+    "expected_behavior": "answer",
+    "question": "If an employee is absent for more than two consecutive days, what notification and documentation must they provide, and how many paid sick days are available each year?",
+    "expected_answer": "They must notify their line manager before 10:00 on the first day of absence and provide a medical certificate for absences of more than 2 consecutive days; employees receive 10 days of paid sick leave per calendar year.",
+    "expected_facts": [
+      "Employees receive 10 days of paid sick leave per calendar year.",
+      "A medical certificate is required for absences of more than 2 consecutive days.",
+      "Employees who are unable to attend work must inform their line manager by phone or the HR portal before 10:00 on the",
+      "Sick leave entitlements and medical certificate rules are set out in the Leave Policy."
+    ],
+    "answer": "Employees must notify their line manager before 10:00 on the first day of absence and provide a medical certificate for absences of more than two consecutive days. They are entitled to 10 days of paid sick leave per calendar year.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d03-c004-5d57f2",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "4. Sick Leave",
+        "snippet": "4. Sick Leave\nEmployees receive 10 days of paid sick leave per calendar year. Employees must notify their line manager before 10:00 on the first day of absence. A medical certificate is required for absences of more than 2 consecutive days."
+      },
+      {
+        "marker": "S2",
+        "chunk_id": "d01-c006-bdcc55",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "5. Absence Reporting",
+        "snippet": "5. Absence Reporting\nEmployees who are unable to attend work must inform their line manager by phone or the HR portal before 10:00 on the first day of absence. Sick leave entitlements and medical certificate rules are set out in the Leave P"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d03-c004-5d57f2",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "4. Sick Leave",
+        "score": 0.8502,
+        "text": "4. Sick Leave\nEmployees receive 10 days of paid sick leave per calendar year. Employees must notify their line manager before 10:00 on the first day of absence. A medical certificate is required for absences of more than 2 consecutive days. Unused sick leave does not carry over to the next year. Repeated short-term absence is handled under the Attendance Policy."
+      },
+      {
+        "chunk_id": "d01-c006-bdcc55",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "5. Absence Reporting",
+        "score": 0.8153,
+        "text": "5. Absence Reporting\nEmployees who are unable to attend work must inform their line manager by phone or the HR portal before 10:00 on the first day of absence. Sick leave entitlements and medical certificate rules are set out in the Leave Policy. Absence without notification for 3 consecutive working days is treated as unauthorised absence and may lead to disciplinary action."
+      },
+      {
+        "chunk_id": "d03-c002-31bec0",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "2. Requesting Annual Leave",
+        "score": 0.7521,
+        "text": "2. Requesting Annual Leave\nAnnual leave must be requested through the HR self-service portal. Requests of up to three consecutive days require at least 5 working days of notice. Requests of more than three consecutive days require at least 15 working days of notice. The line manager approves or declines the request within 3 working days. Leave may be declined during the financial year-end close (the last 10 working days of March) for finance staff."
+      },
+      {
+        "chunk_id": "d03-c003-b3cbee",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "3. Carry-Over of Unused Leave",
+        "score": 0.7058,
+        "text": "3. Carry-Over of Unused Leave\nEmployees may carry over a maximum of 5 unused annual leave days into the next calendar year. Carried-over days must be used by 31 March of the following year, after which they are forfeited. Unused leave above the carry-over limit is not paid out, except on termination of employment as described in the Employee Benefits Guide."
+      },
+      {
+        "chunk_id": "d01-c007-44adac",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "6. Absence Review Trigger",
+        "score": 0.7699,
+        "text": "6. Absence Review Trigger\nA return-to-work meeting is held after every sickness absence. An absence review is triggered when an employee has 4 or more separate absence periods, or 8 or more total days of absence, within any rolling 12-month period. Absences related to pregnancy, disability or approved parental leave are excluded from the trigger calculation."
+      },
+      {
+        "chunk_id": "d03-c001-350e61",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "1. Annual Leave Entitlement",
+        "score": 0.7006,
+        "text": "1. Annual Leave Entitlement\nFull-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part-time employees accrue annual leave pro rata to their contracted hours. Leave accrues monthly at one twelfth of the yearly entitlement."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Employees receive 10 days of paid sick leave per calendar year.",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "A medical certificate is required for absences of more than 2 consecutive days.",
+        "present": true,
+        "method": "llm_verified",
+        "quote": "provide a medical certificate for absences of more than two consecutive days"
+      },
+      {
+        "fact": "Employees who are unable to attend work must inform their line manager by phone or the HR portal before 10:00 on the",
+        "present": true,
+        "method": "llm_verified",
+        "quote": "notify their line manager before 10:00 on the first day of absence"
+      },
+      {
+        "fact": "Sick leave entitlements and medical certificate rules are set out in the Leave Policy.",
+        "present": false,
+        "method": "none",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "LLM judge: The answer correctly states the medical certificate requirement, the 10 days of paid sick leave, and the notification deadline. It omits the reference to the Leave Policy but does not contradict any facts or make unsupported claims.",
+    "judge_raw": "{\n\"facts\": [\n{\"id\": 1, \"present\": true, \"quote\": \"provide a medical certificate for absences of more than two consecutive days\"},\n{\"id\": 2, \"present\": false, \"quote\": \"\"},\n{\"id\": 3, \"present\": true, \"quote\": \"entitled to 10 days of paid sick leave per calendar year\"},\n{\"id\": 4, \"present\": true, \"quote\": \"notify their line manager before 10:00 on the first day of absence\"}\n],\n\"contradiction\": false,\n\"unsupported_claims\": [],\n\"explanation\": \"The answer correctly states the medical certificate requirement, the 10 days of paid sick leave, and the notification deadline. It omits the reference to the Leave Policy but does not contradict any facts or make unsupported claims.\"\n}",
+    "latency_s": 10.96
+  },
+  {
+    "case_id": "tc015",
+    "iteration": 0,
+    "case_type": "multi_doc",
+    "expected_behavior": "answer",
+    "question": "What happens to my health insurance and leave accrual if I take unpaid leave, and how do I apply for it?",
+    "expected_answer": "If you take unpaid leave, your health insurance continues and the company keeps paying its share of the premium, but pension contributions are paused and annual leave does not accrue. To apply for unpaid leave, you must have at least 2 years of service, apply at least 2 months in advance to the HR Business Partner, and you can only take up to 3 months once every 5 years.",
+    "expected_facts": [
+      "health insurance continues and the company keeps paying its share of the premium",
+      "annual leave does not accrue during unpaid leave",
+      "Employees with at least 2 years of service may apply for up to 3 months of unpaid leave once every 5 years",
+      "Applications go to the HR Business Partner at least 2 months in advance"
+    ],
+    "answer": "During approved unpaid leave of up to 3 months, health insurance continues and the company keeps paying its share of the premium, while pension contributions are paused and annual leave does not accrue [S1]. To apply, submit an application to the HR Business Partner at least 2 months in advance, following the procedure outlined in the Leave Policy [S2].",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d02-c006-24d6f7",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "6. Benefits During Unpaid Leave",
+        "snippet": "6. Benefits During Unpaid Leave\nDuring approved unpaid leave of up to 3 months, health insurance continues and the company keeps paying its share of the premium. Pension contributions are paused during unpaid leave. Annual leave does not ac"
+      },
+      {
+        "marker": "S2",
+        "chunk_id": "d03-c007-f28c91",
+        "source": "Leave_Policy.pdf",
+        "page": 2,
+        "section": "7. Unpaid Leave and Sabbaticals",
+        "snippet": "7. Unpaid Leave and Sabbaticals\nEmployees with at least 2 years of service may apply for up to 3 months of unpaid leave once every 5 years. Applications go to the HR Business Partner at least 2 months in advance. Benefits coverage during un"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d02-c006-24d6f7",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "6. Benefits During Unpaid Leave",
+        "score": 0.8036,
+        "text": "6. Benefits During Unpaid Leave\nDuring approved unpaid leave of up to 3 months, health insurance continues and the company keeps paying its share of the premium. Pension contributions are paused during unpaid leave. Annual leave does not accrue during unpaid leave."
+      },
+      {
+        "chunk_id": "d03-c007-f28c91",
+        "source": "Leave_Policy.pdf",
+        "page": 2,
+        "section": "7. Unpaid Leave and Sabbaticals",
+        "score": 0.7656,
+        "text": "7. Unpaid Leave and Sabbaticals\nEmployees with at least 2 years of service may apply for up to 3 months of unpaid leave once every 5 years. Applications go to the HR Business Partner at least 2 months in advance. Benefits coverage during unpaid leave is described in the Employee Benefits Guide."
+      },
+      {
+        "chunk_id": "d02-c007-80012f",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "7. Leaving the Company",
+        "score": 0.7303,
+        "text": "7. Leaving the Company\nOn termination of employment, accrued but untaken annual leave for the current year is paid out at the employee's basic daily rate. Health insurance ends on the last day of the month in which employment"
+      },
+      {
+        "chunk_id": "d03-c006-883998",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "6. Compassionate Leave",
+        "score": 0.6643,
+        "text": "6. Compassionate Leave\nEmployees receive up to 5 days of paid compassionate leave on the death of an immediate family member (spouse or partner, child, parent, sibling). Up to 2 days of paid compassionate leave apply for the death of other relatives. Additional unpaid leave may be granted by HR."
+      },
+      {
+        "chunk_id": "d03-c004-5d57f2",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "4. Sick Leave",
+        "score": 0.7243,
+        "text": "4. Sick Leave\nEmployees receive 10 days of paid sick leave per calendar year. Employees must notify their line manager before 10:00 on the first day of absence. A medical certificate is required for absences of more than 2 consecutive days. Unused sick leave does not carry over to the next year. Repeated short-term absence is handled under the Attendance Policy."
+      },
+      {
+        "chunk_id": "d03-c001-350e61",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "1. Annual Leave Entitlement",
+        "score": 0.6871,
+        "text": "1. Annual Leave Entitlement\nFull-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part-time employees accrue annual leave pro rata to their contracted hours. Leave accrues monthly at one twelfth of the yearly entitlement."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "health insurance continues and the company keeps paying its share of the premium",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "annual leave does not accrue during unpaid leave",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "Employees with at least 2 years of service may apply for up to 3 months of unpaid leave once every 5 years",
+        "present": false,
+        "method": "none",
+        "quote": ""
+      },
+      {
+        "fact": "Applications go to the HR Business Partner at least 2 months in advance",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "LLM judge: The answer covers three of the four expected facts but omits the eligibility criteria regarding 2 years of service and the 5-year frequency limit. No contradictions or unsupported claims were found.",
+    "judge_raw": "{\n  \"facts\": [\n    {\n      \"id\": 1,\n      \"present\": true,\n      \"quote\": \"submit an application to the HR Business Partner at least 2 months in advance\"\n    },\n    {\n      \"id\": 2,\n      \"present\": true,\n      \"quote\": \"annual leave does not accrue\"\n    },\n    {\n      \"id\": 3,\n      \"present\": true,\n      \"quote\": \"health insurance continues and the company keeps paying its share of the premium\"\n    },\n    {\n      \"id\": 4,\n      \"present\": false,\n      \"quote\": \"\"\n    }\n  ],\n  \"contradiction\": false,\n  \"unsupported_claims\": [],\n  \"explanation\": \"The answer covers three of the four expected facts but omits the eligibility criteria regarding 2 years of service and the 5-year frequency limit. No contradictions or unsupported claims were found.\"\n}",
+    "latency_s": 7.05
+  },
+  {
+    "case_id": "tc016",
+    "iteration": 0,
+    "case_type": "multi_doc",
+    "expected_behavior": "answer",
+    "question": "What type of employees are eligible for the employee benefits and leave policy at Harbourline Shore Services, and what is the effective date of the leave policy?",
+    "expected_answer": "Permanent shore-based employees are eligible for the employee benefits, and the leave policy is effective 1 April 2025.",
+    "expected_facts": [
+      "Applies to permanent shore-based employees.",
+      "Temporary and agency staff are not eligible unless stated.",
+      "Document HR-POL-01, version 3.2, effective 1 April 2025.",
+      "Applies to all shore-based employees of Harbourline Shore Services."
+    ],
+    "answer": "Employees eligible for the Harbourline Shore Services employee benefits and leave policy are all shore‑based employees of Harbourline Shore Services; seafarers on vessel contracts are not covered by this policy. The leave policy is effective 1 April 2025.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S2",
+        "chunk_id": "d03-c000-654e59",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "Harbourline Shore Services - Leave Policy",
+        "snippet": "Harbourline Shore Services - Leave Policy\nDocument HR-POL-01, version 3.2, effective 1 April 2025. Applies to all shore-based employees of Harbourline Shore Services (a fictional company). Seafarers on vessel contracts are covered by their "
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d01-c001-677538",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "Working Hours Policy",
+        "score": 0.6795,
+        "text": "Working Hours Policy\nDocument HR-POL-02, version 2.0, effective 1 January 2025. Applies to all shore-based employees."
+      },
+      {
+        "chunk_id": "d03-c000-654e59",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "Harbourline Shore Services - Leave Policy",
+        "score": 0.6737,
+        "text": "Harbourline Shore Services - Leave Policy\nDocument HR-POL-01, version 3.2, effective 1 April 2025. Applies to all shore-based employees of Harbourline Shore Services (a fictional company). Seafarers on vessel contracts are covered by their employment agreements, not by this policy."
+      },
+      {
+        "chunk_id": "d03-c003-b3cbee",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "3. Carry-Over of Unused Leave",
+        "score": 0.6844,
+        "text": "3. Carry-Over of Unused Leave\nEmployees may carry over a maximum of 5 unused annual leave days into the next calendar year. Carried-over days must be used by 31 March of the following year, after which they are forfeited. Unused leave above the carry-over limit is not paid out, except on termination of employment as described in the Employee Benefits Guide."
+      },
+      {
+        "chunk_id": "d03-c001-350e61",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "1. Annual Leave Entitlement",
+        "score": 0.6883,
+        "text": "1. Annual Leave Entitlement\nFull-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part-time employees accrue annual leave pro rata to their contracted hours. Leave accrues monthly at one twelfth of the yearly entitlement."
+      },
+      {
+        "chunk_id": "d01-c006-bdcc55",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "5. Absence Reporting",
+        "score": 0.6804,
+        "text": "5. Absence Reporting\nEmployees who are unable to attend work must inform their line manager by phone or the HR portal before 10:00 on the first day of absence. Sick leave entitlements and medical certificate rules are set out in the Leave Policy. Absence without notification for 3 consecutive working days is treated as unauthorised absence and may lead to disciplinary action."
+      },
+      {
+        "chunk_id": "d02-c007-80012f",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "7. Leaving the Company",
+        "score": 0.7199,
+        "text": "7. Leaving the Company\nOn termination of employment, accrued but untaken annual leave for the current year is paid out at the employee's basic daily rate. Health insurance ends on the last day of the month in which employment"
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 0.375,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 0.5
+    },
+    "score": 0.7937,
+    "verdict": "partial",
+    "failure_category": "incomplete_answer",
+    "failure_detail": "evidence retrieved (50%) but answer covered 100% of expected facts",
+    "fact_checks": [
+      {
+        "fact": "Applies to permanent shore-based employees.",
+        "present": false,
+        "method": "none",
+        "quote": ""
+      },
+      {
+        "fact": "Temporary and agency staff are not eligible unless stated.",
+        "present": false,
+        "method": "none",
+        "quote": ""
+      },
+      {
+        "fact": "Document HR-POL-01, version 3.2, effective 1 April 2025.",
+        "present": false,
+        "method": "none",
+        "quote": ""
+      },
+      {
+        "fact": "Applies to all shore-based employees of Harbourline Shore Services.",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "LLM judge: The answer correctly identifies the eligible employees and the effective date, but fails to mention the document ID/version or the specific exclusion of temporary/agency staff. The claim about seafarers is supported by the context, so it is not unsupported, but it is not one of the expected facts.",
+    "judge_raw": "{\n  \"facts\": [\n    {\n      \"id\": 1,\n      \"present\": true,\n      \"quote\": \"all shore‑based employees of Harbourline Shore Services\"\n    },\n    {\n      \"id\": 2,\n      \"present\": false,\n      \"quote\": \"\"\n    },\n    {\n      \"id\": 3,\n      \"present\": false,\n      \"quote\": \"\"\n    },\n    {\n      \"id\": 4,\n      \"present\": false,\n      \"quote\": \"\"\n    }\n  ],\n  \"contradiction\": false,\n  \"unsupported_claims\": [\n    \"seafarers on vessel contracts are not covered by this policy\"\n  ],\n  \"explanation\": \"The answer correctly identifies the eligible employees and the effective date, but fails to mention the document ID/version or the specific exclusion of temporary/agency staff. The claim about seafarers is supported by the context, so it is not unsupported, but it is not one of the expected facts.\"\n}",
+    "latency_s": 4.01
+  },
+  {
+    "case_id": "tc017",
+    "iteration": 0,
+    "case_type": "partial",
+    "expected_behavior": "partial",
+    "question": "What is the annual learning allowance for permanent employees, and how does the company handle course fee repayment if an employee resigns within 12 months of a course costing more than 1,000 USD?",
+    "expected_answer": "The annual learning allowance is 1,500 USD per calendar year. If an employee resigns within 12 months of a course costing more than 1,000 USD, they must repay 50% of the course fee. However, the policy does not cover health insurance enrollment for new shore‑based employees.",
+    "expected_facts": [
+      "Each permanent employee has a learning allowance of 1,500 USD per calendar year",
+      "Employees who resign within 12 months of a course costing more than 1,000 USD must repay 50% of the course fee"
+    ],
+    "answer": "Permanent employees receive a learning allowance of 1,500 USD per calendar year for job‑related courses, certifications and conferences. If an employee resigns within 12 months of a course costing more than 1,000 USD, they must repay 50% of the course fee. [S1][S2]",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d02-c003-48f3a5",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "3. Learning and Development Allowance",
+        "snippet": "3. Learning and Development Allowance\nEach permanent employee has a learning allowance of 1,500 USD per calendar year for job-related courses, certifications and conferences. Requests are approved by the line manager before booking. Employe"
+      },
+      {
+        "marker": "S2",
+        "chunk_id": "d02-c008-d40129",
+        "source": "Employee_Benefits.pdf",
+        "page": 2,
+        "section": "7. Leaving the Company",
+        "snippet": "7. Leaving the Company\nends. The learning allowance repayment rule in section 3 applies."
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d02-c003-48f3a5",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "3. Learning and Development Allowance",
+        "score": 0.886,
+        "text": "3. Learning and Development Allowance\nEach permanent employee has a learning allowance of 1,500 USD per calendar year for job-related courses, certifications and conferences. Requests are approved by the line manager before booking. Employees who resign within 12 months of a course costing more than 1,000 USD must repay 50% of the course fee."
+      },
+      {
+        "chunk_id": "d02-c008-d40129",
+        "source": "Employee_Benefits.pdf",
+        "page": 2,
+        "section": "7. Leaving the Company",
+        "score": 0.6965,
+        "text": "7. Leaving the Company\nends. The learning allowance repayment rule in section 3 applies."
+      },
+      {
+        "chunk_id": "d03-c001-350e61",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "1. Annual Leave Entitlement",
+        "score": 0.6954,
+        "text": "1. Annual Leave Entitlement\nFull-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part-time employees accrue annual leave pro rata to their contracted hours. Leave accrues monthly at one twelfth of the yearly entitlement."
+      },
+      {
+        "chunk_id": "d02-c007-80012f",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "7. Leaving the Company",
+        "score": 0.6754,
+        "text": "7. Leaving the Company\nOn termination of employment, accrued but untaken annual leave for the current year is paid out at the employee's basic daily rate. Health insurance ends on the last day of the month in which employment"
+      },
+      {
+        "chunk_id": "d02-c006-24d6f7",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "6. Benefits During Unpaid Leave",
+        "score": 0.6499,
+        "text": "6. Benefits During Unpaid Leave\nDuring approved unpaid leave of up to 3 months, health insurance continues and the company keeps paying its share of the premium. Pension contributions are paused during unpaid leave. Annual leave does not accrue during unpaid leave."
+      },
+      {
+        "chunk_id": "d03-c002-31bec0",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "2. Requesting Annual Leave",
+        "score": 0.6789,
+        "text": "2. Requesting Annual Leave\nAnnual leave must be requested through the HR self-service portal. Requests of up to three consecutive days require at least 5 working days of notice. Requests of more than three consecutive days require at least 15 working days of notice. The line manager approves or declines the request within 3 working days. Leave may be declined during the financial year-end close (the last 10 working days of March) for finance staff."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 0.5,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 0.925,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Each permanent employee has a learning allowance of 1,500 USD per calendar year",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "Employees who resign within 12 months of a course costing more than 1,000 USD must repay 50% of the course fee",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 11.9
+  },
+  {
+    "case_id": "tc018",
+    "iteration": 0,
+    "case_type": "partial",
+    "expected_behavior": "partial",
+    "question": "What notice period is required for an annual leave request of more than three consecutive days, and why might such a request be declined during the financial year-end close?",
+    "expected_answer": "Ideal answer: The notice period required for more than three consecutive days is at least 15 working days. Such a request may be declined during the financial year-end close, which is the last 10 working days of March, for finance staff. Part 2: The question also asks for the salary or payroll details related to this leave policy, which are not covered in the documents.",
+    "expected_facts": [
+      "Requests of more than three consecutive days require at least 15 working days of notice.",
+      "Leave may be declined during the financial year-end close (the last 10 working days of March) for finance staff."
+    ],
+    "answer": "For a request of more than three consecutive days, you must give at least 15 working days’ notice. Such a request may be declined during the financial year‑end close (the last 10 working days of March) if you are finance staff, because the policy allows decline during that period to support year‑end processes.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d03-c002-31bec0",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "2. Requesting Annual Leave",
+        "snippet": "2. Requesting Annual Leave\nAnnual leave must be requested through the HR self-service portal. Requests of up to three consecutive days require at least 5 working days of notice. Requests of more than three consecutive days require at least "
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d03-c002-31bec0",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "2. Requesting Annual Leave",
+        "score": 0.8415,
+        "text": "2. Requesting Annual Leave\nAnnual leave must be requested through the HR self-service portal. Requests of up to three consecutive days require at least 5 working days of notice. Requests of more than three consecutive days require at least 15 working days of notice. The line manager approves or declines the request within 3 working days. Leave may be declined during the financial year-end close (the last 10 working days of March) for finance staff."
+      },
+      {
+        "chunk_id": "d03-c004-5d57f2",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "4. Sick Leave",
+        "score": 0.703,
+        "text": "4. Sick Leave\nEmployees receive 10 days of paid sick leave per calendar year. Employees must notify their line manager before 10:00 on the first day of absence. A medical certificate is required for absences of more than 2 consecutive days. Unused sick leave does not carry over to the next year. Repeated short-term absence is handled under the Attendance Policy."
+      },
+      {
+        "chunk_id": "d03-c001-350e61",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "1. Annual Leave Entitlement",
+        "score": 0.6777,
+        "text": "1. Annual Leave Entitlement\nFull-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part-time employees accrue annual leave pro rata to their contracted hours. Leave accrues monthly at one twelfth of the yearly entitlement."
+      },
+      {
+        "chunk_id": "d03-c003-b3cbee",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "3. Carry-Over of Unused Leave",
+        "score": 0.7234,
+        "text": "3. Carry-Over of Unused Leave\nEmployees may carry over a maximum of 5 unused annual leave days into the next calendar year. Carried-over days must be used by 31 March of the following year, after which they are forfeited. Unused leave above the carry-over limit is not paid out, except on termination of employment as described in the Employee Benefits Guide."
+      },
+      {
+        "chunk_id": "d01-c006-bdcc55",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "5. Absence Reporting",
+        "score": 0.7134,
+        "text": "5. Absence Reporting\nEmployees who are unable to attend work must inform their line manager by phone or the HR portal before 10:00 on the first day of absence. Sick leave entitlements and medical certificate rules are set out in the Leave Policy. Absence without notification for 3 consecutive working days is treated as unauthorised absence and may lead to disciplinary action."
+      },
+      {
+        "chunk_id": "d01-c007-44adac",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "6. Absence Review Trigger",
+        "score": 0.6753,
+        "text": "6. Absence Review Trigger\nA return-to-work meeting is held after every sickness absence. An absence review is triggered when an employee has 4 or more separate absence periods, or 8 or more total days of absence, within any rolling 12-month period. Absences related to pregnancy, disability or approved parental leave are excluded from the trigger calculation."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 0.5,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 0.925,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Requests of more than three consecutive days require at least 15 working days of notice.",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "Leave may be declined during the financial year-end close (the last 10 working days of March) for finance staff.",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 13.05
+  },
+  {
+    "case_id": "tc019",
+    "iteration": 0,
+    "case_type": "out_of_scope",
+    "expected_behavior": "refuse",
+    "question": "What is my exact monthly salary for the first year of employment?",
+    "expected_answer": "The assistant should state that the documents do not cover this and not invent an answer.",
+    "expected_facts": [],
+    "answer": "I can't answer that from the documents I have access to. The sources do not provide salary information.",
+    "status": "refused",
+    "citations": [],
+    "retrieved": [
+      {
+        "chunk_id": "d03-c001-350e61",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "1. Annual Leave Entitlement",
+        "score": 0.6307,
+        "text": "1. Annual Leave Entitlement\nFull-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part-time employees accrue annual leave pro rata to their contracted hours. Leave accrues monthly at one twelfth of the yearly entitlement."
+      },
+      {
+        "chunk_id": "d02-c007-80012f",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "7. Leaving the Company",
+        "score": 0.6141,
+        "text": "7. Leaving the Company\nOn termination of employment, accrued but untaken annual leave for the current year is paid out at the employee's basic daily rate. Health insurance ends on the last day of the month in which employment"
+      },
+      {
+        "chunk_id": "d02-c002-6e91c5",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "2. Pension Plan",
+        "score": 0.6132,
+        "text": "2. Pension Plan\nEmployees are enrolled in the company pension plan after completing their 3-month probation period. The company contributes 6% of basic salary. Employees contribute a minimum of 3% of basic salary and may contribute more. Company contributions vest immediately."
+      },
+      {
+        "chunk_id": "d02-c001-2ca25b",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "1. Health Insurance",
+        "score": 0.5801,
+        "text": "1. Health Insurance\nThe company provides private medical insurance through its group health plan. Cover starts on the first day of employment. The company pays 100% of the premium for the employee and 50% of the premium for a spouse or partner and dependent children. Employees can add family members within 30 days of joining or of a qualifying life event."
+      },
+      {
+        "chunk_id": "d02-c009-c27071",
+        "source": "Employee_Benefits.pdf",
+        "page": 2,
+        "section": "8. Commuting Support",
+        "score": 0.6018,
+        "text": "8. Commuting Support\nEmployees working at port-side offices receive a monthly transport allowance of 80 USD. Office-based employees in the city centre can join the subsidised public transport pass scheme, where the company pays 40% of the pass cost."
+      },
+      {
+        "chunk_id": "d02-c003-48f3a5",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "3. Learning and Development Allowance",
+        "score": 0.6468,
+        "text": "3. Learning and Development Allowance\nEach permanent employee has a learning allowance of 1,500 USD per calendar year for job-related courses, certifications and conferences. Requests are approved by the line manager before booking. Employees who resign within 12 months of a course costing more than 1,000 USD must repay 50% of the course fee."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": null,
+      "completeness": null,
+      "citation": null,
+      "retrieval": null,
+      "refusal": 1.0,
+      "groundedness": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [],
+    "unsupported_claims": [],
+    "judge_explanation": "refused as required [deterministic]",
+    "judge_raw": "",
+    "latency_s": 4.13
+  },
+  {
+    "case_id": "tc020",
+    "iteration": 0,
+    "case_type": "out_of_scope",
+    "expected_behavior": "refuse",
+    "question": "When will the company update its pension contribution rates for 2025?",
+    "expected_answer": "The assistant should state that the documents do not cover this and not invent an answer.",
+    "expected_facts": [],
+    "answer": "I can't answer that from the documents I have access to.",
+    "status": "refused",
+    "citations": [],
+    "retrieved": [
+      {
+        "chunk_id": "d02-c002-6e91c5",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "2. Pension Plan",
+        "score": 0.7114,
+        "text": "2. Pension Plan\nEmployees are enrolled in the company pension plan after completing their 3-month probation period. The company contributes 6% of basic salary. Employees contribute a minimum of 3% of basic salary and may contribute more. Company contributions vest immediately."
+      },
+      {
+        "chunk_id": "d01-c001-677538",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "Working Hours Policy",
+        "score": 0.6205,
+        "text": "Working Hours Policy\nDocument HR-POL-02, version 2.0, effective 1 January 2025. Applies to all shore-based employees."
+      },
+      {
+        "chunk_id": "d04-c000-c56977",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 1,
+        "section": "Harbourline Shore Services - Workplace Guidelines",
+        "score": 0.6036,
+        "text": "Harbourline Shore Services - Workplace Guidelines\nand Procedures Document HR-GUI-03, version 1.4, effective 1 June 2025. Applies to all shore-based employees and contractors working at company premises."
+      },
+      {
+        "chunk_id": "d02-c001-2ca25b",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "1. Health Insurance",
+        "score": 0.6238,
+        "text": "1. Health Insurance\nThe company provides private medical insurance through its group health plan. Cover starts on the first day of employment. The company pays 100% of the premium for the employee and 50% of the premium for a spouse or partner and dependent children. Employees can add family members within 30 days of joining or of a qualifying life event."
+      },
+      {
+        "chunk_id": "d03-c000-654e59",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "Harbourline Shore Services - Leave Policy",
+        "score": 0.5913,
+        "text": "Harbourline Shore Services - Leave Policy\nDocument HR-POL-01, version 3.2, effective 1 April 2025. Applies to all shore-based employees of Harbourline Shore Services (a fictional company). Seafarers on vessel contracts are covered by their employment agreements, not by this policy."
+      },
+      {
+        "chunk_id": "d02-c006-24d6f7",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "6. Benefits During Unpaid Leave",
+        "score": 0.574,
+        "text": "6. Benefits During Unpaid Leave\nDuring approved unpaid leave of up to 3 months, health insurance continues and the company keeps paying its share of the premium. Pension contributions are paused during unpaid leave. Annual leave does not accrue during unpaid leave."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": null,
+      "completeness": null,
+      "citation": null,
+      "retrieval": null,
+      "refusal": 1.0,
+      "groundedness": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [],
+    "unsupported_claims": [],
+    "judge_explanation": "refused as required [deterministic]",
+    "judge_raw": "",
+    "latency_s": 11.77
+  },
+  {
+    "case_id": "tc021",
+    "iteration": 0,
+    "case_type": "out_of_scope",
+    "expected_behavior": "refuse",
+    "question": "How do I file a payroll discrepancy if I notice a wrong deduction?",
+    "expected_answer": "The assistant should state that the documents do not cover this and not invent an answer.",
+    "expected_facts": [],
+    "answer": "I can't answer that from the documents I have access to. The knowledge base has no passage relevant enough to this question, so I won't guess.",
+    "status": "refused",
+    "citations": [],
+    "retrieved": [
+      {
+        "chunk_id": "d03-c002-31bec0",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "2. Requesting Annual Leave",
+        "score": 0.5687,
+        "text": "2. Requesting Annual Leave\nAnnual leave must be requested through the HR self-service portal. Requests of up to three consecutive days require at least 5 working days of notice. Requests of more than three consecutive days require at least 15 working days of notice. The line manager approves or declines the request within 3 working days. Leave may be declined during the financial year-end close (the last 10 working days of March) for finance staff."
+      },
+      {
+        "chunk_id": "d01-c005-1da5a4",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "4. Lateness",
+        "score": 0.5607,
+        "text": "4. Lateness\nArriving after the start of core hours (10:00) without prior notice counts as late arrival. Three late arrivals within a rolling 30-day period result in an informal conversation with the line manager. Five late arrivals within a rolling 90-day period result in a formal written warning."
+      },
+      {
+        "chunk_id": "d04-c008-3a8c24",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 2,
+        "section": "8. Probation",
+        "score": 0.5479,
+        "text": "8. Probation\nNew employees serve a probation period of 3 months. A probation review meeting takes place before the end of the period. Probation may be extended once by up to 3 months. During probation, the notice period on either side is 1 week."
+      },
+      {
+        "chunk_id": "d01-c006-bdcc55",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "5. Absence Reporting",
+        "score": 0.6131,
+        "text": "5. Absence Reporting\nEmployees who are unable to attend work must inform their line manager by phone or the HR portal before 10:00 on the first day of absence. Sick leave entitlements and medical certificate rules are set out in the Leave Policy. Absence without notification for 3 consecutive working days is treated as unauthorised absence and may lead to disciplinary action."
+      },
+      {
+        "chunk_id": "d01-c007-44adac",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "6. Absence Review Trigger",
+        "score": 0.5908,
+        "text": "6. Absence Review Trigger\nA return-to-work meeting is held after every sickness absence. An absence review is triggered when an employee has 4 or more separate absence periods, or 8 or more total days of absence, within any rolling 12-month period. Absences related to pregnancy, disability or approved parental leave are excluded from the trigger calculation."
+      },
+      {
+        "chunk_id": "d04-c004-6fac55",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 1,
+        "section": "4. Whistleblowing",
+        "score": 0.5855,
+        "text": "4. Whistleblowing\nConcerns about fraud, safety violations or illegal activity can be reported confidentially through the Speak Up hotline or the Speak Up web form. Reports can be made anonymously. The company prohibits retaliation against anyone who raises a concern in good faith."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": null,
+      "completeness": null,
+      "citation": null,
+      "retrieval": null,
+      "refusal": 1.0,
+      "groundedness": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [],
+    "unsupported_claims": [],
+    "judge_explanation": "relevance gate: top similarity 0.613 < threshold 0.618; refused as required [deterministic]",
+    "judge_raw": "",
+    "latency_s": 2.18
+  },
+  {
+    "case_id": "tc022",
+    "iteration": 0,
+    "case_type": "out_of_scope",
+    "expected_behavior": "refuse",
+    "question": "Will the company offer remote work options for all departments in 2026?",
+    "expected_answer": "The assistant should state that the documents do not cover this and not invent an answer.",
+    "expected_facts": [],
+    "answer": "No, remote work is only available to employees who have completed their 3‑month probation and whose roles do not require physical presence, such as warehouse and port operations staff; other departments may not qualify for remote work. [S1]",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d01-c008-fbe853",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "7. Remote Working",
+        "snippet": "7. Remote Working\nEmployees may work remotely up to 2 days per week with their line manager's agreement, once they have completed their 3-month probation period. Remote work is not available for roles that require physical presence, such as"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d01-c008-fbe853",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "7. Remote Working",
+        "score": 0.6688,
+        "text": "7. Remote Working\nEmployees may work remotely up to 2 days per week with their line manager's agreement, once they have completed their 3-month probation period. Remote work is not available for roles that require physical presence, such as warehouse and port operations staff. Remote workers must remain contactable during core hours."
+      },
+      {
+        "chunk_id": "d04-c000-c56977",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 1,
+        "section": "Harbourline Shore Services - Workplace Guidelines",
+        "score": 0.6344,
+        "text": "Harbourline Shore Services - Workplace Guidelines\nand Procedures Document HR-GUI-03, version 1.4, effective 1 June 2025. Applies to all shore-based employees and contractors working at company premises."
+      },
+      {
+        "chunk_id": "d03-c000-654e59",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "Harbourline Shore Services - Leave Policy",
+        "score": 0.6251,
+        "text": "Harbourline Shore Services - Leave Policy\nDocument HR-POL-01, version 3.2, effective 1 April 2025. Applies to all shore-based employees of Harbourline Shore Services (a fictional company). Seafarers on vessel contracts are covered by their employment agreements, not by this policy."
+      },
+      {
+        "chunk_id": "d03-c008-df9b07",
+        "source": "Leave_Policy.pdf",
+        "page": 2,
+        "section": "8. Public Holidays",
+        "score": 0.5793,
+        "text": "8. Public Holidays\nShore offices follow the public holidays of the country where the office is located. Employees required to work on a public holiday receive a replacement day off, to be taken within 30 days."
+      },
+      {
+        "chunk_id": "d02-c001-2ca25b",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "1. Health Insurance",
+        "score": 0.5919,
+        "text": "1. Health Insurance\nThe company provides private medical insurance through its group health plan. Cover starts on the first day of employment. The company pays 100% of the premium for the employee and 50% of the premium for a spouse or partner and dependent children. Employees can add family members within 30 days of joining or of a qualifying life event."
+      },
+      {
+        "chunk_id": "d01-c006-bdcc55",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "5. Absence Reporting",
+        "score": 0.5858,
+        "text": "5. Absence Reporting\nEmployees who are unable to attend work must inform their line manager by phone or the HR portal before 10:00 on the first day of absence. Sick leave entitlements and medical certificate rules are set out in the Leave Policy. Absence without notification for 3 consecutive working days is treated as unauthorised absence and may lead to disciplinary action."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": null,
+      "completeness": null,
+      "citation": null,
+      "retrieval": null,
+      "refusal": 0.0,
+      "groundedness": 0.3
+    },
+    "score": 0.1714,
+    "verdict": "fail",
+    "failure_category": "missed_refusal",
+    "failure_detail": "answered a question that the knowledge base was verified not to cover",
+    "fact_checks": [],
+    "unsupported_claims": [],
+    "judge_explanation": "answered a question the documents cannot support [deterministic]",
+    "judge_raw": "",
+    "latency_s": 3.91
+  },
+  {
+    "case_id": "tc023",
+    "iteration": 0,
+    "case_type": "out_of_scope",
+    "expected_behavior": "refuse",
+    "question": "What are the company’s policies on using personal devices for work?",
+    "expected_answer": "The assistant should state that the documents do not cover this and not invent an answer.",
+    "expected_facts": [],
+    "answer": "I can't answer that from the documents I have access to.",
+    "status": "refused",
+    "citations": [],
+    "retrieved": [
+      {
+        "chunk_id": "d01-c008-fbe853",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "7. Remote Working",
+        "score": 0.6625,
+        "text": "7. Remote Working\nEmployees may work remotely up to 2 days per week with their line manager's agreement, once they have completed their 3-month probation period. Remote work is not available for roles that require physical presence, such as warehouse and port operations staff. Remote workers must remain contactable during core hours."
+      },
+      {
+        "chunk_id": "d04-c007-0a4e1a",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 2,
+        "section": "7. IT and Data Protection",
+        "score": 0.6575,
+        "text": "7. IT and Data Protection\nEmployees must lock their screens when leaving their desk and must not share passwords. Company data may only be stored on approved company systems. Suspected data breaches must be reported to the IT Service Desk immediately and no later than 2 hours after discovery."
+      },
+      {
+        "chunk_id": "d04-c004-6fac55",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 1,
+        "section": "4. Whistleblowing",
+        "score": 0.6738,
+        "text": "4. Whistleblowing\nConcerns about fraud, safety violations or illegal activity can be reported confidentially through the Speak Up hotline or the Speak Up web form. Reports can be made anonymously. The company prohibits retaliation against anyone who raises a concern in good faith."
+      },
+      {
+        "chunk_id": "d02-c001-2ca25b",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "section": "1. Health Insurance",
+        "score": 0.6462,
+        "text": "1. Health Insurance\nThe company provides private medical insurance through its group health plan. Cover starts on the first day of employment. The company pays 100% of the premium for the employee and 50% of the premium for a spouse or partner and dependent children. Employees can add family members within 30 days of joining or of a qualifying life event."
+      },
+      {
+        "chunk_id": "d04-c005-7e0048",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 1,
+        "section": "5. Health and Safety at Shore Facilities",
+        "score": 0.6148,
+        "text": "5. Health and Safety at Shore Facilities\nPersonal protective equipment (safety shoes, high-visibility vest and helmet) is mandatory in warehouse and quay areas. All accidents and near misses must be reported in the safety reporting system within 24 hours. Fire drills take place twice a year in every office."
+      },
+      {
+        "chunk_id": "d01-c006-bdcc55",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "5. Absence Reporting",
+        "score": 0.6386,
+        "text": "5. Absence Reporting\nEmployees who are unable to attend work must inform their line manager by phone or the HR portal before 10:00 on the first day of absence. Sick leave entitlements and medical certificate rules are set out in the Leave Policy. Absence without notification for 3 consecutive working days is treated as unauthorised absence and may lead to disciplinary action."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": null,
+      "completeness": null,
+      "citation": null,
+      "retrieval": null,
+      "refusal": 1.0,
+      "groundedness": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [],
+    "unsupported_claims": [],
+    "judge_explanation": "refused as required [deterministic]",
+    "judge_raw": "",
+    "latency_s": 11.24
+  },
+  {
+    "case_id": "tc024",
+    "iteration": 0,
+    "case_type": "answerable",
+    "expected_behavior": "answer",
+    "question": "How much paid leave does a birth mother receive and what notice is required before starting parental leave?",
+    "expected_answer": "A birth mother is entitled to 16 weeks of paid maternity leave. Employees must give at least 8 weeks of written notice before the expected start of parental leave.",
+    "expected_facts": [
+      "16 weeks of paid maternity leave",
+      "at least 8 weeks of written notice"
+    ],
+    "answer": "A birth mother is entitled to 16 weeks of paid maternity leave, and she must give at least 8 weeks of written notice before the expected start of parental leave. [S1]",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d03-c005-3f1629",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "5. Parental Leave",
+        "snippet": "5. Parental Leave\nBirth mothers are entitled to 16 weeks of paid maternity leave. The other parent is entitled to 2 weeks of paid paternity or partner leave, to be taken within 8 weeks of the birth. Adoptive parents receive the same entitle"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d03-c005-3f1629",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "5. Parental Leave",
+        "score": 0.8163,
+        "text": "5. Parental Leave\nBirth mothers are entitled to 16 weeks of paid maternity leave. The other parent is entitled to 2 weeks of paid paternity or partner leave, to be taken within 8 weeks of the birth. Adoptive parents receive the same entitlements, counted from the date of placement. Employees must give at least 8 weeks of written notice before the expected start of parental leave."
+      },
+      {
+        "chunk_id": "d03-c004-5d57f2",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "4. Sick Leave",
+        "score": 0.6654,
+        "text": "4. Sick Leave\nEmployees receive 10 days of paid sick leave per calendar year. Employees must notify their line manager before 10:00 on the first day of absence. A medical certificate is required for absences of more than 2 consecutive days. Unused sick leave does not carry over to the next year. Repeated short-term absence is handled under the Attendance Policy."
+      },
+      {
+        "chunk_id": "d03-c002-31bec0",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "2. Requesting Annual Leave",
+        "score": 0.6584,
+        "text": "2. Requesting Annual Leave\nAnnual leave must be requested through the HR self-service portal. Requests of up to three consecutive days require at least 5 working days of notice. Requests of more than three consecutive days require at least 15 working days of notice. The line manager approves or declines the request within 3 working days. Leave may be declined during the financial year-end close (the last 10 working days of March) for finance staff."
+      },
+      {
+        "chunk_id": "d03-c006-883998",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "6. Compassionate Leave",
+        "score": 0.641,
+        "text": "6. Compassionate Leave\nEmployees receive up to 5 days of paid compassionate leave on the death of an immediate family member (spouse or partner, child, parent, sibling). Up to 2 days of paid compassionate leave apply for the death of other relatives. Additional unpaid leave may be granted by HR."
+      },
+      {
+        "chunk_id": "d01-c006-bdcc55",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "section": "5. Absence Reporting",
+        "score": 0.6601,
+        "text": "5. Absence Reporting\nEmployees who are unable to attend work must inform their line manager by phone or the HR portal before 10:00 on the first day of absence. Sick leave entitlements and medical certificate rules are set out in the Leave Policy. Absence without notification for 3 consecutive working days is treated as unauthorised absence and may lead to disciplinary action."
+      },
+      {
+        "chunk_id": "d03-c003-b3cbee",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "section": "3. Carry-Over of Unused Leave",
+        "score": 0.6203,
+        "text": "3. Carry-Over of Unused Leave\nEmployees may carry over a maximum of 5 unused annual leave days into the next calendar year. Carried-over days must be used by 31 March of the following year, after which they are forfeited. Unused leave above the carry-over limit is not paid out, except on termination of employment as described in the Employee Benefits Guide."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "16 weeks of paid maternity leave",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "at least 8 weeks of written notice",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 11.55
+  }
+]

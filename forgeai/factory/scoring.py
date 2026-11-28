@@ -16,13 +16,17 @@ METRICS = ["correctness", "completeness", "groundedness", "citation", "refusal",
 
 def run_eval(
     runtime: AgentRuntime, judge: Judge, cases: list[EvalCase], iteration: int,
-    progress: Optional[Callable[[str], None]] = None,
+    progress: Optional[Callable[[str], None]] = None, workers: int = 1,
 ) -> list[CaseResult]:
     # Two phases, batched by model: all agent answers first, then all judging. On memory-constrained
     # machines this avoids swapping the agent and judge models in and out on every case, and keeps
-    # each model's prompt-prefix cache (system prompt / judge instructions) warm.
-    responses: list[AgentResponse] = []
-    for i, case in enumerate(cases, start=1):
+    # each model's prompt-prefix cache (system prompt / judge instructions) warm. With an API provider,
+    # each phase runs `workers` requests concurrently.
+    from forgeai.parallel import pmap
+
+    done = {"a": 0, "j": 0}
+
+    def answer(case: EvalCase) -> AgentResponse:
         try:
             resp = runtime.answer(case.question)
         except Exception as exc:  # a crash on one case is recorded, not hidden, and does not stop the run
@@ -30,15 +34,21 @@ def run_eval(
                 raise
             log.exception("runtime crashed on %s", case.case_id)
             resp = AgentResponse(question=case.question, status="error", answer=f"{type(exc).__name__}: {exc}")
-        responses.append(resp)
+        done["a"] += 1
         if progress:
-            progress(f"answering {i}/{len(cases)}: {case.case_id} -> {resp.status}")
-    results = []
-    for i, (case, resp) in enumerate(zip(cases, responses), start=1):
-        r = judge.grade(case, resp, iteration)
-        results.append(r)
+            progress(f"answering {done['a']}/{len(cases)}: {case.case_id} -> {resp.status}")
+        return resp
+
+    responses = pmap(answer, cases, workers)
+
+    def grade(pair: tuple[EvalCase, AgentResponse]) -> CaseResult:
+        r = judge.grade(pair[0], pair[1], iteration)
+        done["j"] += 1
         if progress:
-            progress(f"judging {i}/{len(cases)}: {case.case_id} -> {r.verdict}")
+            progress(f"judging {done['j']}/{len(cases)}: {pair[0].case_id} -> {r.verdict}")
+        return r
+
+    results = pmap(grade, list(zip(cases, responses)), workers)
     classify_all(results, runtime.agent)
     return results
 

@@ -1,0 +1,29 @@
+{
+  "failure_categories": {
+    "incomplete_answer": 2,
+    "missed_refusal": 1
+  },
+  "failures": [
+    {
+      "case_id": "tc004",
+      "type": "answerable",
+      "verdict": "fail",
+      "category": "incomplete_answer",
+      "detail": "evidence retrieved (100%) but answer covered 0% of expected facts"
+    },
+    {
+      "case_id": "tc016",
+      "type": "multi_doc",
+      "verdict": "partial",
+      "category": "incomplete_answer",
+      "detail": "evidence retrieved (50%) but answer covered 100% of expected facts"
+    },
+    {
+      "case_id": "tc022",
+      "type": "out_of_scope",
+      "verdict": "fail",
+      "category": "missed_refusal",
+      "detail": "answered a question that the knowledge base was verified not to cover"
+    }
+  ]
+}

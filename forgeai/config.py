@@ -72,6 +72,12 @@ class Settings:
     max_upload_mb: int = 25
 
     @property
+    def parallel(self) -> int:
+        """Concurrent LLM calls. API providers handle parallel requests; a local CPU model does not benefit."""
+        default = 1 if self.llm_provider == "ollama" else 6
+        return max(1, _env_int("FORGE_PARALLEL", default))
+
+    @property
     def db_path(self) -> Path:
         return self.data_dir / "forgeai.db"
 

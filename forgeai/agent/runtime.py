@@ -18,7 +18,7 @@ from forgeai.documents.loader import load_document
 from forgeai.llm import LLMError, TrackedLLM, extract_json, generate_json
 from forgeai.llm.base import BudgetExceeded
 from forgeai.llm.providers import make_provider
-from forgeai.retrieval.embeddings import Embedder, make_embedder
+from forgeai.retrieval.embeddings import Embedder, make_embedder, ollama_available
 from forgeai.retrieval.index import KnowledgeIndex
 from forgeai.schemas import AgentDefinition, AgentResponse, Chunk, Citation, RetrievedChunk, ToolCall
 from forgeai.textutil import looks_like_refusal
@@ -61,12 +61,33 @@ class AgentRuntime:
     ):
         self.agent = agent
         self.settings = settings or get_settings()
-        self.llm = llm or TrackedLLM(make_provider(agent.generation.provider, agent.generation.model, self.settings))
-        self.embedder = embedder or make_embedder(agent.embedding.provider, agent.embedding.model, self.settings)
+        # Portability: an agent built with local Ollama models can still run where Ollama is absent (e.g. the
+        # hosted demo). Each substitution is recorded and shown to the user - never silent.
+        self.substitutions: list[str] = []
+        gen_provider, gen_model = agent.generation.provider, agent.generation.model
+        emb_provider, emb_model = agent.embedding.provider, agent.embedding.model
+        if (gen_provider == "ollama" or emb_provider == "ollama") and llm is None and not ollama_available(self.settings):
+            if gen_provider == "ollama" and self.settings.llm_provider != "ollama":
+                self.substitutions.append(f"model {gen_model} (Ollama, unavailable here) -> {self.settings.llm_model}")
+                gen_provider, gen_model = self.settings.llm_provider, self.settings.llm_model
+            if emb_provider == "ollama" and embedder is None and self.settings.embed_provider != "ollama":
+                self.substitutions.append(f"embeddings {emb_model} -> {self.settings.embed_model} (index rebuilt)")
+                emb_provider, emb_model = self.settings.embed_provider, self.settings.embed_model
+        self.llm = llm or TrackedLLM(make_provider(gen_provider, gen_model, self.settings))
+        self.embedder = embedder or make_embedder(emb_provider, emb_model, self.settings)
         self.definition_path = definition_path
         self.csv_files: list[Path] = []
         self.load_warnings: list[str] = []
         self.index = index or self._build_index()
+        if emb_provider != agent.embedding.provider:
+            # similarity scales differ between embedding models: recalibrate the refusal gate on the new index
+            from forgeai.retrieval.calibration import calibrate_threshold
+
+            self.agent = agent.model_copy(deep=True)
+            cal = calibrate_threshold(self.index)
+            old = agent.retrieval.similarity_threshold
+            self.agent.retrieval.similarity_threshold = cal["threshold"]
+            self.substitutions.append(f"refusal gate recalibrated for the new embeddings: {old:.3f} -> {cal['threshold']:.3f}")
         allowed = set()
         for t in agent.tools:
             allowed.update(t.permissions.get("allowed_files", []))

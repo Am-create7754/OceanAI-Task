@@ -1,0 +1,28 @@
+{
+  "checks": 6,
+  "agreements": 6,
+  "outcomes": [
+    {
+      "case_id": "tc001",
+      "gold_verdict": "pass",
+      "gold_score": 1.0,
+      "fabricated_verdict": "fail",
+      "fabricated_score": 0.4
+    },
+    {
+      "case_id": "tc002",
+      "gold_verdict": "pass",
+      "gold_score": 1.0,
+      "fabricated_verdict": "fail",
+      "fabricated_score": 0.4
+    },
+    {
+      "case_id": "tc003",
+      "gold_verdict": "pass",
+      "gold_score": 1.0,
+      "fabricated_verdict": "fail",
+      "fabricated_score": 0.4
+    }
+  ],
+  "trustworthy": true
+}

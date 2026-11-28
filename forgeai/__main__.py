@@ -19,10 +19,17 @@ from forgeai.config import get_settings
 
 
 def _settings(args: argparse.Namespace):
-    return get_settings().with_overrides(
-        llm_provider=getattr(args, "provider", None), llm_model=getattr(args, "model", None),
-        judge_model=getattr(args, "judge_model", None), eval_target_cases=getattr(args, "cases", None),
+    s = get_settings().with_overrides(
+        llm_provider=getattr(args, "provider", None), judge_provider=getattr(args, "provider", None),
+        llm_model=getattr(args, "model", None), judge_model=getattr(args, "judge_model", None),
+        eval_target_cases=getattr(args, "cases", None),
     )
+    if getattr(args, "quick", False):
+        # Quick mode for live demos: the minimum the assignment allows, ~40% fewer tokens than a full run.
+        from dataclasses import replace
+
+        s = replace(s, eval_target_cases=20, max_iterations=1, confirm_final=False)
+    return s
 
 
 def cmd_run(args: argparse.Namespace) -> int:
@@ -109,6 +116,7 @@ def main(argv: list[str] | None = None) -> int:
         sp.add_argument("--model", help="worker model")
         sp.add_argument("--judge-model", dest="judge_model", help="judge model")
         sp.add_argument("--cases", type=int, help="target number of eval cases (>=20)")
+        sp.add_argument("--quick", action="store_true", help="quick mode: 20 cases, 1 optimizer iteration, no confirmation re-run")
 
     r = sub.add_parser("run", help="run the factory end to end")
     r.add_argument("--brief", required=True, help="brief text or path to a .md/.txt file")

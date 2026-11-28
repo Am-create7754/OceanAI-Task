@@ -123,8 +123,44 @@ class HashingEmbedder:
         return self._vec(text)
 
 
+_FASTEMBED_MODELS: dict[str, object] = {}
+
+
+class FastEmbedder:
+    """In-process ONNX embeddings (fastembed). No server, no GPU - used for cloud hosting where Ollama is absent."""
+
+    name = "fastembed"
+
+    def __init__(self, model: str = "BAAI/bge-small-en-v1.5"):
+        self.model = model if "/" in model else "BAAI/bge-small-en-v1.5"
+
+    def _m(self):
+        if self.model not in _FASTEMBED_MODELS:
+            from fastembed import TextEmbedding
+
+            _FASTEMBED_MODELS[self.model] = TextEmbedding(self.model)
+        return _FASTEMBED_MODELS[self.model]
+
+    def embed_documents(self, texts: list[str]) -> np.ndarray:
+        if not texts:
+            return np.zeros((0, 384), dtype=np.float32)
+        return _normalize(np.asarray(list(self._m().passage_embed(texts)), dtype=np.float32))
+
+    def embed_query(self, text: str) -> np.ndarray:
+        return _normalize(np.asarray(list(self._m().query_embed([text])), dtype=np.float32))[0]
+
+
+def ollama_available(settings: Settings) -> bool:
+    try:
+        return requests.get(f"{settings.ollama_host.rstrip('/')}/api/tags", timeout=2).ok
+    except requests.RequestException:
+        return False
+
+
 def make_embedder(provider: str, model: str, settings: Settings) -> Embedder:
     provider = (provider or "ollama").lower()
+    if provider == "fastembed":
+        return FastEmbedder(model)
     if provider == "ollama":
         return OllamaEmbedder(model, settings.ollama_host)
     if provider in {"openai", "openai_compat", "api"}:

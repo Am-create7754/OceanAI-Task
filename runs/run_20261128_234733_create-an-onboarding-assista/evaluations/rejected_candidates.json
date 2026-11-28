@@ -1,0 +1,27 @@
+[
+  {
+    "stage": "ambiguous",
+    "question": "What happens to an employee’s accrued annual leave when their employment is terminated?",
+    "reason": "rewrite identical to original"
+  },
+  {
+    "stage": "multi_doc",
+    "question": "What are the required working hours for shore-based employees and the procedure for reporting a safety incident during those hours?",
+    "reason": "facts not verifiable in both passages (A ok=[], B ok=[])"
+  },
+  {
+    "stage": "out_of_scope",
+    "question": "Can I transfer my health insurance coverage to my spouse?",
+    "reason": "verifier found an answer in the documents: \"The company pays 100% of the premium for the employee and 50% of the premium for a spouse or partner and dependent child\""
+  },
+  {
+    "stage": "out_of_scope",
+    "question": "What is the agency staff eligibility for the company benefits plan?",
+    "reason": "verifier found an answer in the documents: \"Temporary and agency staff are not eligible unless stated.\""
+  },
+  {
+    "stage": "out_of_scope",
+    "question": "How many vacation days do I get if I work overtime consistently?",
+    "reason": "verifier found an answer in the documents: \"Eligible employees (salary grades G1 to G4) receive time off in lieu at 1.5 hours per overtime hour worked.\""
+  }
+]

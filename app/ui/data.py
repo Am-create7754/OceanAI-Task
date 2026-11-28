@@ -13,7 +13,13 @@ from forgeai.storage.db import Database
 
 @st.cache_resource
 def db() -> Database:
-    return Database(get_settings().db_path)
+    settings = get_settings()
+    database = Database(settings.db_path)
+    # Fresh machine / cloud deploy: the database is not committed, so rebuild it from the committed run folders.
+    from forgeai.storage.importer import import_committed_runs
+
+    import_committed_runs(settings)
+    return database
 
 
 def runs() -> list[dict[str, Any]]:

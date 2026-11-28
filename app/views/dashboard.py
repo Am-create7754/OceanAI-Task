@@ -6,7 +6,51 @@ import streamlit as st
 
 from ui import data, theme
 
-theme.header("Factory overview", "Dashboard", "Every number on this page is read from the run database - nothing is simulated.")
+theme.header("Welcome", "ForgeAI - the agent that builds agents",
+             "You describe an assistant in a few sentences and give it some documents. ForgeAI builds it, tests it like a QA engineer, improves it, and tells you honestly how good it is.")
+
+with st.container(border=True):
+    st.markdown("### 👋 Start here - a 3-minute tour")
+    st.markdown(
+        "Thanks for taking a look! You don't need to set anything up. A few assistants have **already been built** "
+        "by ForgeAI, so you can see results straight away. Pick whichever step you have time for:"
+    )
+    t1, t2, t3 = st.columns(3, gap="medium")
+    with t1:
+        st.markdown("**1. See what was built** *(1 min)*")
+        st.markdown(
+            "Open **Reports & Artifacts** and read a final report. It shows the score, what still fails and why. "
+            "Nothing is hidden - a 90% that explains its 10% beats a fake 100%."
+        )
+        st.page_link("views/artifacts.py", label="Open a final report", icon=":material/description:")
+    with t2:
+        st.markdown("**2. Chat with a ready agent** *(1 min)*")
+        st.markdown(
+            "Open **Agent Playground**, pick an agent and click one of the suggested questions. Every answer shows "
+            "its sources. Try asking something the documents don't cover - it should politely refuse."
+        )
+        st.page_link("views/playground.py", label="Chat with an agent", icon=":material/forum:")
+    with t3:
+        st.markdown("**3. Build your own** *(about 10-15 min)*")
+        st.markdown(
+            "Open **Create Agent**, click **Use this sample** (no upload needed) or write your own brief and upload "
+            "files, then press **Build my agent** and watch every step on the Run Monitor."
+        )
+        st.page_link("views/create.py", label="Build an agent", icon=":material/add_circle:")
+    with st.expander("What is ForgeAI doing behind the scenes? (plain-English version)"):
+        st.markdown(
+            "1. **Reads your brief and documents** and writes down exactly what the assistant must answer and refuse.\n"
+            "2. **Checks the documents can really support it.** If you ask for something the documents don't contain "
+            "(like salary bands or live stock levels), it flags it and makes the assistant refuse instead of making things up.\n"
+            "3. **Builds the assistant**: its instructions, how it searches the documents, and only the tools it really needs "
+            "(for example a calculator for a parts catalogue, but none for an HR assistant).\n"
+            "4. **Writes its own exam** - 20+ test questions taken from the documents, including tricky ones - and double-checks every expected answer against the source.\n"
+            "5. **Grades the assistant** with automatic checks plus a second AI model, then **fixes the weak spots** (up to 3 rounds) and keeps a change only if the score really improves.\n"
+            "6. **Writes an honest report**: the score, what still fails, and why.\n\n"
+            "Everything it produces is saved and can be downloaded. The two demo assistants: an **HR policy helper** "
+            "(4 policy PDFs) and a **ship spare-parts buying helper** (a parts catalogue spreadsheet plus 2 PDFs)."
+        )
+st.write("")
 
 st.markdown(
     '<div class="fg-pipe">' + '<span class="arrow">&rarr;</span>'.join(

@@ -1,0 +1,84 @@
+2026-11-28 23:47:36,717 INFO [forgeai.pipeline] === stage document_analysis started
+2026-11-28 23:47:37,072 INFO [forgeai.documents.corpus] ingested 4 usable documents, 0 rejected
+2026-11-28 23:48:41,996 INFO [forgeai.pipeline] === stage document_analysis completed in 65s: 4 usable documents, 38 chunks
+2026-11-28 23:48:42,072 INFO [forgeai.pipeline] === stage intake started
+2026-11-28 23:48:44,372 INFO [forgeai.pipeline] === stage intake completed in 2s: 5 clarifying questions; 10 topics; method=llm
+2026-11-28 23:50:28,023 INFO [forgeai.documents.corpus] ingested 4 usable documents, 0 rejected
+2026-11-28 23:50:29,954 INFO [forgeai.pipeline] === stage groundability started
+2026-11-28 23:51:27,606 INFO [forgeai.pipeline] === stage groundability completed in 58s: {'supported': 10, 'partially_supported': 1, 'unsupported': 3, 'requires_clarification': 0} coverage=86%
+2026-11-28 23:51:27,681 INFO [forgeai.pipeline] === stage requirements started
+2026-11-28 23:51:27,801 INFO [forgeai.pipeline] === stage requirements completed in 0s: 10 must-answer, 7 must-refuse, 4 gaps flagged
+2026-11-28 23:51:27,859 INFO [forgeai.pipeline] === stage agent_generation started
+2026-11-28 23:51:31,481 INFO [forgeai.pipeline] === stage agent_generation completed in 4s: OnboardBuddy; tools: none; top_k=6, threshold=0.618
+2026-11-28 23:51:31,556 INFO [forgeai.pipeline] === stage eval_generation started
+2026-11-28 23:51:42,154 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (eval_generation); waiting 2s (1/12)
+2026-11-28 23:51:46,831 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (eval_generation); waiting 2s (1/12)
+2026-11-28 23:51:59,402 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (eval_generation); waiting 2s (1/12)
+2026-11-28 23:52:05,784 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (eval_generation); waiting 2s (1/12)
+2026-11-28 23:52:10,568 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (eval_generation); waiting 3s (1/12)
+2026-11-28 23:52:16,022 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (eval_generation); waiting 2s (1/12)
+2026-11-28 23:52:22,384 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (eval_generation); waiting 3s (1/12)
+2026-11-28 23:52:27,912 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (eval_generation); waiting 2s (1/12)
+2026-11-28 23:53:00,314 INFO [forgeai.pipeline] === stage eval_generation completed in 89s: 24 verified cases {'answerable': 9, 'paraphrased': 2, 'ambiguous': 1, 'false_premise': 2, 'multi_doc': 3, 'partial': 2, 'out_of_scope': 5}; 5 candidates rejected
+2026-11-28 23:53:04,816 INFO [forgeai.pipeline] === stage initial_evaluation started
+2026-11-28 23:53:23,129 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 9s (1/12)
+2026-11-28 23:53:36,855 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 6s (1/12)
+2026-11-28 23:53:47,574 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 6s (1/12)
+2026-11-28 23:53:58,211 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-28 23:54:09,075 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 6s (1/12)
+2026-11-28 23:54:33,297 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 6s (1/12)
+2026-11-28 23:54:44,167 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 6s (1/12)
+2026-11-28 23:54:55,453 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 6s (1/12)
+2026-11-28 23:55:06,413 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-28 23:55:17,578 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 7s (1/12)
+2026-11-28 23:55:29,420 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 8s (1/12)
+2026-11-28 23:55:46,678 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 7s (1/12)
+2026-11-28 23:56:04,842 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 6s (1/12)
+2026-11-28 23:56:16,268 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 6s (1/12)
+2026-11-28 23:56:37,819 WARNING [forgeai.llm.base] rate limited by openai:qwen/qwen3.8-27b (judge); waiting 3s (1/12)
+2026-11-28 23:56:43,527 WARNING [forgeai.llm.base] rate limited by openai:qwen/qwen3.8-27b (judge); waiting 8s (1/12)
+2026-11-28 23:56:53,382 INFO [forgeai.pipeline] === stage initial_evaluation completed in 229s: overall 92.0%, pass 21/24
+2026-11-28 23:56:53,466 INFO [forgeai.pipeline] === stage failure_diagnosis started
+2026-11-28 23:56:53,533 INFO [forgeai.pipeline] === stage failure_diagnosis completed in 0s: 3 non-passing cases: {'incomplete_answer': 2, 'missed_refusal': 1}
+2026-11-28 23:56:53,608 INFO [forgeai.pipeline] === stage optimization started
+2026-11-28 23:57:23,456 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 7s (1/12)
+2026-11-28 23:57:35,247 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-28 23:57:42,193 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 3s (1/12)
+2026-11-28 23:57:49,955 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 3s (1/12)
+2026-11-28 23:57:57,545 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 5s (1/12)
+2026-11-28 23:58:03,568 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (2/12)
+2026-11-28 23:58:13,953 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-28 23:58:20,923 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 5s (1/12)
+2026-11-28 23:58:26,947 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (2/12)
+2026-11-28 23:58:37,897 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-28 23:58:51,294 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 5s (1/12)
+2026-11-28 23:59:03,537 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 3s (1/12)
+2026-11-28 23:59:11,407 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-28 23:59:18,441 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 6s (1/12)
+2026-11-28 23:59:39,501 WARNING [forgeai.llm.base] rate limited by openai:qwen/qwen3.8-27b (judge); waiting 9s (1/12)
+2026-11-28 23:59:51,650 WARNING [forgeai.llm.base] rate limited by openai:qwen/qwen3.8-27b (judge); waiting 11s (1/12)
+2026-11-29 00:00:48,791 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-29 00:01:00,423 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 7s (1/12)
+2026-11-29 00:01:12,678 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 7s (1/12)
+2026-11-29 00:01:25,189 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-29 00:01:31,839 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-29 00:01:38,880 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-29 00:01:50,192 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-29 00:01:57,604 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-29 00:02:15,199 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-29 00:02:38,754 WARNING [forgeai.llm.base] rate limited by openai:qwen/qwen3.8-27b (judge); waiting 7s (1/12)
+2026-11-29 00:02:48,859 WARNING [forgeai.llm.base] rate limited by openai:qwen/qwen3.8-27b (judge); waiting 10s (1/12)
+2026-11-29 00:03:00,969 INFO [forgeai.pipeline] === stage optimization completed in 367s: 2 iteration(s); best v1 92.0% -> 92.0%
+2026-11-29 00:03:01,057 INFO [forgeai.pipeline] === stage final_evaluation started
+2026-11-29 00:03:43,487 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-29 00:03:50,536 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 4s (1/12)
+2026-11-29 00:04:03,360 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-29 00:04:10,327 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-29 00:04:20,781 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-29 00:04:27,586 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-29 00:04:33,905 WARNING [forgeai.llm.base] rate limited by openai:openai/gpt-oss-20b (agent_answer); waiting 2s (1/12)
+2026-11-29 00:05:08,474 WARNING [forgeai.llm.base] rate limited by openai:qwen/qwen3.8-27b (judge); waiting 7s (1/12)
+2026-11-29 00:05:19,048 WARNING [forgeai.llm.base] rate limited by openai:qwen/qwen3.8-27b (judge); waiting 10s (1/12)
+2026-11-29 00:05:31,031 INFO [forgeai.pipeline] === stage final_evaluation completed in 150s: confirmation run 92.0% (optimizer estimate 92.0%)
+2026-11-29 00:05:31,162 INFO [forgeai.pipeline] === stage report started
+2026-11-29 00:05:31,421 INFO [forgeai.pipeline] === stage report completed in 0s: READY FOR PILOT: 92.0% overall, 21/24 passed

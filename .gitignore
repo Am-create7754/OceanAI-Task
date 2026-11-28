@@ -6,3 +6,4 @@ __pycache__/
 # runtime state (rebuilt automatically); demo runs under runs/ ARE committed
 data/
 .claude/settings.local.json
+.streamlit/secrets.toml

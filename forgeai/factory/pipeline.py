@@ -289,7 +289,7 @@ class FactoryRun:
     def _generate_then_evaluate(self, brief, req, corpus, chunking, index, calib) -> dict:
         s = self.settings
         with self.stage("groundability") as st:
-            ground = analyze_groundability(self.worker, index, corpus, req, calib.get("threshold", 0.45))
+            ground = analyze_groundability(self.worker, index, corpus, req, calib.get("threshold", 0.45), s.parallel)
             self.store.write_json("groundability/matrix.json", ground, "groundability")
             self.store.write_text("groundability/report.md", groundability_markdown(ground), "groundability")
             self.db.save_groundability(self.run_id, ground.rows)
@@ -318,7 +318,7 @@ class FactoryRun:
             self.db.update_run(self.run_id, agent_id=agent.agent_id, agent_name=agent.name)
             st.summary = f"{agent.name}; tools: {', '.join(agent.tool_names) or 'none'}; top_k={agent.retrieval.top_k}, threshold={agent.retrieval.similarity_threshold}"
         with self.stage("eval_generation") as st:
-            gen = EvalGenerator(self.worker, self.judge_llm, index, corpus, req, ground, seed=s.seed)
+            gen = EvalGenerator(self.worker, self.judge_llm, index, corpus, req, ground, seed=s.seed, workers=s.parallel)
             evalset = gen.generate(s.eval_target_cases)
             self.store.write_json("evaluations/generated_test_set.json", evalset.cases, "evaluation")
             self.store.write_json("evaluations/eval_set_meta.json", {k: v for k, v in evalset.model_dump().items() if k != "cases"}, "evaluation")
@@ -343,7 +343,7 @@ class FactoryRun:
 
             def prog(msg: str) -> None:
                 self.db.set_stage(self.run_id, stage, "running", f"{label or 'iter ' + str(iteration)}: {msg}")
-            results = run_eval(rt, judge, evalset.cases, iteration, prog)
+            results = run_eval(rt, judge, evalset.cases, iteration, prog, workers=s.parallel)
             card = scorecard(results, iteration, label or f"iter {iteration}")
             return results, card
 

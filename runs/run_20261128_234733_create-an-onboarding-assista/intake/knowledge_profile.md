@@ -1,0 +1,15 @@
+### Attendance_Policy.pdf (pdf, 2 pages, 2539 chars)
+Section headings: Working Hours Policy; 1. Standard Working Hours; 2. Lunch Breaks; 3. Recording Time; 4. Lateness; 5. Absence Reporting; 6. Absence Review Trigger; 7. Remote Working; 8. Overtime
+Opening text: Harbourline Shore Services - Attendance and  Working Hours Policy Document HR-POL-02, version 2.0, effective 1 January 2025. Applies to all shore-based employees.  1. Standard Working Hours The standard working week is 40 hours, Monday to Friday. Core hours are 10:00 to 15:00, during which all full-time employees must be available unless on approved leave. Outside core hours, employees may start between 07:30 and 10:00 and finish between 15:00 an
+
+### Employee_Benefits.pdf (pdf, 2 pages, 2479 chars)
+Section headings: Harbourline Shore Services - Employee Benefits; 1. Health Insurance; 2. Pension Plan; 3. Learning and Development Allowance; 4. Wellness Benefit; 5. Employee Assistance Programme; 6. Benefits During Unpaid Leave; 7. Leaving the Company; 8. Commuting Support
+Opening text: Harbourline Shore Services - Employee Benefits Guide Document HR-BEN-01, 2025 edition. Applies to permanent shore-based employees. Temporary and agency staff are not eligible unless stated.  1. Health Insurance The company provides private medical insurance through its group health plan. Cover starts on the first day of employment. The company pays 100% of the premium for the employee and 50% of the premium for a spouse or partner and dependent c
+
+### Leave_Policy.pdf (pdf, 2 pages, 3001 chars)
+Section headings: Harbourline Shore Services - Leave Policy; 1. Annual Leave Entitlement; 2. Requesting Annual Leave; 3. Carry-Over of Unused Leave; 4. Sick Leave; 5. Parental Leave; 6. Compassionate Leave; 7. Unpaid Leave and Sabbaticals; 8. Public Holidays
+Opening text: Harbourline Shore Services - Leave Policy Document HR-POL-01, version 3.2, effective 1 April 2025. Applies to all shore-based employees of Harbourline Shore Services (a fictional company). Seafarers on vessel contracts are covered by their employment agreements, not by this policy.  1. Annual Leave Entitlement Full-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous s
+
+### Workplace_Guidelines.pdf (pdf, 2 pages, 2652 chars)
+Section headings: Harbourline Shore Services - Workplace Guidelines; 1. Code of Conduct; 2. Gifts and Hospitality; 3. Raising a Grievance; 4. Whistleblowing; 5. Health and Safety at Shore Facilities; 6. Business Travel; 7. IT and Data Protection; 8. Probation
+Opening text: Harbourline Shore Services - Workplace Guidelines and Procedures Document HR-GUI-03, version 1.4, effective 1 June 2025. Applies to all shore-based employees and contractors working at company premises.  1. Code of Conduct Employees must treat colleagues, customers and suppliers with respect. Harassment, discrimination and bullying are not tolerated and may result in dismissal. Conflicts of interest, including any financial interest in a supplier

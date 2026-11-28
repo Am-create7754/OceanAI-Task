@@ -1,0 +1,33 @@
+{
+  "method": "llm+guards",
+  "decisions": [
+    {
+      "name": "calculator",
+      "selected": false,
+      "rationale": "Rejected: not required by the brief.",
+      "evidence": "model: not needed - No arithmetic calculations required; brief keyword: none",
+      "permissions": {}
+    },
+    {
+      "name": "csv_lookup",
+      "selected": false,
+      "rationale": "No CSV/tabular source uploaded - the tool would have nothing to query.",
+      "evidence": "model: not needed - No tabular data to search; brief keyword: none",
+      "permissions": {}
+    },
+    {
+      "name": "current_date",
+      "selected": false,
+      "rationale": "Rejected: not required by the brief.",
+      "evidence": "model: not needed - No date-dependent calculations needed; brief keyword: none",
+      "permissions": {}
+    },
+    {
+      "name": "weather",
+      "selected": false,
+      "rationale": "Rejected: not required by the brief.",
+      "evidence": "model: not needed - No weather information required; brief keyword: none",
+      "permissions": {}
+    }
+  ]
+}

@@ -18,7 +18,7 @@ if not agents:
     st.stop()
 ids = [a["agent_id"] for a in agents]
 active = st.session_state.get("active_run")
-default = next((i for i, a in enumerate(agents) if a["run_id"] == active), 0)
+default = next((i for i, a in enumerate(agents) if a["run_id"] == active), next((i for i, a in enumerate(agents) if a["run_id"] == "run_demo_procurement"), 0))
 aid = st.sidebar.selectbox("Agent", ids, index=default, format_func=lambda i: next(f"{a['name']} ({i}, v{a['version']})" for a in agents if a["agent_id"] == i))
 meta = next(a for a in agents if a["agent_id"] == aid)
 path = Path(meta["definition_path"])
@@ -37,7 +37,24 @@ except Exception as exc:
     st.stop()
 for w in rt.load_warnings:
     st.warning(w)
-st.caption(f"**{rt.agent.name}** · tools: {', '.join(rt.allowed_tools) or 'none'} · top-k {rt.agent.retrieval.top_k} · gate {rt.agent.retrieval.similarity_threshold:.3f} · model {rt.agent.generation.model}")
+st.caption(f"**{rt.agent.name}** · tools: {', '.join(rt.allowed_tools) or 'none'} · top-k {rt.agent.retrieval.top_k} · gate {rt.agent.retrieval.similarity_threshold:.3f} · model {rt.llm.model}")
+if rt.substitutions:
+    st.info("This agent was built with local models that are not available on this server, so it is running with the "
+            "server's models instead (its instructions, documents and tools are unchanged): " + "; ".join(rt.substitutions))
+
+# Suggested questions come from this agent's own generated test set (not hand-written): 3 it should answer, 1 it should refuse.
+run_row = data.db().get_run(meta["run_id"]) if meta.get("run_id") else None
+test_set = (data.read_json(run_row, "evaluations/generated_test_set.json") if run_row else None) or []
+calc = [c["question"] for c in test_set if c["case_type"] == "calculation"]
+answerable = [c["question"] for c in test_set if c["case_type"] in ("answerable", "multi_doc")]
+refusable = [c["question"] for c in test_set if c["case_type"] == "out_of_scope"]
+picks = list(dict.fromkeys(calc[:1] + answerable[:3]))[:3] + refusable[:1] if answerable else []
+if picks:
+    st.markdown("**Not sure what to ask? Click one** (the last one is something the documents don't cover - watch it refuse):")
+    qcols = st.columns(len(picks))
+    for n, (qc, q) in enumerate(zip(qcols, picks)):
+        if qc.button(q[:90] + ("..." if len(q) > 90 else ""), key=f"sugg_{aid}_{n}", use_container_width=True):
+            st.session_state["pending_q"] = q
 
 key = f"chat_{aid}"
 st.session_state.setdefault(key, [])
@@ -74,12 +91,12 @@ for m in st.session_state[key]:
         if m["role"] == "assistant":
             render_details(m["resp"])
 
-if prompt := st.chat_input("Ask the agent..."):
+if prompt := (st.chat_input("Ask the agent anything about its documents...") or st.session_state.pop("pending_q", None)):
     with st.chat_message("user"):
         st.markdown(prompt)
     history = [{"role": m["role"], "content": m["content"]} for m in st.session_state[key]]
     with st.chat_message("assistant"):
-        with st.spinner("Retrieving and answering (local model, may take ~20-60 s)..."):
+        with st.spinner("Searching the documents and writing an answer..."):
             resp = rt.answer(prompt, history).model_dump(mode="json")
         st.markdown(theme.pill(resp["status"]), unsafe_allow_html=True)
         st.markdown(resp["answer"])

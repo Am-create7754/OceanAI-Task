@@ -1,0 +1,10 @@
+{
+  "mode": "interactive",
+  "llm": "openai:openai/gpt-oss-20b",
+  "judge": "openai:qwen/qwen3.8-27b",
+  "embed": "ollama:nomic-embed-text",
+  "eval_cases": 24,
+  "max_iterations": 3,
+  "max_llm_calls": 1500,
+  "max_run_minutes": 480
+}

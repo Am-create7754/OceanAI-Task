@@ -1,0 +1,12 @@
+[
+  {
+    "title": "New-joiner onboarding helper",
+    "docs": "demos/hr_policy/documents",
+    "brief": "Create an onboarding assistant for new shore-based employees in their first three months. It should explain probation, benefits enrolment (health insurance, pension), working hours and remote work rules, IT and data protection rules, and how to raise a grievance. Answers must be short, friendly and cite the policy document. It must refuse questions about individual salaries or payroll problems and anything not covered by the policies."
+  },
+  {
+    "title": "Spare-parts buying assistant",
+    "docs": "demos/procurement/documents",
+    "brief": "Create an assistant for ship engineers who order spare parts. It should find parts in the catalogue by number or description, give the listed price, lead time and minimum order quantity, work out order totals, tell them which supplier to use and that supplier's payment terms, and explain who must approve the order. It must never guess stock levels or delivery dates that are not in the documents."
+  }
+]

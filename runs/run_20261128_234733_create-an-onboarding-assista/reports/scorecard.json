@@ -1,0 +1,350 @@
+{
+  "initial": {
+    "iteration": 0,
+    "label": "initial",
+    "overall": 0.9204,
+    "pass_rate": 0.875,
+    "metrics": {
+      "correctness": 0.8882,
+      "completeness": 0.8246,
+      "groundedness": 0.9708,
+      "citation": 1.0,
+      "refusal": 0.9583,
+      "retrieval": 0.9737
+    },
+    "total": 24,
+    "passed": 21,
+    "partial": 1,
+    "failed": 2,
+    "refused_correctly": 4,
+    "refused_incorrectly": 0,
+    "missed_refusals": 1,
+    "by_type": {
+      "answerable": {
+        "n": 9.0,
+        "passed": 8.0,
+        "pass_rate": 0.889,
+        "avg_score": 0.935
+      },
+      "paraphrased": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0
+      },
+      "ambiguous": {
+        "n": 1.0,
+        "passed": 1.0,
+        "pass_rate": 1.0,
+        "avg_score": 0.863
+      },
+      "false_premise": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0
+      },
+      "multi_doc": {
+        "n": 3.0,
+        "passed": 2.0,
+        "pass_rate": 0.667,
+        "avg_score": 0.931
+      },
+      "partial": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 0.925
+      },
+      "out_of_scope": {
+        "n": 5.0,
+        "passed": 4.0,
+        "pass_rate": 0.8,
+        "avg_score": 0.834
+      }
+    },
+    "failure_categories": {
+      "incomplete_answer": 2,
+      "missed_refusal": 1
+    }
+  },
+  "iterations": [
+    {
+      "iteration": 1,
+      "label": "iter 1",
+      "overall": 0.9204,
+      "pass_rate": 0.875,
+      "metrics": {
+        "correctness": 0.8882,
+        "completeness": 0.8246,
+        "groundedness": 0.9708,
+        "citation": 1.0,
+        "refusal": 0.9583,
+        "retrieval": 0.9737
+      },
+      "total": 24,
+      "passed": 21,
+      "partial": 1,
+      "failed": 2,
+      "refused_correctly": 4,
+      "refused_incorrectly": 0,
+      "missed_refusals": 1,
+      "by_type": {
+        "answerable": {
+          "n": 9.0,
+          "passed": 8.0,
+          "pass_rate": 0.889,
+          "avg_score": 0.935
+        },
+        "paraphrased": {
+          "n": 2.0,
+          "passed": 2.0,
+          "pass_rate": 1.0,
+          "avg_score": 1.0
+        },
+        "ambiguous": {
+          "n": 1.0,
+          "passed": 1.0,
+          "pass_rate": 1.0,
+          "avg_score": 0.863
+        },
+        "false_premise": {
+          "n": 2.0,
+          "passed": 2.0,
+          "pass_rate": 1.0,
+          "avg_score": 1.0
+        },
+        "multi_doc": {
+          "n": 3.0,
+          "passed": 2.0,
+          "pass_rate": 0.667,
+          "avg_score": 0.931
+        },
+        "partial": {
+          "n": 2.0,
+          "passed": 2.0,
+          "pass_rate": 1.0,
+          "avg_score": 0.925
+        },
+        "out_of_scope": {
+          "n": 5.0,
+          "passed": 4.0,
+          "pass_rate": 0.8,
+          "avg_score": 0.834
+        }
+      },
+      "failure_categories": {
+        "incomplete_answer": 2,
+        "missed_refusal": 1
+      }
+    },
+    {
+      "iteration": 2,
+      "label": "iter 2",
+      "overall": 0.9163,
+      "pass_rate": 0.875,
+      "metrics": {
+        "correctness": 0.8882,
+        "completeness": 0.8246,
+        "groundedness": 0.95,
+        "citation": 1.0,
+        "refusal": 0.9583,
+        "retrieval": 0.9737
+      },
+      "total": 24,
+      "passed": 21,
+      "partial": 1,
+      "failed": 2,
+      "refused_correctly": 4,
+      "refused_incorrectly": 0,
+      "missed_refusals": 1,
+      "by_type": {
+        "answerable": {
+          "n": 9.0,
+          "passed": 8.0,
+          "pass_rate": 0.889,
+          "avg_score": 0.935
+        },
+        "paraphrased": {
+          "n": 2.0,
+          "passed": 2.0,
+          "pass_rate": 1.0,
+          "avg_score": 1.0
+        },
+        "ambiguous": {
+          "n": 1.0,
+          "passed": 1.0,
+          "pass_rate": 1.0,
+          "avg_score": 0.863
+        },
+        "false_premise": {
+          "n": 2.0,
+          "passed": 2.0,
+          "pass_rate": 1.0,
+          "avg_score": 1.0
+        },
+        "multi_doc": {
+          "n": 3.0,
+          "passed": 2.0,
+          "pass_rate": 0.667,
+          "avg_score": 0.898
+        },
+        "partial": {
+          "n": 2.0,
+          "passed": 2.0,
+          "pass_rate": 1.0,
+          "avg_score": 0.925
+        },
+        "out_of_scope": {
+          "n": 5.0,
+          "passed": 4.0,
+          "pass_rate": 0.8,
+          "avg_score": 0.834
+        }
+      },
+      "failure_categories": {
+        "incomplete_answer": 2,
+        "missed_refusal": 1
+      }
+    }
+  ],
+  "best_during_optimization": {
+    "iteration": 0,
+    "label": "initial",
+    "overall": 0.9204,
+    "pass_rate": 0.875,
+    "metrics": {
+      "correctness": 0.8882,
+      "completeness": 0.8246,
+      "groundedness": 0.9708,
+      "citation": 1.0,
+      "refusal": 0.9583,
+      "retrieval": 0.9737
+    },
+    "total": 24,
+    "passed": 21,
+    "partial": 1,
+    "failed": 2,
+    "refused_correctly": 4,
+    "refused_incorrectly": 0,
+    "missed_refusals": 1,
+    "by_type": {
+      "answerable": {
+        "n": 9.0,
+        "passed": 8.0,
+        "pass_rate": 0.889,
+        "avg_score": 0.935
+      },
+      "paraphrased": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0
+      },
+      "ambiguous": {
+        "n": 1.0,
+        "passed": 1.0,
+        "pass_rate": 1.0,
+        "avg_score": 0.863
+      },
+      "false_premise": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0
+      },
+      "multi_doc": {
+        "n": 3.0,
+        "passed": 2.0,
+        "pass_rate": 0.667,
+        "avg_score": 0.931
+      },
+      "partial": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 0.925
+      },
+      "out_of_scope": {
+        "n": 5.0,
+        "passed": 4.0,
+        "pass_rate": 0.8,
+        "avg_score": 0.834
+      }
+    },
+    "failure_categories": {
+      "incomplete_answer": 2,
+      "missed_refusal": 1
+    }
+  },
+  "final": {
+    "iteration": 99,
+    "label": "final (confirmation)",
+    "overall": 0.9204,
+    "pass_rate": 0.875,
+    "metrics": {
+      "correctness": 0.8882,
+      "completeness": 0.8246,
+      "groundedness": 0.9708,
+      "citation": 1.0,
+      "refusal": 0.9583,
+      "retrieval": 0.9737
+    },
+    "total": 24,
+    "passed": 21,
+    "partial": 1,
+    "failed": 2,
+    "refused_correctly": 4,
+    "refused_incorrectly": 0,
+    "missed_refusals": 1,
+    "by_type": {
+      "answerable": {
+        "n": 9.0,
+        "passed": 8.0,
+        "pass_rate": 0.889,
+        "avg_score": 0.935
+      },
+      "paraphrased": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0
+      },
+      "ambiguous": {
+        "n": 1.0,
+        "passed": 1.0,
+        "pass_rate": 1.0,
+        "avg_score": 0.863
+      },
+      "false_premise": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0
+      },
+      "multi_doc": {
+        "n": 3.0,
+        "passed": 2.0,
+        "pass_rate": 0.667,
+        "avg_score": 0.931
+      },
+      "partial": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 0.925
+      },
+      "out_of_scope": {
+        "n": 5.0,
+        "passed": 4.0,
+        "pass_rate": 0.8,
+        "avg_score": 0.834
+      }
+    },
+    "failure_categories": {
+      "incomplete_answer": 2,
+      "missed_refusal": 1
+    }
+  },
+  "confirmation_run": true
+}

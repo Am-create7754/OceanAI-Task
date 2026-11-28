@@ -196,7 +196,7 @@ def check_requirement(
 
 
 def analyze_groundability(
-    llm: TrackedLLM, index: KnowledgeIndex, corpus: Corpus, req: Requirements, threshold: float
+    llm: TrackedLLM, index: KnowledgeIndex, corpus: Corpus, req: Requirements, threshold: float, workers: int = 1
 ) -> GroundabilityReport:
     items: list[tuple[str, str]] = [(t, "topic") for t in req.must_answer_topics]
     items += [(c, "capability") for c in req.capabilities if c.lower() not in {t.lower() for t in req.must_answer_topics}]
@@ -207,8 +207,10 @@ def analyze_groundability(
     items += [(t, "refusal") for t in req.must_refuse_topics if t not in BASELINE_REFUSALS][:3]
     rows: list[GroundabilityRow] = []
     conflicts: list[str] = []
-    for text, kind in items[:16]:
-        row, c = check_requirement(llm, index, corpus, text, kind, req.objective, threshold)
+    from forgeai.parallel import pmap
+
+    checked = pmap(lambda it: check_requirement(llm, index, corpus, it[0], it[1], req.objective, threshold), items[:16], workers)
+    for (text, kind), (row, c) in zip(items[:16], checked):
         if row is None:
             continue
         if c and len(c) > 10 and row.status != GroundStatus.UNSUPPORTED:

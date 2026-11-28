@@ -50,9 +50,9 @@ Everything is set through environment variables (see [`.env.example`](.env.examp
 |---|---|---|
 | `FORGE_LLM_PROVIDER` / `FORGE_LLM_MODEL` | `ollama` / `qwen2.5:3b` | Worker model: intake, generation, eval generation, the generated agent |
 | `FORGE_JUDGE_PROVIDER` / `FORGE_JUDGE_MODEL` | `ollama` / `llama3.2:3b` | Judge + verifier; a different family limits self-preference |
-| `FORGE_EMBED_PROVIDER` / `FORGE_EMBED_MODEL` | `ollama` / `nomic-embed-text` | Embeddings |
+| `FORGE_EMBED_PROVIDER` / `FORGE_EMBED_MODEL` | `ollama` / `nomic-embed-text` | Embeddings; `fastembed` / `BAAI/bge-small-en-v1.5` runs in-process (no server) and is much faster on CPU |
 | `OPENAI_BASE_URL`, `OPENAI_API_KEY` | - | Any OpenAI-compatible endpoint (OpenAI, Groq, Together, OpenRouter, vLLM, LM Studio) with provider `openai` |
-| `FORGE_VECTOR_BACKEND` | `chroma` | `chroma` or `numpy` (exact search) |
+| `FORGE_VECTOR_BACKEND` | `chroma` | `chroma` (needs `pip install chromadb`) or `numpy` (exact search, used when chromadb is absent) |
 | `FORGE_EVAL_CASES` | 24 | Target eval-set size (minimum 20) |
 | `FORGE_MAX_LLM_CALLS`, `FORGE_MAX_RUN_MINUTES`, `FORGE_MIN_GAIN` | 1500, 480, 0.005 | Per-run budget and early stopping |
 | `FORGE_CONFIRM_RUN` | 1 | Independent confirmation re-run of the selected version (set 0 on slow CPUs; the report then states the score is best-of-iterations) |
@@ -76,6 +76,21 @@ Missing models, unreachable providers, invalid JSON and corrupted files are hand
 affected stage either uses a recorded fallback or fails visibly with the reason in the run monitor.
 
 ---
+
+## Live demo (hosted)
+
+The hosted app opens on a **Start here** guide: read a finished report, chat with a ready agent (suggested
+questions included), or build a new agent from a one-click sample in **Quick mode** (20 test cases, one
+improvement round, no confirmation re-run - roughly 10-15 minutes on Groq's free tier; the free tier's rate
+limits, not the code, set the pace). The committed demo runs are imported automatically on first start.
+
+**Deploy your own copy on Streamlit Community Cloud (free):**
+1. Fork/push this repo to GitHub, then go to share.streamlit.io -> *Create app* -> pick the repo, branch `main`,
+   main file `app/main.py`, Python 3.11.
+2. *Advanced settings -> Secrets*: paste `.streamlit/secrets.toml.example` with your Groq key
+   (free at console.groq.com). Cloud deployments use Groq for the models and `fastembed` for embeddings - no Ollama needed.
+3. Deploy. Agents built locally with Ollama still run there: the runtime switches to the hosted models,
+   rebuilds the index with the hosted embedder and recalibrates the refusal gate, and the Playground says so.
 
 ## How the nine requirements are met
 
@@ -131,6 +146,13 @@ answer. Honest caveat: the generated eval set is fairly easy; plain look-ups dom
 Found by this demo and fixed in the factory afterwards (each with a regression test): irrelevant-but-real
 evidence quotes accepted by the groundability guard; topics skewed to the first documents; copied
 prompt examples turning into tool needs; mislabelled `refused` status.
+
+### Extra run - unseen brief on a different provider ([`runs/run_20261128_234733_create-an-onboarding-assista/`](runs/run_20261128_234733_create-an-onboarding-assista/))
+
+Started by a user from the web console with a brief the factory had never seen (a new-joiner onboarding helper
+over the HR documents), on Groq's free tier with open-weight models (`openai/gpt-oss-20b` worker,
+`qwen/qwen3.8-27b` judge). Result: `OnboardBuddy`, **92.0%**, 21/24 cases, READY FOR PILOT, in **15.1 minutes**
+end to end (24 cases, 2 optimizer iterations, confirmation re-run) - most of that time was Groq rate-limit waits.
 
 ### Demo 2 - Ship-spares procurement assistant ([`runs/run_demo_procurement/`](runs/run_demo_procurement/))
 

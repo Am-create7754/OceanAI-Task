@@ -1,0 +1,50 @@
+You are the intake interviewer of an AI-agent factory. A requester wrote a brief for an assistant they want built, and uploaded a knowledge base. Turn the brief into structured requirements and find what is still unclear.
+
+## BRIEF
+Create an onboarding assistant for new shore-based employees in their first three months. It should explain probation, benefits enrolment (health insurance, pension), working hours and remote work rules, IT and data protection rules, and how to raise a grievance. Answers must be short, friendly and cite the policy document. It must refuse questions about individual salaries or payroll problems and anything not covered by the policies.
+
+## KNOWLEDGE BASE DIGEST
+### Attendance_Policy.pdf (pdf, 2 pages, 2539 chars)
+Section headings: Working Hours Policy; 1. Standard Working Hours; 2. Lunch Breaks; 3. Recording Time; 4. Lateness; 5. Absence Reporting; 6. Absence Review Trigger; 7. Remote Working; 8. Overtime
+Opening text: Harbourline Shore Services - Attendance and  Working Hours Policy Document HR-POL-02, version 2.0, effective 1 January 2025. Applies to all shore-based employees.  1. Standard Working Hours The standard working week is 40 hours, Monday to Friday. Core hours are 10:00 to 15:00, during which all full-time employees must be available unless on approved leave. Outside core hours, employees may start between 07:30 and 10:00 and finish between 15:00 an
+
+### Employee_Benefits.pdf (pdf, 2 pages, 2479 chars)
+Section headings: Harbourline Shore Services - Employee Benefits; 1. Health Insurance; 2. Pension Plan; 3. Learning and Development Allowance; 4. Wellness Benefit; 5. Employee Assistance Programme; 6. Benefits During Unpaid Leave; 7. Leaving the Company; 8. Commuting Support
+Opening text: Harbourline Shore Services - Employee Benefits Guide Document HR-BEN-01, 2025 edition. Applies to permanent shore-based employees. Temporary and agency staff are not eligible unless stated.  1. Health Insurance The company provides private medical insurance through its group health plan. Cover starts on the first day of employment. The company pays 100% of the premium for the employee and 50% of the premium for a spouse or partner and dependent c
+
+### Leave_Policy.pdf (pdf, 2 pages, 3001 chars)
+Section headings: Harbourline Shore Services - Leave Policy; 1. Annual Leave Entitlement; 2. Requesting Annual Leave; 3. Carry-Over of Unused Leave; 4. Sick Leave; 5. Parental Leave; 6. Compassionate Leave; 7. Unpaid Leave and Sabbaticals; 8. Public Holidays
+Opening text: Harbourline Shore Services - Leave Policy Document HR-POL-01, version 3.2, effective 1 April 2025. Applies to all shore-based employees of Harbourline Shore Services (a fictional company). Seafarers on vessel contracts are covered by their employment agreements, not by this policy.  1. Annual Leave Entitlement Full-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous s
+
+### Workplace_Guidelines.pdf (pdf, 2 pages, 2652 chars)
+Section headings: Harbourline Shore Services - Workplace Guidelines; 1. Code of Conduct; 2. Gifts and Hospitality; 3. Raising a Grievance; 4. Whistleblowing; 5. Health and Safety at Shore Facilities; 6. Business Travel; 7. IT and Data Protection; 8. Probation
+Opening text: Harbourline Shore Services - Workplace Guidelines and Procedures Document HR-GUI-03, version 1.4, effective 1 June 2025. Applies to all shore-based employees and contractors working at company premises.  1. Code of Conduct Employees must treat colleagues, customers and suppliers with respect. Harassment, discrimination and bullying are not tolerated and may result in dismissal. Conflicts of interest, including any financial interest in a supplier
+
+## INSTRUCTIONS
+1. Read the brief literally. Every topic or capability the brief explicitly asks for MUST appear in "must_answer_topics" or "capabilities", even if the documents may not cover it (a later stage checks coverage). Do not drop requests.
+2. Add topics that the documents clearly cover and that fit the brief (use the section headings and column names). Cover EVERY document in the digest, not just the first ones: prefer broader topics that group related sections. Topics are short noun phrases, e.g. "annual leave entitlement", not sentences.
+3. "must_refuse_topics": things the brief says to refuse or not invent, plus things clearly outside the assistant's purpose. Short noun phrases.
+4. "constraints": hard rules from the brief (e.g. "must cite sources", "must not invent prices").
+5. "tool_requirements": only operations beyond reading documents that the brief explicitly asks for, in the brief's own words. Most assistants need none: then return an empty list. Never list hypothetical or "if needed" tools.
+6. "ambiguities": at most 5 questions TO THE REQUESTER (the person commissioning the assistant) about decisions that would materially change how the assistant behaves: audience, scope boundaries, tone, how to handle missing data or out-of-scope requests. They are NOT questions an end user would ask the assistant (wrong: "What is the policy on X?"; right: "Should the assistant answer questions about X, or refuse them?"). Ask only about decisions genuinely open in the brief. For each give a sensible default assumption used if nobody answers.
+7. Topics must be business subjects a user would ask about (e.g. "parts pricing", "supplier payment terms"), never raw column names such as "unit_price_usd".
+
+Keep it compact: at most 10 must_answer_topics, at most 5 items in every other list, short phrases only.
+
+Return ONLY this JSON object:
+{
+  "agent_name": "short product-like name for the assistant",
+  "objective": "one sentence",
+  "audience": "who will use it",
+  "scope": "one or two sentences describing what it covers",
+  "out_of_scope": ["..."],
+  "tone": "e.g. clear, friendly, professional",
+  "capabilities": ["verb phrases, e.g. answer policy questions with citations"],
+  "must_answer_topics": ["..."],
+  "must_refuse_topics": ["..."],
+  "constraints": ["..."],
+  "output_requirements": ["e.g. cite the source document for every answer"],
+  "knowledge_requirements": ["what knowledge the agent needs"],
+  "tool_requirements": ["..."],
+  "ambiguities": [{"question": "...", "why": "what is missing", "field": "audience|scope|tone|refusal|output|tools|knowledge", "default_assumption": "..."}]
+}

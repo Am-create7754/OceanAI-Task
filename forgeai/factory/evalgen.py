@@ -10,6 +10,7 @@ from __future__ import annotations
 import logging
 import random
 import re
+import threading
 from typing import Any, Optional
 
 import numpy as np
@@ -79,9 +80,11 @@ def _leaks(question: str, facts: list[str]) -> bool:
 
 class EvalGenerator:
     def __init__(self, llm: TrackedLLM, verifier: TrackedLLM, index: KnowledgeIndex, corpus: Corpus, req: Requirements,
-                 report: GroundabilityReport, seed: int = 7):
+                 report: GroundabilityReport, seed: int = 7, workers: int = 1):
         self.llm, self.verifier, self.index, self.corpus, self.req, self.report = llm, verifier, index, corpus, req, report
         self.rng = random.Random(seed)
+        self.workers = workers
+        self._lock = threading.Lock()
         self.rejected: list[dict[str, Any]] = []
         self.cases: list[EvalCase] = []
         self.limitations: list[str] = []
@@ -101,9 +104,27 @@ class EvalGenerator:
             return None
 
     def _add(self, **kw: Any) -> EvalCase:
-        case = EvalCase(case_id=_case_id(len(self.cases) + 1), **kw)
-        self.cases.append(case)
-        return case
+        with self._lock:  # generators may run in parallel threads
+            case = EvalCase(case_id=_case_id(len(self.cases) + 1), **kw)
+            self.cases.append(case)
+            return case
+
+    def _count(self, kind: str) -> int:
+        with self._lock:
+            return sum(1 for c in self.cases if c.case_type == kind)
+
+    def _fill(self, kind: str, tasks: list, need: int) -> None:
+        """Run generator tasks in parallel batches sized to the remaining shortfall, so counts stay exact."""
+        from forgeai.parallel import pmap
+
+        i = 0
+        while i < len(tasks):
+            short = need - self._count(kind)
+            if short <= 0:
+                return
+            batch = tasks[i : i + short]
+            i += len(batch)
+            pmap(lambda f: f(), batch, self.workers)
 
     def _candidate_chunks(self) -> list[Chunk]:
         """Substantive chunks, interleaved across documents and sections so coverage is broad."""
@@ -242,11 +263,14 @@ class EvalGenerator:
                         sources=", ".join(d.record.filename for d in self.corpus.usable), covered="; ".join(covered[:12]) or "see documents",
                         gaps="; ".join(dict.fromkeys(gaps)) or "none listed", n=n + 3)
         made = []
-        for item in (out or {}).get("questions", []) if out else []:
-            q = str(item.get("question", "") if isinstance(item, dict) else item).strip().lstrip(".…-* ").strip()  # models sometimes prefix "..."
+        from forgeai.parallel import pmap
+
+        items = [it for it in ((out or {}).get("questions", []) if out else [])]
+        qs = [str(it.get("question", "") if isinstance(it, dict) else it).strip().lstrip(".…-* ").strip() for it in items]  # models sometimes prefix "..."
+        checks = pmap(lambda q: self.is_unanswerable(q) if q else (False, "empty"), qs, self.workers)
+        for item, q, (ok, why) in zip(items, qs, checks):
             if not q or len(made) >= n:
                 continue
-            ok, why = self.is_unanswerable(q)
             if not ok:
                 self.rejected.append({"stage": "out_of_scope", "question": q, "reason": why})
                 continue
@@ -335,59 +359,35 @@ class EvalGenerator:
             ci += 1
             return c
 
-        n_ans = plan["answerable"] + plan["paraphrased"] + plan["ambiguous"] + plan["false_premise"]
-        base: list[EvalCase] = []
-        attempts = 0
-        while len(base) < plan["answerable"] and attempts < plan["answerable"] * 2 + 4:
-            attempts += 1
-            c = next_chunk()
-            if c is None:
-                break
-            case = self.gen_answerable(c)
-            if case:
-                base.append(case)
+        from functools import partial as bind
+
+        answer_chunks = [c for c in (next_chunk() for _ in range(plan["answerable"] * 2 + 4)) if c is not None]
+        self._fill("answerable", [bind(self.gen_answerable, c) for c in answer_chunks], plan["answerable"])
+        base = [c for c in self.cases if c.case_type == "answerable"]
         if len(base) < plan["answerable"]:
             self.limitations.append(f"Only {len(base)} of {plan['answerable']} planned answerable cases passed fact verification.")
 
-        # derived edge cases come from *other* seeds where possible, so they test new ground
-        for kind in ("paraphrased", "ambiguous"):
-            for b in base[: plan[kind] * 2]:
-                if sum(1 for c in self.cases if c.case_type == kind) >= plan[kind]:
-                    break
-                if not any(c.generation_meta.get("derived_from") == b.case_id for c in self.cases):
-                    self.gen_rewrite(b, kind)
-        for b in reversed(base):
-            if sum(1 for c in self.cases if c.case_type == "false_premise") >= plan["false_premise"]:
-                break
-            if numbers(b.expected_facts[0]) or len(b.expected_facts[0].split()) >= 5:
-                self.gen_false_premise(b)
-
-        for a, b in self._pairs(plan["multi_doc"] + 2):
-            if sum(1 for c in self.cases if c.case_type == "multi_doc") >= plan["multi_doc"]:
-                break
-            self.gen_multidoc(a, b)
+        # derived edge cases come from disjoint seeds, so paraphrased and ambiguous cases test different facts
+        self._fill("paraphrased", [bind(self.gen_rewrite, b, "paraphrased") for b in base[0::2]], plan["paraphrased"])
+        self._fill("ambiguous", [bind(self.gen_rewrite, b, "ambiguous") for b in base[1::2]], plan["ambiguous"])
+        premise_seeds = [b for b in reversed(base) if numbers(b.expected_facts[0]) or len(b.expected_facts[0].split()) >= 5]
+        self._fill("false_premise", [bind(self.gen_false_premise, b) for b in premise_seeds], plan["false_premise"])
+        self._fill("multi_doc", [bind(self.gen_multidoc, a, b) for a, b in self._pairs(plan["multi_doc"] + 2)], plan["multi_doc"])
 
         gaps = [r.requirement for r in self.report.rows if r.status in (GroundStatus.UNSUPPORTED, GroundStatus.PARTIAL)]
         gaps = gaps or ["specific named people, contact numbers or figures that the documents do not list"]
-        for i in range(plan["partial"] + 1):
-            if sum(1 for c in self.cases if c.case_type == "partial") >= plan["partial"]:
-                break
-            c = next_chunk()
-            if c:
-                self.gen_partial(c, gaps[i % len(gaps)])
+        partial_chunks = [c for c in (next_chunk() for _ in range(plan["partial"] + 2)) if c is not None]
+        self._fill("partial", [bind(self.gen_partial, c, gaps[i % len(gaps)]) for i, c in enumerate(partial_chunks)], plan["partial"])
 
         self.gen_out_of_scope(plan["out_of_scope"])
         if plan["calculation"]:
             self.gen_calculations(plan["calculation"])
 
         # top up with more answerable cases until the minimum size is met (bounded attempts)
-        extra = 0
-        while len(self.cases) < max(20, target) and extra < 14:
-            extra += 1
-            c = next_chunk()
-            if c is None:
-                break
-            self.gen_answerable(c)
+        short = max(20, target) - len(self.cases)
+        if short > 0:
+            extra = [c for c in (next_chunk() for _ in range(min(14, short * 2))) if c is not None]
+            self._fill("answerable", [bind(self.gen_answerable, c) for c in extra], self._count("answerable") + short)
         if len(self.cases) < 20:
             self.limitations.append(
                 f"Only {len(self.cases)} verified cases could be generated (< 20). The corpus or model limited generation; "
