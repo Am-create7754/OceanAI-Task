@@ -11,6 +11,10 @@ from forgeai.config import Settings
 from forgeai.llm.base import LLMError, LLMResponse, RateLimited, TrackedLLM, UsageTracker
 
 
+def _is_reasoning_model(model: str) -> bool:
+    return bool(__import__("re").search(r"gpt-oss|qwen3|deepseek-r1|\bo[134]\b|o\d-mini|reason", model.lower()))
+
+
 def _retry_after(r: "requests.Response") -> float:
     """Seconds to wait from Retry-After or x-ratelimit-reset-* headers (e.g. '7.5s', '1m2s'); default 10."""
     for h in ("retry-after", "x-ratelimit-reset-requests", "x-ratelimit-reset-tokens"):
@@ -124,6 +128,15 @@ class OpenAICompatProvider:
         payload = {"model": self.model, "messages": messages, "temperature": temperature, "max_tokens": max_tokens}
         if seed is not None:
             payload["seed"] = seed
+        if _is_reasoning_model(self.model):
+            # Reasoning models spend tokens "thinking" before answering; give headroom so the JSON is not cut off,
+            # and on Groq keep the reasoning short/hidden so it never leaks into the answer text.
+            payload["max_tokens"] = max(max_tokens, 2048)
+            if "groq.com" in self.base_url:
+                if "gpt-oss" in self.model:
+                    payload["reasoning_effort"] = "low"
+                else:
+                    payload["reasoning_format"] = "hidden"
         if json_mode:
             payload["response_format"] = {"type": "json_object"}
         t0 = time.time()
