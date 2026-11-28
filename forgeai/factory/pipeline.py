@@ -267,6 +267,27 @@ class FactoryRun:
         index = self._index(corpus, chunking)
         calib = (self.store.read_json("retrieval/index_metadata.json") or {}).get("threshold_calibration") or calibrate_threshold(index, s.seed)
 
+        checkpoint = all(self.store.exists(p) for p in (
+            "groundability/matrix.json", "requirements/requirements.json", "agent/agent_definition.json",
+            "evaluations/generated_test_set.json", "evaluations/eval_set_meta.json"))
+        if getattr(self, "resume", False) and checkpoint:
+            # Checkpoint resume: reuse the saved, already-validated outputs of the generation stages and
+            # continue with evaluation. Stage records say so explicitly.
+            ground = GroundabilityReport.model_validate(self.store.read_json("groundability/matrix.json"))
+            req = Requirements.model_validate(self.store.read_json("requirements/requirements.json"))
+            agent = AgentDefinition.model_validate(self.store.read_json("agent/agent_definition.json"))
+            from forgeai.schemas import EvalCase
+
+            meta = self.store.read_json("evaluations/eval_set_meta.json")
+            evalset = EvalSet(cases=[EvalCase.model_validate(c) for c in self.store.read_json("evaluations/generated_test_set.json")], **meta)
+            for stg in ("groundability", "requirements", "agent_generation", "eval_generation"):
+                self.db.set_stage(self.run_id, stg, "completed", "resumed from checkpoint (saved artifacts reused, not recomputed)")
+            log.info("resumed run %s from checkpoint: %d eval cases, agent %s", self.run_id, len(evalset.cases), agent.agent_id)
+            return self._evaluate_and_report(brief, req, ground, corpus, agent, evalset)
+        return self._generate_then_evaluate(brief, req, corpus, chunking, index, calib)
+
+    def _generate_then_evaluate(self, brief, req, corpus, chunking, index, calib) -> dict:
+        s = self.settings
         with self.stage("groundability") as st:
             ground = analyze_groundability(self.worker, index, corpus, req, calib.get("threshold", 0.45))
             self.store.write_json("groundability/matrix.json", ground, "groundability")
@@ -307,6 +328,10 @@ class FactoryRun:
             st.summary = f"{len(evalset.cases)} verified cases {evalset.distribution}; {len(evalset.rejected_candidates)} candidates rejected"
             if len(evalset.cases) < 5:
                 raise RuntimeError("too few verifiable evaluation cases to evaluate the agent: " + "; ".join(evalset.limitations))
+        return self._evaluate_and_report(brief, req, ground, corpus, agent, evalset)
+
+    def _evaluate_and_report(self, brief, req, ground, corpus, agent, evalset) -> dict:
+        s = self.settings
 
         judge = Judge(self.judge_llm, agent.evaluation, seed=s.seed)
         selftest = judge_self_test(judge, evalset.cases)

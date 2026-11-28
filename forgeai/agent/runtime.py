@@ -27,6 +27,11 @@ from forgeai.tools.registry import REGISTRY, ToolContext, execute_tool
 log = logging.getLogger(__name__)
 
 _MARKER = re.compile(r"\[([ST]\d{1,2})\]")
+_QTY = re.compile(r"\b(\d{1,5})\s*(?:units?|pcs|pieces|sets?|kits?|x)\b", re.I)
+_ARITH = re.compile(r"\b(?:total|sum|how much (?:would|will|does)|cost of|multiply|calculate|times)\b", re.I)
+_DATEQ = re.compile(r"\b(?:today|current date|days (?:until|left|from now)|this (?:week|month|year))\b", re.I)
+_WEATHERQ = re.compile(r"\b(?:weather|forecast|wind|temperature|rain)\b", re.I)
+_TABLEQ = re.compile(r"\b(?:list|which parts|all parts|cheapest|most expensive|under|below|above|more than|less than)\b", re.I)
 _IDENT = re.compile(r"\b(?=[A-Za-z0-9\-/]*\d)(?=[A-Za-z0-9\-/]*[A-Za-z])[A-Za-z0-9]+(?:[-/][A-Za-z0-9]+)+\b|\b[A-Z]{2,}\d{2,}\b")
 
 
@@ -103,9 +108,34 @@ class AgentRuntime:
         return self.index.search(query, top_k=r.top_k, mode=r.mode, lexical_weight=r.lexical_weight)
 
     def plan_tools(self, question: str, retrieved: list[RetrievedChunk]) -> list[ToolCall]:
+        """Deterministic routing first; the LLM planner only when a needed tool cannot be routed by rule.
+
+        Skipping the planner call matters on CPU: its different prompt prefix evicts the cached system
+        prompt, so every answer would re-process ~2k tokens (measured ~3 min/answer on the demo laptop)."""
         allowed = self.allowed_tools
         if not allowed:
             return []
+        results: list[ToolCall] = []
+        ids = _IDENT.findall(question)
+        lookup: Optional[ToolCall] = None
+        if "csv_lookup" in allowed and ids:
+            lookup = execute_tool("csv_lookup", {"query": " ".join(ids)}, self.tool_ctx, allowed)
+            results.append(lookup)
+        qty = _QTY.search(question)
+        if "calculator" in allowed and qty and lookup and lookup.ok and lookup.output.get("rows"):
+            row = lookup.output["rows"][0]
+            price_col = next((k for k in row if re.search(r"price|cost|rate|amount", k, re.I)), None)
+            price = re.sub(r"[^\d.]", "", str(row.get(price_col, ""))) if price_col else ""
+            if price:
+                results.append(execute_tool("calculator", {"expression": f"{qty.group(1)} * {price}"}, self.tool_ctx, allowed))
+        needs_more = ("calculator" in allowed and _ARITH.search(question) and not any(r.tool == "calculator" for r in results)) or (
+            "current_date" in allowed and _DATEQ.search(question)) or ("weather" in allowed and _WEATHERQ.search(question)) or (
+            "csv_lookup" in allowed and not ids and _TABLEQ.search(question))
+        if not needs_more:
+            return results
+        return results + self._llm_plan(question, retrieved, allowed, skip={r.tool for r in results})
+
+    def _llm_plan(self, question: str, retrieved: list[RetrievedChunk], allowed: list[str], skip: set[str]) -> list[ToolCall]:
         calls: list[dict[str, Any]] = []
         tools_desc = "\n".join(f"- {n}: {REGISTRY[n].description} Input: {json.dumps(REGISTRY[n].input_schema)}" for n in allowed)
         tables = "\n".join(f"- {p.name}" for p in self.tool_ctx.csv_files) or "none"
@@ -121,13 +151,8 @@ class AgentRuntime:
             raise
         except LLMError as exc:
             log.info("tool planner produced no valid plan: %s", exc)
-        # deterministic assist: exact identifiers in the question always get an exact lookup
-        if "csv_lookup" in allowed and not any(c.get("tool") == "csv_lookup" for c in calls):
-            ids = _IDENT.findall(question)
-            if ids:
-                calls.append({"tool": "csv_lookup", "args": {"query": " ".join(ids)}})
         results = []
-        for c in calls[:3]:
+        for c in [c for c in calls if c["tool"] not in skip][:2]:
             args = c.get("args") if isinstance(c.get("args"), dict) else {}
             results.append(execute_tool(c["tool"], args, self.tool_ctx, allowed))
         return results
@@ -145,7 +170,8 @@ class AgentRuntime:
         ok_tools = [t for t in tool_calls if t.ok]
         for j, t in enumerate(ok_tools, start=1):
             mapping[f"T{j}"] = t
-            lines.append(f"[T{j}] TOOL RESULT from {t.tool}({json.dumps(t.args)}):\n{json.dumps(t.output, default=str)[:1500]}")
+            out = {k: v for k, v in t.output.items() if k != "columns"} if isinstance(t.output, dict) else t.output
+            lines.append(f"[T{j}] TOOL RESULT from {t.tool}({json.dumps(t.args)}):\n{json.dumps(out, default=str)[:900]}")
         for t in tool_calls:
             if not t.ok:
                 lines.append(f"(tool {t.tool} failed: {t.error})")

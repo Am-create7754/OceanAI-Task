@@ -24,8 +24,20 @@ logging.basicConfig(level=logging.INFO, format="%(asctime)s %(levelname)s %(name
 for noisy in ("httpx", "chromadb", "urllib3"):
     logging.getLogger(noisy).setLevel(logging.WARNING)
 
-demos = sys.argv[1:] or ["hr_policy", "procurement"]
+resume = "--resume" in sys.argv
+demos = [a for a in sys.argv[1:] if not a.startswith("--")] or ["hr_policy", "procurement"]
 settings = get_settings()
+if resume:  # continue an interrupted demo from its saved checkpoint (generation stages reused)
+    from forgeai.factory.pipeline import FactoryRun
+
+    for name in demos:
+        run = FactoryRun(f"run_demo_{name}", settings)
+        run.resume = True
+        t0 = time.time()
+        out = run.run_build()
+        out["minutes"] = round((time.time() - t0) / 60, 1)
+        print(json.dumps(out, indent=2))
+    raise SystemExit(0)
 for name in demos:
     run_id = f"run_demo_{name}"
     target = settings.runs_dir / run_id
