@@ -1,0 +1,12 @@
+[
+  {
+    "stage": "ambiguous",
+    "question": "What is the unit price of the Cylinder liner sealing ring?",
+    "reason": "rewrite identical to original"
+  },
+  {
+    "stage": "out_of_scope",
+    "question": "What are the lead times for parts that have been in stock longer than 6 months?",
+    "reason": "verifier found an answer in the documents: \"For parts with a lead time of more than 30 days, the order must be placed at least 15 days before the planned delivery p\""
+  }
+]

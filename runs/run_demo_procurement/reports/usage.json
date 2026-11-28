@@ -1,0 +1,27 @@
+{
+  "calls": 48,
+  "tokens_in": 85100,
+  "tokens_out": 2800,
+  "llm_seconds": 4805.2,
+  "wall_seconds": 4908.0,
+  "by_purpose": {
+    "judge": {
+      "calls": 5,
+      "tokens_in": 2943,
+      "tokens_out": 431,
+      "seconds": 349.3
+    },
+    "agent_tool_plan": {
+      "calls": 4,
+      "tokens_in": 2476,
+      "tokens_out": 212,
+      "seconds": 263.3
+    },
+    "agent_answer": {
+      "calls": 39,
+      "tokens_in": 79681,
+      "tokens_out": 2157,
+      "seconds": 4192.6
+    }
+  }
+}

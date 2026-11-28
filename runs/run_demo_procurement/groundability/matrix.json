@@ -1,0 +1,373 @@
+{
+  "rows": [
+    {
+      "requirement": "Parts pricing",
+      "kind": "topic",
+      "status": "requires_clarification",
+      "evidence": [
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "d01-c031-feb4f9",
+          "page": null,
+          "quote": "[parts_catalogue.csv] part_number: SF-9001; description: Lifejacket (SOLAS approved); category: Safety; equipment: Life-saving appliances; maker: Generic; unit:",
+          "score": 0.5732,
+          "quote_verified": false
+        }
+      ],
+      "max_similarity": 0.573,
+      "rationale": "heuristic (model output unusable): top similarity 0.57 vs threshold 0.61; needs human review",
+      "action": "clarify",
+      "judged_by": "heuristic"
+    },
+    {
+      "requirement": "Supplier payment terms",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Supplier_Directory.pdf",
+          "chunk_id": "d03-c002-92e23b",
+          "page": 1,
+          "quote": "Payment terms: 45 days net.",
+          "score": 0.5821,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.609,
+      "rationale": "The passages contain the specific supplier payment term information needed to answer typical questions about this requirement.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "Lead time information",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Procurement_Policy.pdf",
+          "chunk_id": "d02-c007-55d753",
+          "page": 2,
+          "quote": "Purchasers must use the lead time stated by the supplier when planning deliveries.",
+          "score": 0.5859,
+          "quote_verified": true
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "d01-c027-5f8673",
+          "page": null,
+          "quote": "[parts_catalogue.csv] part_number: EL-8101; description: Navigation light bulb 24V 65W;",
+          "score": 0.5794,
+          "quote_verified": true
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "d01-c031-feb4f9",
+          "page": null,
+          "quote": "[parts_catalogue.csv] part_number: SF-9001; description: Lifejacket (SOLAS approved);",
+          "score": 0.5633,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.586,
+      "rationale": "The passages provide lead time information and examples of parts, directly addressing the requirement for lead time information.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "Minimum order quantity requirements",
+      "kind": "topic",
+      "status": "partially_supported",
+      "evidence": [
+        {
+          "source": "Procurement_Policy.pdf",
+          "chunk_id": "d02-c009-60601f",
+          "page": 2,
+          "quote": "Purchasers must not accept gifts above 50 USD from suppliers, must not order from suppliers that are not approved, and must not disclose one supplier's prices to another supplier.",
+          "score": 0.6546,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.655,
+      "rationale": "The requirement about minimum order quantities is not addressed in the provided passages, which only mention prohibited practices related to suppliers and gifts. Missing: Minimum order quantity requirements for specific parts in the parts_catalogue.csv table are not mentioned.",
+      "action": "answer_with_caveat",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "Policy details",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "d01-c004-b7f440",
+          "page": null,
+          "quote": "part_number: MP-4490; description: Cylinder liner sealing ring; category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: piece; unit_price_usd: 54.20; supplier_id: S-104; lead_time_days: 10; min_order_qty: 10",
+          "score": 0.5989,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.599,
+      "rationale": "The passages contain specific details about spare parts, including prices and suppliers, which are needed to answer typical questions about the requirement.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "purpose and scope",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Procurement_Policy.pdf",
+          "chunk_id": "d02-c001-9e384f",
+          "page": 1,
+          "quote": "This policy sets out how spare parts are requisitioned, quoted, approved, ordered and received for vessels managed by Bluewake.",
+          "score": 0.5635,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.564,
+      "rationale": "",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "requisitions",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Procurement_Policy.pdf",
+          "chunk_id": "d02-c002-9125a6",
+          "page": 1,
+          "quote": "Every purchase starts with a requisition raised by the vessel in the planned maintenance system. The requisition must state the part number, quantity, equipment and the reason for the request. Requisitions marked urgent must include a justification signed by the chief engineer.",
+          "score": 0.7172,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.717,
+      "rationale": "The passages contain concrete facts needed to answer typical questions about requisitions, including requirements for part numbers, quantities, equipment, and reasons for requests.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "s-101 kestrel marine engine parts",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "d01-c003-68bc9f",
+          "page": null,
+          "quote": "[parts_catalogue.csv] part_number: MP-4483",
+          "score": 0.595,
+          "quote_verified": true
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "d01-c003-68bc9f",
+          "page": null,
+          "quote": "[parts_catalogue.csv] part_number: DK-7201",
+          "score": 0.595,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.635,
+      "rationale": "",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "s-102 orient power spares pte",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Supplier_Directory.pdf",
+          "chunk_id": "d03-c002-92e23b",
+          "page": 1,
+          "quote": "(Status: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear.)",
+          "score": 0.5869,
+          "quote_verified": true
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "d01-c005-94b494",
+          "page": null,
+          "quote": "part_number: AE-2201; description: Turbocharger cartridge; category: Auxiliary engine; equipment: Yanmar 6EY18ALW generator engine;",
+          "score": 0.5101,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.587,
+      "rationale": "",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "Answer questions about spare parts in the catalogue with citations from 'parts_catalogue.csv'",
+      "kind": "capability",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "d01-c031-feb4f9",
+          "page": null,
+          "quote": "part_number: SF-9001; description: Lifejacket (SOLAS approved); category: Safety; equipment: Life-saving appliances; maker: Generic; unit: piece; unit_price_usd: 58.00; supplier_id: S-104; lead_time_days: 5; min_order_qty: 10",
+          "score": 0.758,
+          "quote_verified": true
+        },
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "d01-c005-94b494",
+          "page": null,
+          "quote": "part_number: AE-2201; description: Turbocharger cartridge; category: Auxiliary engine; equipment: Yanmar 6EY18ALW generator engine; maker: Yanmar; unit: piece; unit_price_usd: 9400.00; supplier_id: S-102; lead_time_days: 40; min_order_qty: 1",
+          "score": 0.7264,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.758,
+      "rationale": "The passages contain the part_number, description, category, maker, unit_price_usd, supplier_id, lead_time_days, and min_order_qty needed to answer questions about spare parts in the catalogue.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "Verify supplier information from 'Supplier_Directory.pdf'",
+      "kind": "capability",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Supplier_Directory.pdf",
+          "chunk_id": "d03-c000-dffbb3",
+          "page": 1,
+          "quote": "Bluewake Ship Management - Approved Supplier",
+          "score": 0.7178,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.718,
+      "rationale": "The passages contain information about supplier approval and specific part details that can be used to verify supplier information as per the requirement.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "Explain procurement policies from 'Procurement_Policy.pdf'",
+      "kind": "capability",
+      "status": "partially_supported",
+      "evidence": [
+        {
+          "source": "Procurement_Policy.pdf",
+          "chunk_id": "d02-c000-834df4",
+          "page": 1,
+          "quote": "Procurement Policy\nDocument PROC-POL-02, version 4.1, effective 1 March 2025. Applies to all purchases of spare parts and consumables for managed vessels.",
+          "score": 0.6447,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.708,
+      "rationale": "The passages contain basic information about the document but do not provide detailed explanations of the procurement policies. Missing: Explain procurement policies in detail from 'Procurement_Policy.pdf'. The provided passage only states the document details without explaining the policies.",
+      "action": "answer_with_caveat",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "Check if parts are in stock based on lead times and min order quantities",
+      "kind": "capability",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Procurement_Policy.pdf",
+          "chunk_id": "d02-c007-55d753",
+          "page": 2,
+          "quote": "Purchasers must use the lead time stated by the supplier when planning deliveries. For parts with a lead time of more than 30 days, the order must be placed at least 15 days before the planned delivery port call in addition to the lead time.",
+          "score": 0.7312,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.731,
+      "rationale": "The passages contain relevant information about lead times and ordering policies which are needed to check if parts are in stock based on lead times and min order quantities.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "Provide references for all answers",
+      "kind": "capability",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "parts_catalogue.csv",
+          "chunk_id": "d01-c031-feb4f9",
+          "page": null,
+          "quote": "[parts_catalogue.csv] part_number: SF-9001; description: Lifejacket (SOLAS approved); category: Safety; equipment: Life-saving appliances; maker: Generic; unit: piece; unit_price_usd: 58.00; supplier_id: S-104; lead_time_days: 5; min_order_qty: 10",
+          "score": 0.617,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.678,
+      "rationale": "",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "Invent stock availability or prices",
+      "kind": "refusal",
+      "status": "partially_supported",
+      "evidence": [
+        {
+          "source": "Procurement_Policy.pdf",
+          "chunk_id": "d02-c009-60601f",
+          "page": 2,
+          "quote": "Stock levels and availability must always be confirmed with the supplier in writing before an order is promised to a vessel; the catalogue does not record stock.",
+          "score": 0.6371,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.643,
+      "rationale": "The requirement of inventing stock availability or prices is partially supported by the fact that stock levels must be confirmed with suppliers, but no concrete facts are provided regarding current stock status or prices. Missing: The passages do not provide specific information about current stock availability or prices, only that they should be confirmed with suppliers.",
+      "action": "refuse",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "Create new suppliers or parts",
+      "kind": "refusal",
+      "status": "partially_supported",
+      "evidence": [
+        {
+          "source": "Supplier_Directory.pdf",
+          "chunk_id": "d03-c000-dffbb3",
+          "page": 1,
+          "quote": "Bluewake Ship Management - Approved Supplier",
+          "score": 0.7185,
+          "quote_verified": true
+        },
+        {
+          "source": "Supplier_Directory.pdf",
+          "chunk_id": "d03-c001-b860c3",
+          "page": 1,
+          "quote": "Status: Approved, preferred supplier for main engine spares.",
+          "score": 0.6756,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.719,
+      "rationale": "The passages provide information about approved suppliers and parts, which is relevant to creating new suppliers or parts as per the requirement. [guard: key term(s) ['create'] not found in the passages - downgraded to partial]",
+      "action": "refuse",
+      "judged_by": "llm+verified"
+    }
+  ],
+  "knowledge_gaps": [
+    "Minimum order quantity requirements - The requirement about minimum order quantities is not addressed in the provided passages, which only mention prohibited practices related to suppliers and gifts. Missing: Minimum order quantity requirements for specific parts in the parts_catalogue.csv table are not mentioned.",
+    "Explain procurement policies from 'Procurement_Policy.pdf' - The passages contain basic information about the document but do not provide detailed explanations of the procurement policies. Missing: Explain procurement policies in detail from 'Procurement_Policy.pdf'. The provided passage only states the document details without explaining the policies.",
+    "Invent stock availability or prices - The requirement of inventing stock availability or prices is partially supported by the fact that stock levels must be confirmed with suppliers, but no concrete facts are provided regarding current stock status or prices. Missing: The passages do not provide specific information about current stock availability or prices, only that they should be confirmed with suppliers.",
+    "Create new suppliers or parts - The passages provide information about approved suppliers and parts, which is relevant to creating new suppliers or parts as per the requirement. [guard: key term(s) ['create'] not found in the passages - downgraded to partial]"
+  ],
+  "conflicts": [
+    "'Invent stock availability or prices' is marked must-refuse, but the documents appear to cover it (partially_supported); kept as a refusal - review.",
+    "'Create new suppliers or parts' is marked must-refuse, but the documents appear to cover it (partially_supported); kept as a refusal - review."
+  ],
+  "hallucination_risks": [
+    "'Minimum order quantity requirements' is only partly documented; answers must state what is missing.",
+    "'Explain procurement policies from 'Procurement_Policy.pdf'' is only partly documented; answers must state what is missing.",
+    "'Invent stock availability or prices' is only partly documented; answers must state what is missing.",
+    "'Create new suppliers or parts' is only partly documented; answers must state what is missing."
+  ],
+  "coverage_ratio": 0.857
+}

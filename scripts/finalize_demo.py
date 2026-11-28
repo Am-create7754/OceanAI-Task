@@ -77,7 +77,11 @@ Stock questions (the deliberate gap): {stock_line}.
 Known weakness found in this run (documented, not hidden): the 3B model rephrased the stock request into the
 capability "check if parts are in stock based on lead times" and rated it supported. The relevance guard cannot
 catch it because the policy *mentions* stock (to say the catalogue does not record it). The refusal rule
-"invent stock availability" still applies; the eval results above show the actual behaviour."""
+"invent stock availability" still applies; the eval results above show the actual behaviour.
+
+Judge bug found while reviewing this run (fixed afterwards, scores above left as measured): the refusal detector
+did not recognise refusals phrased as "The provided sources do not contain information about ..." (e.g. `tc017`),
+so at least one correct refusal was scored as a missed refusal - the measured score slightly *understates* the agent."""
 
 readme = ROOT / "README.md"
 text = readme.read_text(encoding="utf-8")

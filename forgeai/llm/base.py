@@ -18,6 +18,14 @@ class BudgetExceeded(LLMError):
     """Raised when a run exceeds its configured call or time budget."""
 
 
+class RateLimited(LLMError):
+    """Provider asked us to slow down (HTTP 429). Carries the suggested wait in seconds."""
+
+    def __init__(self, msg: str, retry_after: float = 10.0):
+        super().__init__(msg)
+        self.retry_after = retry_after
+
+
 @dataclass
 class LLMResponse:
     text: str
@@ -120,7 +128,8 @@ class TrackedLLM:
     ) -> LLMResponse:
         self.tracker.check()
         last: Optional[Exception] = None
-        for attempt in range(self.retries + 1):
+        attempt = rate_waits = 0
+        while attempt <= self.retries:
             try:
                 resp = self.provider.complete(
                     messages, json_mode=json_mode, temperature=temperature, max_tokens=max_tokens, seed=seed
@@ -130,8 +139,17 @@ class TrackedLLM:
                 return resp
             except BudgetExceeded:
                 raise
+            except RateLimited as exc:  # free-tier APIs: wait as instructed; does not consume a normal retry
+                rate_waits += 1
+                if rate_waits > 12:
+                    last = exc
+                    break
+                wait = min(90.0, max(2.0, exc.retry_after))
+                log.warning("rate limited by %s (%s); waiting %.0fs (%d/12)", self.name, purpose, wait, rate_waits)
+                time.sleep(wait)
             except Exception as exc:  # transient network / server errors
                 last = exc
-                log.warning("LLM call failed (%s, attempt %d/%d): %s", purpose, attempt + 1, self.retries + 1, exc)
-                time.sleep(1.5 * (attempt + 1))
+                attempt += 1
+                log.warning("LLM call failed (%s, attempt %d/%d): %s", purpose, attempt, self.retries + 1, exc)
+                time.sleep(1.5 * attempt)
         raise LLMError(f"{self.name} failed after {self.retries + 1} attempts: {last}")

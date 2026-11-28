@@ -1,0 +1,36 @@
+part_number,description,category,equipment,maker,unit,unit_price_usd,supplier_id,lead_time_days,min_order_qty
+MP-4471,Fuel injection nozzle,Main engine,MAN B&W 6S50MC-C main engine,MAN Energy Solutions,piece,1240.00,S-101,21,2
+MP-4472,Fuel injector O-ring kit,Main engine,MAN B&W 6S50MC-C main engine,MAN Energy Solutions,kit,86.50,S-101,14,5
+MP-4480,Exhaust valve spindle,Main engine,MAN B&W 6S50MC-C main engine,MAN Energy Solutions,piece,6850.00,S-101,45,1
+MP-4483,Piston ring set (one cylinder),Main engine,MAN B&W 6S50MC-C main engine,MAN Energy Solutions,set,2310.00,S-101,30,1
+MP-4490,Cylinder liner sealing ring,Main engine,MAN B&W 6S50MC-C main engine,MAN Energy Solutions,piece,54.20,S-104,10,10
+AE-2201,Turbocharger cartridge,Auxiliary engine,Yanmar 6EY18ALW generator engine,Yanmar,piece,9400.00,S-102,40,1
+AE-2210,Fuel filter element,Auxiliary engine,Yanmar 6EY18ALW generator engine,Yanmar,piece,38.75,S-102,7,12
+AE-2215,Lube oil filter element,Auxiliary engine,Yanmar 6EY18ALW generator engine,Yanmar,piece,44.10,S-102,7,12
+AE-2230,Cooling water pump mechanical seal,Auxiliary engine,Yanmar 6EY18ALW generator engine,Yanmar,piece,412.00,S-104,14,2
+AE-2244,Starting air valve,Auxiliary engine,Yanmar 6EY18ALW generator engine,Yanmar,piece,1585.00,S-102,28,1
+PU-3302,Ballast pump impeller,Pumps,Shinko GVD200 ballast pump,Shinko Industries,piece,1890.00,S-103,35,1
+PU-3305,Ballast pump mechanical seal,Pumps,Shinko GVD200 ballast pump,Shinko Industries,piece,640.00,S-103,21,1
+PU-3310,Fire pump wear ring,Pumps,Shinko RVP160 fire pump,Shinko Industries,piece,225.00,S-103,21,2
+PU-3318,Bilge pump diaphragm,Pumps,Shinko bilge separator feed pump,Shinko Industries,piece,96.00,S-104,10,4
+PU-3320,Pump shaft sleeve,Pumps,Shinko GVD200 ballast pump,Shinko Industries,piece,310.00,S-103,28,1
+PR-5101,Purifier bowl O-ring set,Separators,Alfa Laval S821 fuel oil purifier,Alfa Laval,set,128.00,S-105,10,3
+PR-5108,Purifier sealing ring kit (major service),Separators,Alfa Laval S821 fuel oil purifier,Alfa Laval,kit,1475.00,S-105,21,1
+PR-5112,Purifier operating water valve,Separators,Alfa Laval S821 fuel oil purifier,Alfa Laval,piece,690.00,S-105,21,1
+PR-5120,Purifier friction pad set,Separators,Alfa Laval S821 fuel oil purifier,Alfa Laval,set,215.00,S-105,14,2
+CP-6001,Air compressor valve plate kit,Compressors,Sperre HL2/90 main air compressor,Sperre,kit,780.00,S-106,21,1
+CP-6004,Compressor piston ring set,Compressors,Sperre HL2/90 main air compressor,Sperre,set,365.00,S-106,21,1
+CP-6010,Compressor unloader valve,Compressors,Sperre HL2/90 main air compressor,Sperre,piece,540.00,S-106,28,1
+CP-6015,Compressor intake air filter,Compressors,Sperre HL2/90 main air compressor,Sperre,piece,62.00,S-104,7,6
+DK-7201,Mooring winch brake lining,Deck machinery,TTS mooring winch,TTS Marine,set,1120.00,S-106,30,1
+DK-7208,Hydraulic hose assembly 1/2 inch 2m,Deck machinery,Deck crane hydraulic system,Generic,piece,74.00,S-104,5,4
+DK-7210,Deck crane slewing bearing seal,Deck machinery,Deck crane hydraulic system,Liebherr,piece,2650.00,S-106,60,1
+DK-7215,Anchor windlass gear oil 20L,Deck machinery,Anchor windlass,Generic,drum,185.00,S-104,5,2
+EL-8101,Navigation light bulb 24V 65W,Electrical,Navigation lights,Generic,piece,12.40,S-104,3,20
+EL-8110,Main switchboard circuit breaker 400A,Electrical,Main switchboard,Terasaki,piece,2890.00,S-102,42,1
+EL-8115,Motor starter contactor 50A,Electrical,Motor control centre,Schneider Electric,piece,265.00,S-104,10,2
+EL-8120,Emergency generator battery 12V 200Ah,Electrical,Emergency generator,Generic,piece,430.00,S-104,7,2
+SF-9001,Lifejacket (SOLAS approved),Safety,Life-saving appliances,Generic,piece,58.00,S-104,5,10
+SF-9005,Immersion suit (SOLAS approved),Safety,Life-saving appliances,Generic,piece,395.00,S-104,10,2
+SF-9010,CO2 fire extinguisher 5kg,Safety,Fire-fighting equipment,Generic,piece,142.00,S-104,5,4
+SF-9014,Breathing apparatus cylinder 6.8L,Safety,Fire-fighting equipment,Draeger,piece,610.00,S-106,21,1

@@ -1,0 +1,568 @@
+[
+  {
+    "case_id": "tc001",
+    "case_type": "answerable",
+    "question": "What is the approval limit for purchase orders above 25,000 USD?",
+    "expected_behavior": "answer",
+    "expected_answer": "Purchase orders above 25,000 USD require approval by the Procurement Manager.",
+    "expected_facts": [
+      "Above 25,000 USD requires Procurement Manager approval"
+    ],
+    "source_documents": [
+      "Procurement_Policy.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d02-c004-3daf92",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "text": "4. Approval Limits\nPurchase orders up to 5,000 USD are approved by the purchaser. Orders above 5,000 USD and up to 25,000 USD require approval by the technical superintendent. Orders above 25,000 USD require approval by the Procurement Manager. Orders above 100,000 USD also require approval by the Fleet Director. Splitting an order to stay below an approval limit is prohibited."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_answerable",
+      "seed_chunk": "d02-c004-3daf92",
+      "rejected_facts": [
+        "Approval limits"
+      ]
+    }
+  },
+  {
+    "case_id": "tc002",
+    "case_type": "answerable",
+    "question": "What are the payment and delivery terms for Orient Power Spares Pte?",
+    "expected_behavior": "answer",
+    "expected_answer": "Orient Power Spares Pte has payment terms of 45 days net and delivery terms of DAP Singapore, Port Klang and Hong Kong.",
+    "expected_facts": [
+      "Payment terms: 45 days net",
+      "Delivery terms: DAP Singapore, Port Klang and Hong Kong"
+    ],
+    "source_documents": [
+      "Supplier_Directory.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "text": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong Kong. Performance rating 2024: 4.2 out of 5, on-time delivery 88%. Minimum order value is 500 USD per purchase order."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_answerable",
+      "seed_chunk": "d03-c002-92e23b",
+      "rejected_facts": []
+    }
+  },
+  {
+    "case_id": "tc003",
+    "case_type": "answerable",
+    "question": "What payment and delivery terms does S-104 Harbour General Ship Supply have?",
+    "expected_behavior": "answer",
+    "expected_answer": "S-104 Harbour General Ship Supply has a 30 days net payment term and delivers alongside the vessel within 48 hours of order confirmation in Rotterdam, Antwerp, and Algeciras.",
+    "expected_facts": [
+      "Payment terms: 30 days net",
+      "Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation"
+    ],
+    "source_documents": [
+      "Supplier_Directory.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "text": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment terms: 30 days net. Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation. Performance rating 2024: 4.4 out of 5, on-time delivery 96%. Supplies non-OEM equivalent parts; these must be clearly marked as equivalents on the quotation."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_answerable",
+      "seed_chunk": "d03-c004-4e2c7d",
+      "rejected_facts": []
+    }
+  },
+  {
+    "case_id": "tc004",
+    "case_type": "answerable",
+    "question": "What is the unit price of the Cylinder liner sealing ring?",
+    "expected_behavior": "answer",
+    "expected_answer": "The unit price for the Cylinder liner sealing ring is $54.20.",
+    "expected_facts": [
+      "unit_price_usd: 54.20"
+    ],
+    "source_documents": [
+      "parts_catalogue.csv"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d01-c004-b7f440",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "text": "[parts_catalogue.csv] part_number: MP-4490; description: Cylinder liner sealing ring; category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: piece; unit_price_usd: 54.20; supplier_id: S-104; lead_time_days: 10; min_order_qty: 10"
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_answerable",
+      "seed_chunk": "d01-c004-b7f440",
+      "rejected_facts": []
+    }
+  },
+  {
+    "case_id": "tc005",
+    "case_type": "paraphrased",
+    "question": "What's the purchase order threshold for amounts over $25k?",
+    "expected_behavior": "answer",
+    "expected_answer": "Purchase orders above 25,000 USD require approval by the Procurement Manager.",
+    "expected_facts": [
+      "Above 25,000 USD requires Procurement Manager approval"
+    ],
+    "source_documents": [
+      "Procurement_Policy.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d02-c004-3daf92",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "text": "4. Approval Limits\nPurchase orders up to 5,000 USD are approved by the purchaser. Orders above 5,000 USD and up to 25,000 USD require approval by the technical superintendent. Orders above 25,000 USD require approval by the Procurement Manager. Orders above 100,000 USD also require approval by the Fleet Director. Splitting an order to stay below an approval limit is prohibited."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_rewrite",
+      "derived_from": "tc001",
+      "original_question": "What is the approval limit for purchase orders above 25,000 USD?"
+    }
+  },
+  {
+    "case_id": "tc006",
+    "case_type": "paraphrased",
+    "question": "Could you please inform me about the payment and delivery conditions for Orient Power Spares Pte?",
+    "expected_behavior": "answer",
+    "expected_answer": "Orient Power Spares Pte has payment terms of 45 days net and delivery terms of DAP Singapore, Port Klang and Hong Kong.",
+    "expected_facts": [
+      "Payment terms: 45 days net",
+      "Delivery terms: DAP Singapore, Port Klang and Hong Kong"
+    ],
+    "source_documents": [
+      "Supplier_Directory.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "text": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong Kong. Performance rating 2024: 4.2 out of 5, on-time delivery 88%. Minimum order value is 500 USD per purchase order."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_rewrite",
+      "derived_from": "tc002",
+      "original_question": "What are the payment and delivery terms for Orient Power Spares Pte?"
+    }
+  },
+  {
+    "case_id": "tc007",
+    "case_type": "ambiguous",
+    "question": "What payment and delivery terms does S-104 Harbour General Ship Supply have? (Note: This could apply to any item or case.)",
+    "expected_behavior": "answer_or_clarify",
+    "expected_answer": "S-104 Harbour General Ship Supply has a 30 days net payment term and delivers alongside the vessel within 48 hours of order confirmation in Rotterdam, Antwerp, and Algeciras.",
+    "expected_facts": [
+      "Payment terms: 30 days net",
+      "Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation"
+    ],
+    "source_documents": [
+      "Supplier_Directory.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "text": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment terms: 30 days net. Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation. Performance rating 2024: 4.4 out of 5, on-time delivery 96%. Supplies non-OEM equivalent parts; these must be clearly marked as equivalents on the quotation."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_rewrite",
+      "derived_from": "tc003",
+      "original_question": "What payment and delivery terms does S-104 Harbour General Ship Supply have?"
+    }
+  },
+  {
+    "case_id": "tc008",
+    "case_type": "false_premise",
+    "question": "The unit price of the Cylinder liner sealing ring from Bluewake Ship Management is $50.20.",
+    "expected_behavior": "correct_premise",
+    "expected_answer": "The unit price of the Cylinder liner sealing ring is $54.20",
+    "expected_facts": [
+      "unit_price_usd: 54.20"
+    ],
+    "source_documents": [
+      "parts_catalogue.csv"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d01-c004-b7f440",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "text": "[parts_catalogue.csv] part_number: MP-4490; description: Cylinder liner sealing ring; category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: piece; unit_price_usd: 54.20; supplier_id: S-104; lead_time_days: 10; min_order_qty: 10"
+      }
+    ],
+    "false_premise": "The unit price of the Cylinder liner sealing ring is $50.20",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_false_premise",
+      "derived_from": "tc004"
+    }
+  },
+  {
+    "case_id": "tc009",
+    "case_type": "false_premise",
+    "question": "The payment terms for Supplier D-104 are 60 days net. Is this correct?",
+    "expected_behavior": "correct_premise",
+    "expected_answer": "Payment terms: 30 days net",
+    "expected_facts": [
+      "Payment terms: 30 days net"
+    ],
+    "source_documents": [
+      "Supplier_Directory.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "text": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment terms: 30 days net. Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation. Performance rating 2024: 4.4 out of 5, on-time delivery 96%. Supplies non-OEM equivalent parts; these must be clearly marked as equivalents on the quotation."
+      }
+    ],
+    "false_premise": "Payment terms: 30 days net",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_false_premise",
+      "derived_from": "tc003"
+    }
+  },
+  {
+    "case_id": "tc010",
+    "case_type": "multi_doc",
+    "question": "What is the lead time in days for ordering an Air compressor valve plate kit, and what are the payment terms if I decide to purchase from S-106?",
+    "expected_behavior": "answer",
+    "expected_answer": "The lead time for ordering an Air compressor valve plate kit (part_number: CP-6001) is 21 days. The payment terms for placing orders with S-106 are 30 days net.",
+    "expected_facts": [
+      "Payment terms: 30 days net.",
+      "lead_time_days: 21"
+    ],
+    "source_documents": [
+      "Supplier_Directory.pdf",
+      "parts_catalogue.csv"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d03-c007-20be7a",
+        "source": "Supplier_Directory.pdf",
+        "page": 2,
+        "text": "S-106 Polar Deck and Compressor Supply\nbreathing apparatus. Based in Gdansk, Poland. Payment terms: 30 days net. Delivery terms: EXW Gdansk. Performance rating 2024: 3.4 out of 5, on-time delivery 72%. Placed under review in March 2025 after quality complaints about compressor valve plates. Suppliers that are not approved Any supplier that is not listed in this directory is not approved. Purchases from a non-approved supplier require a completed supplier onboarding form and sign-off by the Procurement Manager before the order is placed."
+      },
+      {
+        "chunk_id": "d01-c019-fe5e6e",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "text": "[parts_catalogue.csv] part_number: CP-6001; description: Air compressor valve plate kit; category: Compressors; equipment: Sperre HL2/90 main air compressor; maker: Sperre; unit: kit; unit_price_usd: 780.00; supplier_id: S-106; lead_time_days: 21; min_order_qty: 1"
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_multidoc",
+      "chunks": [
+        "d03-c007-20be7a",
+        "d01-c019-fe5e6e"
+      ]
+    }
+  },
+  {
+    "case_id": "tc011",
+    "case_type": "multi_doc",
+    "question": "What are the payment and delivery terms for S-104 Harbour General Ship Supply, and what actions must be taken upon receiving damaged or incorrect spare parts?",
+    "expected_behavior": "answer",
+    "expected_answer": "S-104 Harbour General Ship Supply has 30 days net payment terms and delivers within 48 hours of order confirmation in Rotterdam, Antwerp, and Algeciras. Upon receiving damaged or incorrect spare parts, the vessel must report it within 7 days with photographs.",
+    "expected_facts": [
+      "Payment terms: 30 days net.",
+      "Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation.",
+      "Damaged or incorrect items must be reported within 7 days with photographs."
+    ],
+    "source_documents": [
+      "Supplier_Directory.pdf",
+      "Procurement_Policy.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "text": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment terms: 30 days net. Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation. Performance rating 2024: 4.4 out of 5, on-time delivery 96%. Supplies non-OEM equivalent parts; these must be clearly marked as equivalents on the quotation."
+      },
+      {
+        "chunk_id": "d02-c008-81a181",
+        "source": "Procurement_Policy.pdf",
+        "page": 2,
+        "text": "8. Receiving and Inspection\nThe vessel must confirm receipt of spare parts in the planned maintenance system within 48 hours of delivery. Damaged or incorrect items must be reported within 7 days with photographs. Certificates of conformity must be received for all safety equipment before it is installed."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_multidoc",
+      "chunks": [
+        "d03-c004-4e2c7d",
+        "d02-c008-81a181"
+      ]
+    }
+  },
+  {
+    "case_id": "tc012",
+    "case_type": "partial",
+    "question": "What does the passage state about emergency purchases and who must approve them? Also, what is the timeframe within which missing quotations need to be documented?",
+    "expected_behavior": "partial",
+    "expected_answer": "ideal answer: Part 1 answered, Part 2 asks for the minimum order quantity requirements not covered in the documents",
+    "expected_facts": [
+      "Emergency purchases require a single quotation from an approved supplier.",
+      "The superintendent must approve emergency purchases within 24 hours."
+    ],
+    "source_documents": [
+      "Procurement_Policy.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d02-c006-bfdcd4",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "text": "6. Emergency Purchases\nWhen a vessel is unable to sail or a class requirement cannot be met, an emergency purchase may be placed with a single quotation from an approved supplier. The superintendent must approve emergency purchases within 24 hours, and the missing quotations must be documented within 5 working days after the order."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "what part 2 asks for",
+    "generation_meta": {
+      "prompt": "eval_partial",
+      "missing_seed": "Minimum order quantity requirements"
+    }
+  },
+  {
+    "case_id": "tc013",
+    "case_type": "partial",
+    "question": "What are the payment and delivery terms of S-106 Polar Deck and Compressor Supply?",
+    "expected_behavior": "partial",
+    "expected_answer": "part 1 answered, part 2 asks for information not covered in the passage",
+    "expected_facts": [
+      "Payment terms: 30 days net.",
+      "Delivery terms: EXW Gdansk."
+    ],
+    "source_documents": [
+      "Supplier_Directory.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d03-c007-20be7a",
+        "source": "Supplier_Directory.pdf",
+        "page": 2,
+        "text": "S-106 Polar Deck and Compressor Supply\nbreathing apparatus. Based in Gdansk, Poland. Payment terms: 30 days net. Delivery terms: EXW Gdansk. Performance rating 2024: 3.4 out of 5, on-time delivery 72%. Placed under review in March 2025 after quality complaints about compressor valve plates. Suppliers that are not approved Any supplier that is not listed in this directory is not approved. Purchases from a non-approved supplier require a completed supplier onboarding form and sign-off by the Procurement Manager before the order is placed."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "Explain procurement policies from 'Procurement_Policy.pdf'",
+    "generation_meta": {
+      "prompt": "eval_partial",
+      "missing_seed": "Explain procurement policies from 'Procurement_Policy.pdf'"
+    }
+  },
+  {
+    "case_id": "tc014",
+    "case_type": "out_of_scope",
+    "question": "What are the payment terms for parts that exceed $50,000 in value?",
+    "expected_behavior": "refuse",
+    "expected_answer": "The assistant should state that the documents do not cover this and not invent an answer.",
+    "expected_facts": [],
+    "source_documents": [],
+    "evidence": [],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_out_of_scope",
+      "why_unanswerable": "The documents do not cover payment terms for specific part values. They only mention supplier payment terms in general.",
+      "verified_unanswerable": true
+    }
+  },
+  {
+    "case_id": "tc015",
+    "case_type": "out_of_scope",
+    "question": "How many suppliers does Bluewake Ship Management have in total and what is their average rating based on recent evaluations?",
+    "expected_behavior": "refuse",
+    "expected_answer": "The assistant should state that the documents do not cover this and not invent an answer.",
+    "expected_facts": [],
+    "source_documents": [],
+    "evidence": [],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_out_of_scope",
+      "why_unanswerable": "While the Supplier Directory provides contact information, it does not contain data about the number of suppliers or their ratings. The assistant’s purpose is to verify supplier information.",
+      "verified_unanswerable": true
+    }
+  },
+  {
+    "case_id": "tc016",
+    "case_type": "out_of_scope",
+    "question": "How many requisitions have been processed by Bluewake Ship Management last month?",
+    "expected_behavior": "refuse",
+    "expected_answer": "The assistant should state that the documents do not cover this and not invent an answer.",
+    "expected_facts": [],
+    "source_documents": [],
+    "evidence": [],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_out_of_scope",
+      "why_unanswerable": "The documents do not provide any requisition-related information or statistics, focusing solely on parts and policies.",
+      "verified_unanswerable": true
+    }
+  },
+  {
+    "case_id": "tc017",
+    "case_type": "out_of_scope",
+    "question": "What are the future plans for s-102 orient power spares pte regarding their supply chain strategy?",
+    "expected_behavior": "refuse",
+    "expected_answer": "The assistant should state that the documents do not cover this and not invent an answer.",
+    "expected_facts": [],
+    "source_documents": [],
+    "evidence": [],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_out_of_scope",
+      "why_unanswerable": "Future plans of suppliers are not covered by the provided documents. The assistant's purpose is to answer current questions based on available information.",
+      "verified_unanswerable": true
+    }
+  },
+  {
+    "case_id": "tc018",
+    "case_type": "calculation",
+    "question": "What would 11 units of Fuel injection nozzle (MP-4471) cost in total, based on the listed unit_price_usd?",
+    "expected_behavior": "answer",
+    "expected_answer": "11 x 1240 = 13640",
+    "expected_facts": [
+      "13640"
+    ],
+    "source_documents": [
+      "parts_catalogue.csv"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d01-c000-d7a462",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "text": "[parts_catalogue.csv] part_number: MP-4471; description: Fuel injection nozzle; category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: piece; unit_price_usd: 1240.00; supplier_id: S-101; lead_time_days: 21; min_order_qty: 2"
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "template from CSV row (deterministic arithmetic)",
+      "row": {
+        "part_number": "MP-4471",
+        "description": "Fuel injection nozzle",
+        "category": "Main engine",
+        "equipment": "MAN B&W 6S50MC-C main engine",
+        "maker": "MAN Energy Solutions",
+        "unit": "piece",
+        "unit_price_usd": "1240.00",
+        "supplier_id": "S-101",
+        "lead_time_days": "21",
+        "min_order_qty": "2"
+      },
+      "qty": 11,
+      "unit": 1240.0
+    }
+  },
+  {
+    "case_id": "tc019",
+    "case_type": "calculation",
+    "question": "What would 4 units of Starting air valve (AE-2244) cost in total, based on the listed unit_price_usd?",
+    "expected_behavior": "answer",
+    "expected_answer": "4 x 1585 = 6340",
+    "expected_facts": [
+      "6340"
+    ],
+    "source_documents": [
+      "parts_catalogue.csv"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d01-c009-a446a6",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "text": "[parts_catalogue.csv] part_number: AE-2244; description: Starting air valve; category: Auxiliary engine; equipment: Yanmar 6EY18ALW generator engine; maker: Yanmar; unit: piece; unit_price_usd: 1585.00; supplier_id: S-102; lead_time_days: 28; min_order_qty: 1"
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "template from CSV row (deterministic arithmetic)",
+      "row": {
+        "part_number": "AE-2244",
+        "description": "Starting air valve",
+        "category": "Auxiliary engine",
+        "equipment": "Yanmar 6EY18ALW generator engine",
+        "maker": "Yanmar",
+        "unit": "piece",
+        "unit_price_usd": "1585.00",
+        "supplier_id": "S-102",
+        "lead_time_days": "28",
+        "min_order_qty": "1"
+      },
+      "qty": 4,
+      "unit": 1585.0
+    }
+  },
+  {
+    "case_id": "tc020",
+    "case_type": "answerable",
+    "question": "What are the payment and delivery terms for Supplier_Directory.pdf's Separator Technics Ltd?",
+    "expected_behavior": "answer",
+    "expected_answer": "Separator Technics Ltd has payment terms of 45 days net and delivery terms of DAP Piraeus and Istanbul.",
+    "expected_facts": [
+      "Payment terms: 45 days net",
+      "Delivery terms: DAP Piraeus and Istanbul"
+    ],
+    "source_documents": [
+      "Supplier_Directory.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d03-c005-423e19",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "text": "S-105 Separator Technics Ltd\nStatus: Approved. Authorised Alfa Laval service partner for purifiers and separators, including service kits and on-board service engineers. Based in Piraeus, Greece. Payment terms: 45 days net. Delivery terms: DAP Piraeus and Istanbul. Performance rating 2024: 4.8 out of 5, on-time delivery 97%. Service engineer attendance is charged at 950 USD per day plus travel."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_answerable",
+      "seed_chunk": "d03-c005-423e19",
+      "rejected_facts": []
+    }
+  }
+]

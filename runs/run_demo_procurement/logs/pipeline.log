@@ -1,0 +1,39 @@
+2026-11-28 17:51:21,129 INFO [forgeai.pipeline] === stage document_analysis started
+2026-11-28 17:51:21,329 INFO [forgeai.documents.corpus] ingested 3 usable documents, 0 rejected
+2026-11-28 17:52:21,806 INFO [forgeai.pipeline] === stage document_analysis completed in 61s: 3 usable documents, 53 chunks
+2026-11-28 17:52:21,827 INFO [forgeai.pipeline] === stage intake started
+2026-11-28 17:56:45,424 INFO [forgeai.pipeline] === stage intake completed in 264s: 5 clarifying questions; 9 topics; method=llm
+2026-11-28 17:56:45,541 INFO [forgeai.documents.corpus] ingested 3 usable documents, 0 rejected
+2026-11-28 17:56:45,604 INFO [forgeai.pipeline] === stage groundability started
+2026-11-28 17:59:13,376 INFO [forgeai.llm.structured] structured output invalid for groundability_judge (attempt 1): no parseable JSON in output: '{\n    "status": "supported",\n    "evidence": [\n        {\n            "passage": "[parts_catalogue.csv] part_number: SF-9001; description: Lifejacket (SOLAS approved);
+2026-11-28 18:00:50,257 INFO [forgeai.llm.structured] structured output invalid for groundability_judge (attempt 2): no parseable JSON in output: '{\n    "status": "supported",\n    "evidence": [\n        {\n            "passage": "[parts_catalogue.csv] part_number: SF-9001; description: Lifejacket (SOLAS approved);
+2026-11-28 18:02:35,930 INFO [forgeai.llm.structured] structured output invalid for groundability_judge (attempt 3): no parseable JSON in output: '{\n    "status": "supported",\n    "evidence": [\n        {\n            "passage": "[parts_catalogue.csv] part_number: SF-9001; description: Lifejacket (SOLAS approved);
+2026-11-28 18:02:35,978 WARNING [forgeai.factory.groundability] groundability LLM failed for 'Parts pricing': groundability_judge: no valid structured output after 3 attempts. Last error: no parseable JSON in output: '{\n    "status": "supported",\n    "evidence": [\n        {\n            "passage": "[parts_catalogue.csv] part_number: SF-9001; description: Lifejacket (SOLAS approved); category: Safety; equipment: Life' - using similarity heuristic
+2026-11-28 18:23:16,906 INFO [forgeai.pipeline] === stage groundability completed in 1591s: {'supported': 11, 'partially_supported': 4, 'unsupported': 0, 'requires_clarification': 1} coverage=86%
+2026-11-28 18:23:16,990 INFO [forgeai.pipeline] === stage requirements started
+2026-11-28 18:23:17,098 INFO [forgeai.pipeline] === stage requirements completed in 0s: 9 must-answer, 4 must-refuse, 4 gaps flagged
+2026-11-28 18:23:17,145 INFO [forgeai.pipeline] === stage agent_generation started
+2026-11-28 18:26:16,820 INFO [forgeai.pipeline] === stage agent_generation completed in 180s: PartProAssist; tools: calculator, csv_lookup; top_k=6, threshold=0.611
+2026-11-28 18:26:16,878 INFO [forgeai.pipeline] === stage eval_generation started
+2026-11-28 18:40:35,961 INFO [forgeai.pipeline] === stage eval_generation completed in 859s: 20 verified cases {'answerable': 5, 'paraphrased': 2, 'ambiguous': 1, 'false_premise': 2, 'multi_doc': 2, 'partial': 2, 'out_of_scope': 4, 'calculation': 2}; 2 candidates rejected
+2026-11-28 18:42:33,869 INFO [forgeai.pipeline] === stage initial_evaluation started
+2026-11-28 18:43:37,479 INFO [forgeai.tools.registry] tool calculator failed: unmatched '}' (<unknown>, line 1)
+2026-11-28 18:56:27,507 INFO [forgeai.documents.corpus] ingested 3 usable documents, 0 rejected
+2026-11-28 18:56:28,528 INFO [forgeai.pipeline] resumed run run_demo_procurement from checkpoint: 20 eval cases, agent agent_4844493f
+2026-11-28 18:58:43,866 INFO [forgeai.pipeline] === stage initial_evaluation started
+2026-11-28 19:00:14,795 INFO [forgeai.tools.registry] tool calculator failed: unmatched ')' (<unknown>, line 1)
+2026-11-28 19:34:43,943 INFO [forgeai.tools.registry] tool calculator failed: unsupported expression element: Name
+2026-11-28 21:34:48,762 INFO [forgeai.documents.corpus] ingested 3 usable documents, 0 rejected
+2026-11-28 21:34:55,189 INFO [forgeai.pipeline] resumed run run_demo_procurement from checkpoint: 20 eval cases, agent agent_4844493f
+2026-11-28 21:38:07,046 INFO [forgeai.pipeline] === stage initial_evaluation started
+2026-11-28 21:39:36,376 INFO [forgeai.tools.registry] tool calculator failed: unmatched ')' (<unknown>, line 1)
+2026-11-28 22:10:26,226 INFO [forgeai.tools.registry] tool calculator failed: unsupported expression element: Name
+2026-11-28 22:21:21,784 INFO [forgeai.pipeline] === stage initial_evaluation completed in 2595s: overall 84.8%, pass 16/20
+2026-11-28 22:21:21,823 INFO [forgeai.pipeline] === stage failure_diagnosis started
+2026-11-28 22:21:21,854 INFO [forgeai.pipeline] === stage failure_diagnosis completed in 0s: 4 non-passing cases: {'incomplete_answer': 1, 'missed_refusal': 2, 'tool_failure': 1}
+2026-11-28 22:21:21,882 INFO [forgeai.pipeline] === stage optimization started
+2026-11-28 22:22:35,452 INFO [forgeai.tools.registry] tool calculator failed: unmatched ')' (<unknown>, line 1)
+2026-11-28 22:46:17,475 INFO [forgeai.tools.registry] tool calculator failed: unsupported expression element: Name
+2026-11-28 22:56:36,143 INFO [forgeai.pipeline] === stage optimization completed in 2114s: 1 iteration(s); best v2 84.8% -> 95.1%
+2026-11-28 22:56:36,190 INFO [forgeai.pipeline] === stage report started
+2026-11-28 22:56:36,270 INFO [forgeai.pipeline] === stage report completed in 0s: READY FOR PILOT: 95.1% overall, 19/20 passed

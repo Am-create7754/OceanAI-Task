@@ -1,0 +1,41 @@
+{
+  "method": "llm+guards",
+  "decisions": [
+    {
+      "name": "calculator",
+      "selected": true,
+      "rationale": "Selected: the model judged it necessary and the brief independently signals the need ('total').",
+      "evidence": "model: needed - Calculates order totals from prices and quantities.; brief keyword: total",
+      "permissions": {
+        "max_expression_length": 200
+      }
+    },
+    {
+      "name": "csv_lookup",
+      "selected": true,
+      "rationale": "Knowledge base contains tabular data (parts_catalogue.csv); exact row lookup is required to answer record-level questions reliably.",
+      "evidence": "model: needed - Helps find specific parts in the catalogue.; brief keyword: search",
+      "permissions": {
+        "read_only": true,
+        "max_rows": 10,
+        "allowed_files": [
+          "parts_catalogue.csv"
+        ]
+      }
+    },
+    {
+      "name": "current_date",
+      "selected": false,
+      "rationale": "Rejected: the model proposed it, but nothing in the brief or requirements asks for this operation (guard against over-attaching tools).",
+      "evidence": "model: needed - Determines current date for deadlines or notice periods.; brief keyword: none",
+      "permissions": {}
+    },
+    {
+      "name": "weather",
+      "selected": false,
+      "rationale": "Rejected: not required by the brief.",
+      "evidence": "model: not needed - No need to check weather conditions as per brief requirements.; brief keyword: none",
+      "permissions": {}
+    }
+  ]
+}

@@ -8,7 +8,24 @@ from typing import Optional
 import requests
 
 from forgeai.config import Settings
-from forgeai.llm.base import LLMError, LLMResponse, TrackedLLM, UsageTracker
+from forgeai.llm.base import LLMError, LLMResponse, RateLimited, TrackedLLM, UsageTracker
+
+
+def _retry_after(r: "requests.Response") -> float:
+    """Seconds to wait from Retry-After or x-ratelimit-reset-* headers (e.g. '7.5s', '1m2s'); default 10."""
+    for h in ("retry-after", "x-ratelimit-reset-requests", "x-ratelimit-reset-tokens"):
+        v = r.headers.get(h)
+        if not v:
+            continue
+        try:
+            return float(v)
+        except ValueError:
+            import re as _re
+
+            m = _re.fullmatch(r"(?:(\d+)m)?(\d+(?:\.\d+)?)s", v.strip())
+            if m:
+                return float(m.group(1) or 0) * 60 + float(m.group(2))
+    return 10.0
 
 
 class OllamaProvider:
@@ -119,6 +136,8 @@ class OpenAICompatProvider:
             )
         except requests.RequestException as exc:
             raise LLMError(f"API unreachable: {exc}") from exc
+        if r.status_code == 429:
+            raise RateLimited(f"API rate limit: {r.text[:200]}", _retry_after(r))
         if r.status_code >= 400:
             raise LLMError(f"API error {r.status_code}: {r.text[:300]}")
         data = r.json()

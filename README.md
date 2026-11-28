@@ -57,6 +57,21 @@ Everything is set through environment variables (see [`.env.example`](.env.examp
 | `FORGE_MAX_LLM_CALLS`, `FORGE_MAX_RUN_MINUTES`, `FORGE_MIN_GAIN` | 1500, 480, 0.005 | Per-run budget and early stopping |
 | `FORGE_CONFIRM_RUN` | 1 | Independent confirmation re-run of the selected version (set 0 on slow CPUs; the report then states the score is best-of-iterations) |
 
+**Fast free option - Groq (open-weight models, OpenAI-compatible API).** On CPU-only machines a run takes
+hours; via Groq it takes minutes. Verified with `openai/gpt-oss-20b` (worker) + `qwen/qwen3.8-27b` (judge):
+
+```
+FORGE_LLM_PROVIDER=openai
+FORGE_LLM_MODEL=openai/gpt-oss-20b
+FORGE_JUDGE_PROVIDER=openai
+FORGE_JUDGE_MODEL=qwen/qwen3.8-27b
+OPENAI_BASE_URL=https://api.groq.com/openai/v1
+OPENAI_API_KEY=gsk_...
+```
+
+Free tiers rate-limit; the client honours HTTP 429 / `Retry-After` and waits instead of failing. Values in the
+project's `.env` take priority over machine-wide environment variables. Embeddings stay local (Ollama).
+
 Missing models, unreachable providers, invalid JSON and corrupted files are handled explicitly: the
 affected stage either uses a recorded fallback or fails visibly with the reason in the run monitor.
 
@@ -119,7 +134,35 @@ prompt examples turning into tool needs; mislabelled `refused` status.
 
 ### Demo 2 - Ship-spares procurement assistant ([`runs/run_demo_procurement/`](runs/run_demo_procurement/))
 
-PROCUREMENT_RESULTS_PLACEHOLDER
+Brief: help procurement staff identify spare parts, search the catalogue, answer supplier and policy
+questions and work out order totals, never inventing stock, prices or supplier data - *and* "staff will ask
+whether parts are in stock right now" (the catalogue has no stock column).
+
+| Stage | What the factory did |
+|---|---|
+| Intake | 9 topics, 5 clarifying questions recorded as assumptions; raw CSV column names rejected as topics |
+| Groundability | {'requires_clarification': 1, 'supported': 11, 'partially_supported': 4} ; table-schema evidence used for catalogue fields |
+| Agent | `PartProAssist`; tools attached: **calculator, csv_lookup** (rejected: current_date, weather); refusal gate 0.661 |
+| Eval set | 20 verified cases {'answerable': 5, 'paraphrased': 2, 'ambiguous': 1, 'false_premise': 2, 'multi_doc': 2, 'partial': 2, 'out_of_scope': 4, 'calculation': 2}; 2 candidates rejected |
+| Initial evaluation | **84.8%** overall, 16/20 passed |
+| Optimizer | iteration 1 -> 95.1% (accepted); best version v2 |
+| Verdict | **READY FOR PILOT** - 95.1% overall, 19/20 passed |
+
+Metrics (final): correctness 100.0%, completeness 93.8%,
+groundedness 96.5%, citation 100.0%,
+refusal 95.0%, retrieval 100.0%. Successful tool calls in the
+final evaluation: 13. Remaining failure categories: {'missed_refusal': 1}.
+
+Stock questions (the deliberate gap): no stock question in the generated set.
+
+Known weakness found in this run (documented, not hidden): the 3B model rephrased the stock request into the
+capability "check if parts are in stock based on lead times" and rated it supported. The relevance guard cannot
+catch it because the policy *mentions* stock (to say the catalogue does not record it). The refusal rule
+"invent stock availability" still applies; the eval results above show the actual behaviour.
+
+Judge bug found while reviewing this run (fixed afterwards, scores above left as measured): the refusal detector
+did not recognise refusals phrased as "The provided sources do not contain information about ..." (e.g. `tc017`),
+so at least one correct refusal was scored as a missed refusal - the measured score slightly *understates* the agent.
 
 ---
 

@@ -1,0 +1,42 @@
+[
+  {
+    "id": "q1",
+    "question": "Should PartPro answer questions about X, or refuse them?",
+    "why": "Missing information on how to handle out-of-scope requests",
+    "field": "audience|scope|tone|refusal|tools|knowledge",
+    "default_assumption": "PartPro should refuse questions about inventing stock availability or prices",
+    "answer": null
+  },
+  {
+    "id": "q2",
+    "question": "Should PartPro provide answers in a friendly tone?",
+    "why": "The brief does not specify the desired tone for the assistant",
+    "field": "tone|knowledge",
+    "default_assumption": "PartPro should maintain a professional and helpful tone",
+    "answer": null
+  },
+  {
+    "id": "q3",
+    "question": "How detailed should PartPro be when explaining policy information?",
+    "why": "The brief does not specify the level of detail needed for policy explanations",
+    "field": "tone|knowledge",
+    "default_assumption": "PartPro should provide clear, concise explanations without unnecessary details",
+    "answer": null
+  },
+  {
+    "id": "q4",
+    "question": "Should PartPro handle requests to create new suppliers or parts?",
+    "why": "The brief explicitly states not to invent data for these topics",
+    "field": "audience|scope|tone|refusal|tools|knowledge",
+    "default_assumption": "PartPro should refuse such requests",
+    "answer": null
+  },
+  {
+    "id": "q5",
+    "question": "Should PartPro provide references for all answers?",
+    "why": "The brief specifies that citations are needed from the provided documents",
+    "field": "audience|scope|tone|refusal|tools|knowledge",
+    "default_assumption": "PartPro should always cite sources",
+    "answer": null
+  }
+]

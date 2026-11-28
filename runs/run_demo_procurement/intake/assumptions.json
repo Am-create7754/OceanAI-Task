@@ -1,0 +1,56 @@
+[
+  {
+    "text": "Added topic 'purpose and scope' so that uploaded document Procurement_Policy.pdf is covered",
+    "reason": "intake draft listed no topic for this document",
+    "confidence": "medium",
+    "origin": "documents"
+  },
+  {
+    "text": "Added topic 'requisitions' so that uploaded document Procurement_Policy.pdf is covered",
+    "reason": "intake draft listed no topic for this document",
+    "confidence": "medium",
+    "origin": "documents"
+  },
+  {
+    "text": "Added topic 's-101 kestrel marine engine parts' so that uploaded document Supplier_Directory.pdf is covered",
+    "reason": "intake draft listed no topic for this document",
+    "confidence": "medium",
+    "origin": "documents"
+  },
+  {
+    "text": "Added topic 's-102 orient power spares pte' so that uploaded document Supplier_Directory.pdf is covered",
+    "reason": "intake draft listed no topic for this document",
+    "confidence": "medium",
+    "origin": "documents"
+  },
+  {
+    "text": "PartPro should refuse questions about inventing stock availability or prices",
+    "reason": "No requester available to answer: Should PartPro answer questions about X, or refuse them?",
+    "confidence": "low",
+    "origin": "autonomous_default"
+  },
+  {
+    "text": "PartPro should maintain a professional and helpful tone",
+    "reason": "No requester available to answer: Should PartPro provide answers in a friendly tone?",
+    "confidence": "low",
+    "origin": "autonomous_default"
+  },
+  {
+    "text": "PartPro should provide clear, concise explanations without unnecessary details",
+    "reason": "No requester available to answer: How detailed should PartPro be when explaining policy information?",
+    "confidence": "low",
+    "origin": "autonomous_default"
+  },
+  {
+    "text": "PartPro should refuse such requests",
+    "reason": "No requester available to answer: Should PartPro handle requests to create new suppliers or parts?",
+    "confidence": "low",
+    "origin": "autonomous_default"
+  },
+  {
+    "text": "PartPro should always cite sources",
+    "reason": "No requester available to answer: Should PartPro provide references for all answers?",
+    "confidence": "low",
+    "origin": "autonomous_default"
+  }
+]

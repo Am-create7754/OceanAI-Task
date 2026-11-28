@@ -1,0 +1,2841 @@
+[
+  {
+    "case_id": "tc001",
+    "iteration": 0,
+    "case_type": "answerable",
+    "expected_behavior": "answer",
+    "question": "What is the approval limit for purchase orders above 25,000 USD?",
+    "expected_answer": "Purchase orders above 25,000 USD require approval by the Procurement Manager.",
+    "expected_facts": [
+      "Above 25,000 USD requires Procurement Manager approval"
+    ],
+    "answer": "Purchase orders above 25,000 USD require approval by the Procurement Manager.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d02-c004-3daf92",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "section": "4. Approval Limits",
+        "snippet": "4. Approval Limits\nPurchase orders up to 5,000 USD are approved by the purchaser. Orders above 5,000 USD and up to 25,000 USD require approval by the technical superintendent. Orders above 25,000 USD require approval by the Procurement Mana"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d02-c004-3daf92",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "section": "4. Approval Limits",
+        "score": 0.8456,
+        "text": "4. Approval Limits\nPurchase orders up to 5,000 USD are approved by the purchaser. Orders above 5,000 USD and up to 25,000 USD require approval by the technical superintendent. Orders above 25,000 USD require approval by the Procurement Manager. Orders above 100,000 USD also require approval by the Fleet Director. Splitting an order to stay below an approval limit is prohibited."
+      },
+      {
+        "chunk_id": "d03-c006-888cf5",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-106 Polar Deck and Compressor Supply",
+        "score": 0.6743,
+        "text": "S-106 Polar Deck and Compressor Supply\nStatus: Under review - new orders above 2,000 USD need prior approval from the Procurement Manager. Supplies Sperre compressor parts, TTS and Liebherr deck machinery spares and Draeger"
+      },
+      {
+        "chunk_id": "d02-c003-c1c154",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "section": "3. Quotations",
+        "score": 0.6941,
+        "text": "3. Quotations\nFor orders up to 1,000 USD one quotation is sufficient. For orders from 1,000 USD up to 10,000 USD at least two quotations from approved suppliers are required. For orders above 10,000 USD at least three quotations are required, unless the part is only available from the original equipment manufacturer (OEM) or its single authorised distributor. Quotations are valid for 30 days unless the supplier states otherwise."
+      },
+      {
+        "chunk_id": "d03-c003-d34b83",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-103 Nordic Pump Service AS",
+        "score": 0.6182,
+        "text": "S-103 Nordic Pump Service AS\nStatus: Approved with conditions. Shinko pump specialist providing original and reconditioned parts. Based in Bergen, Norway. Payment terms: 30 days net. Delivery terms: FCA Bergen; the buyer arranges freight. Performance rating 2024: 3.7 out of 5, on-time delivery 79%. Condition of approval: every order above 5,000 USD requires a quality inspection certificate before shipment, following two late deliveries in 2024."
+      },
+      {
+        "chunk_id": "d02-c006-bfdcd4",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "section": "6. Emergency Purchases",
+        "score": 0.64,
+        "text": "6. Emergency Purchases\nWhen a vessel is unable to sail or a class requirement cannot be met, an emergency purchase may be placed with a single quotation from an approved supplier. The superintendent must approve emergency purchases within 24 hours, and the missing quotations must be documented within 5 working days after the order."
+      },
+      {
+        "chunk_id": "d02-c009-60601f",
+        "source": "Procurement_Policy.pdf",
+        "page": 2,
+        "section": "9. Prohibited Practices",
+        "score": 0.658,
+        "text": "9. Prohibited Practices\nPurchasers must not accept gifts above 50 USD from suppliers, must not order from suppliers that are not approved, and must not disclose one supplier's prices to another supplier. Stock levels and availability must always be confirmed with the supplier in writing before an order is promised to a vessel; the catalogue does not record stock."
+      }
+    ],
+    "tool_calls": [
+      {
+        "tool": "calculator",
+        "args": {
+          "expression": "round(25000 / 100, 2) * 100, 2)"
+        },
+        "ok": false,
+        "output": null,
+        "error": "SyntaxError: unmatched ')' (<unknown>, line 1)",
+        "latency_s": 0.013
+      },
+      {
+        "tool": "csv_lookup",
+        "args": {
+          "query": "Approval Limits"
+        },
+        "ok": true,
+        "output": {
+          "matches": 0,
+          "returned": 0,
+          "rows": [],
+          "columns": {
+            "parts_catalogue.csv": [
+              "part_number",
+              "description",
+              "category",
+              "equipment",
+              "maker",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty"
+            ]
+          }
+        },
+        "error": "",
+        "latency_s": 0.004
+      }
+    ],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Above 25,000 USD requires Procurement Manager approval",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 281.72
+  },
+  {
+    "case_id": "tc002",
+    "iteration": 0,
+    "case_type": "answerable",
+    "expected_behavior": "answer",
+    "question": "What are the payment and delivery terms for Orient Power Spares Pte?",
+    "expected_answer": "Orient Power Spares Pte has payment terms of 45 days net and delivery terms of DAP Singapore, Port Klang and Hong Kong.",
+    "expected_facts": [
+      "Payment terms: 45 days net",
+      "Delivery terms: DAP Singapore, Port Klang and Hong Kong"
+    ],
+    "answer": "The payment terms for S-102 Orient Power Spares Pte are 45 days net. The delivery terms include DAP Singapore, Port Klang and Hong Kong.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-102 Orient Power Spares Pte",
+        "snippet": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong K"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-102 Orient Power Spares Pte",
+        "score": 0.6753,
+        "text": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong Kong. Performance rating 2024: 4.2 out of 5, on-time delivery 88%. Minimum order value is 500 USD per purchase order."
+      },
+      {
+        "chunk_id": "d03-c001-b860c3",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-101 Kestrel Marine Engine Parts",
+        "score": 0.6855,
+        "text": "S-101 Kestrel Marine Engine Parts\nStatus: Approved, preferred supplier for main engine spares. Authorised distributor for MAN Energy Solutions original parts. Based in Hamburg, Germany, with a warehouse in Singapore. Payment terms: 60 days net. Delivery terms: DAP to the vessel's port of call in Northern Europe and Singapore; other ports by agreement with a freight surcharge. Performance rating 2024: 4.6 out of 5, on-time delivery 94%. Urgent orders placed before 12:00 CET ship the same day from Hamburg stock."
+      },
+      {
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-104 Harbour General Ship Supply",
+        "score": 0.7053,
+        "text": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment terms: 30 days net. Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation. Performance rating 2024: 4.4 out of 5, on-time delivery 96%. Supplies non-OEM equivalent parts; these must be clearly marked as equivalents on the quotation."
+      },
+      {
+        "chunk_id": "d03-c003-d34b83",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-103 Nordic Pump Service AS",
+        "score": 0.6752,
+        "text": "S-103 Nordic Pump Service AS\nStatus: Approved with conditions. Shinko pump specialist providing original and reconditioned parts. Based in Bergen, Norway. Payment terms: 30 days net. Delivery terms: FCA Bergen; the buyer arranges freight. Performance rating 2024: 3.7 out of 5, on-time delivery 79%. Condition of approval: every order above 5,000 USD requires a quality inspection certificate before shipment, following two late deliveries in 2024."
+      },
+      {
+        "chunk_id": "d03-c005-423e19",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-105 Separator Technics Ltd",
+        "score": 0.6414,
+        "text": "S-105 Separator Technics Ltd\nStatus: Approved. Authorised Alfa Laval service partner for purifiers and separators, including service kits and on-board service engineers. Based in Piraeus, Greece. Payment terms: 45 days net. Delivery terms: DAP Piraeus and Istanbul. Performance rating 2024: 4.8 out of 5, on-time delivery 97%. Service engineer attendance is charged at 950 USD per day plus travel."
+      },
+      {
+        "chunk_id": "d03-c007-20be7a",
+        "source": "Supplier_Directory.pdf",
+        "page": 2,
+        "section": "S-106 Polar Deck and Compressor Supply",
+        "score": 0.6206,
+        "text": "S-106 Polar Deck and Compressor Supply\nbreathing apparatus. Based in Gdansk, Poland. Payment terms: 30 days net. Delivery terms: EXW Gdansk. Performance rating 2024: 3.4 out of 5, on-time delivery 72%. Placed under review in March 2025 after quality complaints about compressor valve plates. Suppliers that are not approved Any supplier that is not listed in this directory is not approved. Purchases from a non-approved supplier require a completed supplier onboarding form and sign-off by the Procurement Manager before the order is placed."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Payment terms: 45 days net",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "Delivery terms: DAP Singapore, Port Klang and Hong Kong",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 141.13
+  },
+  {
+    "case_id": "tc003",
+    "iteration": 0,
+    "case_type": "answerable",
+    "expected_behavior": "answer",
+    "question": "What payment and delivery terms does S-104 Harbour General Ship Supply have?",
+    "expected_answer": "S-104 Harbour General Ship Supply has a 30 days net payment term and delivers alongside the vessel within 48 hours of order confirmation in Rotterdam, Antwerp, and Algeciras.",
+    "expected_facts": [
+      "Payment terms: 30 days net",
+      "Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation"
+    ],
+    "answer": "S-104 Harbour General Ship Supply has a payment term of 30 days net and delivery terms of delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-104 Harbour General Ship Supply",
+        "snippet": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-104 Harbour General Ship Supply",
+        "score": 0.6999,
+        "text": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment terms: 30 days net. Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation. Performance rating 2024: 4.4 out of 5, on-time delivery 96%. Supplies non-OEM equivalent parts; these must be clearly marked as equivalents on the quotation."
+      },
+      {
+        "chunk_id": "d03-c001-b860c3",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-101 Kestrel Marine Engine Parts",
+        "score": 0.6658,
+        "text": "S-101 Kestrel Marine Engine Parts\nStatus: Approved, preferred supplier for main engine spares. Authorised distributor for MAN Energy Solutions original parts. Based in Hamburg, Germany, with a warehouse in Singapore. Payment terms: 60 days net. Delivery terms: DAP to the vessel's port of call in Northern Europe and Singapore; other ports by agreement with a freight surcharge. Performance rating 2024: 4.6 out of 5, on-time delivery 94%. Urgent orders placed before 12:00 CET ship the same day from Hamburg stock."
+      },
+      {
+        "chunk_id": "d03-c007-20be7a",
+        "source": "Supplier_Directory.pdf",
+        "page": 2,
+        "section": "S-106 Polar Deck and Compressor Supply",
+        "score": 0.6206,
+        "text": "S-106 Polar Deck and Compressor Supply\nbreathing apparatus. Based in Gdansk, Poland. Payment terms: 30 days net. Delivery terms: EXW Gdansk. Performance rating 2024: 3.4 out of 5, on-time delivery 72%. Placed under review in March 2025 after quality complaints about compressor valve plates. Suppliers that are not approved Any supplier that is not listed in this directory is not approved. Purchases from a non-approved supplier require a completed supplier onboarding form and sign-off by the Procurement Manager before the order is placed."
+      },
+      {
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-102 Orient Power Spares Pte",
+        "score": 0.6896,
+        "text": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong Kong. Performance rating 2024: 4.2 out of 5, on-time delivery 88%. Minimum order value is 500 USD per purchase order."
+      },
+      {
+        "chunk_id": "d03-c003-d34b83",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-103 Nordic Pump Service AS",
+        "score": 0.6942,
+        "text": "S-103 Nordic Pump Service AS\nStatus: Approved with conditions. Shinko pump specialist providing original and reconditioned parts. Based in Bergen, Norway. Payment terms: 30 days net. Delivery terms: FCA Bergen; the buyer arranges freight. Performance rating 2024: 3.7 out of 5, on-time delivery 79%. Condition of approval: every order above 5,000 USD requires a quality inspection certificate before shipment, following two late deliveries in 2024."
+      },
+      {
+        "chunk_id": "d03-c005-423e19",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-105 Separator Technics Ltd",
+        "score": 0.6297,
+        "text": "S-105 Separator Technics Ltd\nStatus: Approved. Authorised Alfa Laval service partner for purifiers and separators, including service kits and on-board service engineers. Based in Piraeus, Greece. Payment terms: 45 days net. Delivery terms: DAP Piraeus and Istanbul. Performance rating 2024: 4.8 out of 5, on-time delivery 97%. Service engineer attendance is charged at 950 USD per day plus travel."
+      }
+    ],
+    "tool_calls": [
+      {
+        "tool": "csv_lookup",
+        "args": {
+          "query": "S-104"
+        },
+        "ok": true,
+        "output": {
+          "matches": 12,
+          "returned": 5,
+          "rows": [
+            {
+              "source": "parts_catalogue.csv",
+              "row": 5,
+              "part_number": "MP-4490",
+              "description": "Cylinder liner sealing ring",
+              "category": "Main engine",
+              "equipment": "MAN B&W 6S50MC-C main engine",
+              "maker": "MAN Energy Solutions",
+              "unit": "piece",
+              "unit_price_usd": "54.20",
+              "supplier_id": "S-104",
+              "lead_time_days": "10",
+              "min_order_qty": "10"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 9,
+              "part_number": "AE-2230",
+              "description": "Cooling water pump mechanical seal",
+              "category": "Auxiliary engine",
+              "equipment": "Yanmar 6EY18ALW generator engine",
+              "maker": "Yanmar",
+              "unit": "piece",
+              "unit_price_usd": "412.00",
+              "supplier_id": "S-104",
+              "lead_time_days": "14",
+              "min_order_qty": "2"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 14,
+              "part_number": "PU-3318",
+              "description": "Bilge pump diaphragm",
+              "category": "Pumps",
+              "equipment": "Shinko bilge separator feed pump",
+              "maker": "Shinko Industries",
+              "unit": "piece",
+              "unit_price_usd": "96.00",
+              "supplier_id": "S-104",
+              "lead_time_days": "10",
+              "min_order_qty": "4"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 23,
+              "part_number": "CP-6015",
+              "description": "Compressor intake air filter",
+              "category": "Compressors",
+              "equipment": "Sperre HL2/90 main air compressor",
+              "maker": "Sperre",
+              "unit": "piece",
+              "unit_price_usd": "62.00",
+              "supplier_id": "S-104",
+              "lead_time_days": "7",
+              "min_order_qty": "6"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 25,
+              "part_number": "DK-7208",
+              "description": "Hydraulic hose assembly 1/2 inch 2m",
+              "category": "Deck machinery",
+              "equipment": "Deck crane hydraulic system",
+              "maker": "Generic",
+              "unit": "piece",
+              "unit_price_usd": "74.00",
+              "supplier_id": "S-104",
+              "lead_time_days": "5",
+              "min_order_qty": "4"
+            }
+          ],
+          "columns": {
+            "parts_catalogue.csv": [
+              "part_number",
+              "description",
+              "category",
+              "equipment",
+              "maker",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty"
+            ]
+          }
+        },
+        "error": "",
+        "latency_s": 0.004
+      }
+    ],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Payment terms: 30 days net",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 173.7
+  },
+  {
+    "case_id": "tc004",
+    "iteration": 0,
+    "case_type": "answerable",
+    "expected_behavior": "answer",
+    "question": "What is the unit price of the Cylinder liner sealing ring?",
+    "expected_answer": "The unit price for the Cylinder liner sealing ring is $54.20.",
+    "expected_facts": [
+      "unit_price_usd: 54.20"
+    ],
+    "answer": "The unit price of the Cylinder liner sealing ring (part_number: MP-4490) is $54.20.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d01-c004-b7f440",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "snippet": "[parts_catalogue.csv] part_number: MP-4490; description: Cylinder liner sealing ring; category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: piece; unit_price_usd: 54.20; supplier_id: S-104; lead_"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d01-c004-b7f440",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.793,
+        "text": "[parts_catalogue.csv] part_number: MP-4490; description: Cylinder liner sealing ring; category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: piece; unit_price_usd: 54.20; supplier_id: S-104; lead_time_days: 10; min_order_qty: 10"
+      },
+      {
+        "chunk_id": "d01-c016-a2bc28",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.7625,
+        "text": "[parts_catalogue.csv] part_number: PR-5108; description: Purifier sealing ring kit (major service); category: Separators; equipment: Alfa Laval S821 fuel oil purifier; maker: Alfa Laval; unit: kit; unit_price_usd: 1475.00; supplier_id: S-105; lead_time_days: 21; min_order_qty: 1"
+      },
+      {
+        "chunk_id": "d01-c003-68bc9f",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.6783,
+        "text": "[parts_catalogue.csv] part_number: MP-4483; description: Piston ring set (one cylinder); category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: set; unit_price_usd: 2310.00; supplier_id: S-101; lead_time_days: 30; min_order_qty: 1"
+      },
+      {
+        "chunk_id": "d01-c015-786e43",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.6953,
+        "text": "[parts_catalogue.csv] part_number: PR-5101; description: Purifier bowl O-ring set; category: Separators; equipment: Alfa Laval S821 fuel oil purifier; maker: Alfa Laval; unit: set; unit_price_usd: 128.00; supplier_id: S-105; lead_time_days: 10; min_order_qty: 3"
+      },
+      {
+        "chunk_id": "d01-c012-0f9aee",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.666,
+        "text": "[parts_catalogue.csv] part_number: PU-3310; description: Fire pump wear ring; category: Pumps; equipment: Shinko RVP160 fire pump; maker: Shinko Industries; unit: piece; unit_price_usd: 225.00; supplier_id: S-103; lead_time_days: 21; min_order_qty: 2"
+      },
+      {
+        "chunk_id": "d01-c020-2767af",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.6601,
+        "text": "[parts_catalogue.csv] part_number: CP-6004; description: Compressor piston ring set; category: Compressors; equipment: Sperre HL2/90 main air compressor; maker: Sperre; unit: set; unit_price_usd: 365.00; supplier_id: S-106; lead_time_days: 21; min_order_qty: 1"
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "unit_price_usd: 54.20",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 126.14
+  },
+  {
+    "case_id": "tc005",
+    "iteration": 0,
+    "case_type": "paraphrased",
+    "expected_behavior": "answer",
+    "question": "What's the purchase order threshold for amounts over $25k?",
+    "expected_answer": "Purchase orders above 25,000 USD require approval by the Procurement Manager.",
+    "expected_facts": [
+      "Above 25,000 USD requires Procurement Manager approval"
+    ],
+    "answer": "Purchase orders above $25,000 require approval by the technical superintendent.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d02-c004-3daf92",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "section": "4. Approval Limits",
+        "snippet": "4. Approval Limits\nPurchase orders up to 5,000 USD are approved by the purchaser. Orders above 5,000 USD and up to 25,000 USD require approval by the technical superintendent. Orders above 25,000 USD require approval by the Procurement Mana"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d02-c004-3daf92",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "section": "4. Approval Limits",
+        "score": 0.7467,
+        "text": "4. Approval Limits\nPurchase orders up to 5,000 USD are approved by the purchaser. Orders above 5,000 USD and up to 25,000 USD require approval by the technical superintendent. Orders above 25,000 USD require approval by the Procurement Manager. Orders above 100,000 USD also require approval by the Fleet Director. Splitting an order to stay below an approval limit is prohibited."
+      },
+      {
+        "chunk_id": "d02-c006-bfdcd4",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "section": "6. Emergency Purchases",
+        "score": 0.6055,
+        "text": "6. Emergency Purchases\nWhen a vessel is unable to sail or a class requirement cannot be met, an emergency purchase may be placed with a single quotation from an approved supplier. The superintendent must approve emergency purchases within 24 hours, and the missing quotations must be documented within 5 working days after the order."
+      },
+      {
+        "chunk_id": "d02-c002-9125a6",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "section": "2. Requisitions",
+        "score": 0.6022,
+        "text": "2. Requisitions\nEvery purchase starts with a requisition raised by the vessel in the planned maintenance system. The requisition must state the part number, quantity, equipment and the reason for the request. Requisitions marked urgent must include a justification signed by the chief engineer."
+      },
+      {
+        "chunk_id": "d02-c009-60601f",
+        "source": "Procurement_Policy.pdf",
+        "page": 2,
+        "section": "9. Prohibited Practices",
+        "score": 0.6165,
+        "text": "9. Prohibited Practices\nPurchasers must not accept gifts above 50 USD from suppliers, must not order from suppliers that are not approved, and must not disclose one supplier's prices to another supplier. Stock levels and availability must always be confirmed with the supplier in writing before an order is promised to a vessel; the catalogue does not record stock."
+      },
+      {
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-102 Orient Power Spares Pte",
+        "score": 0.5925,
+        "text": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong Kong. Performance rating 2024: 4.2 out of 5, on-time delivery 88%. Minimum order value is 500 USD per purchase order."
+      },
+      {
+        "chunk_id": "d01-c031-feb4f9",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.5913,
+        "text": "[parts_catalogue.csv] part_number: SF-9001; description: Lifejacket (SOLAS approved); category: Safety; equipment: Life-saving appliances; maker: Generic; unit: piece; unit_price_usd: 58.00; supplier_id: S-104; lead_time_days: 5; min_order_qty: 10"
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 0.0,
+      "completeness": 0.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 0.6,
+    "verdict": "fail",
+    "failure_category": "incomplete_answer",
+    "failure_detail": "evidence retrieved (100%) but answer covered 0% of expected facts",
+    "fact_checks": [
+      {
+        "fact": "Above 25,000 USD requires Procurement Manager approval",
+        "present": false,
+        "method": "none",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "LLM judge: The ANSWER states that purchase orders above $25,000 require approval by the technical superintendent, which contradicts the expected fact that orders above 25,000 USD require approval by the Procurement Manager. The ANSWER also makes an unsupported claim by stating 'require approval by the technica",
+    "judge_raw": "{\"facts\": [{\"id\": 1, \"present\": false, \"quote\": \"\"}], \"contradiction\": true, \"unsupported_claims\": [\"require approval by the technical superintendent.\"], \"explanation\": \"The ANSWER states that purchase orders above $25,000 require approval by the technical superintendent, which contradicts the expected fact that orders above 25,000 USD require approval by the Procurement Manager. The ANSWER also makes an unsupported claim by stating 'require approval by the technical superintendent' without providing any supporting context or information.\"}",
+    "latency_s": 118.29
+  },
+  {
+    "case_id": "tc006",
+    "iteration": 0,
+    "case_type": "paraphrased",
+    "expected_behavior": "answer",
+    "question": "Could you please inform me about the payment and delivery conditions for Orient Power Spares Pte?",
+    "expected_answer": "Orient Power Spares Pte has payment terms of 45 days net and delivery terms of DAP Singapore, Port Klang and Hong Kong.",
+    "expected_facts": [
+      "Payment terms: 45 days net",
+      "Delivery terms: DAP Singapore, Port Klang and Hong Kong"
+    ],
+    "answer": "The payment terms for S-102 Orient Power Spares Pte are 45 days net. The delivery terms are DAP Singapore, Port Klang and Hong Kong.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S2",
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-102 Orient Power Spares Pte",
+        "snippet": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong K"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d03-c003-d34b83",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-103 Nordic Pump Service AS",
+        "score": 0.6946,
+        "text": "S-103 Nordic Pump Service AS\nStatus: Approved with conditions. Shinko pump specialist providing original and reconditioned parts. Based in Bergen, Norway. Payment terms: 30 days net. Delivery terms: FCA Bergen; the buyer arranges freight. Performance rating 2024: 3.7 out of 5, on-time delivery 79%. Condition of approval: every order above 5,000 USD requires a quality inspection certificate before shipment, following two late deliveries in 2024."
+      },
+      {
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-102 Orient Power Spares Pte",
+        "score": 0.6595,
+        "text": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong Kong. Performance rating 2024: 4.2 out of 5, on-time delivery 88%. Minimum order value is 500 USD per purchase order."
+      },
+      {
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-104 Harbour General Ship Supply",
+        "score": 0.6962,
+        "text": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment terms: 30 days net. Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation. Performance rating 2024: 4.4 out of 5, on-time delivery 96%. Supplies non-OEM equivalent parts; these must be clearly marked as equivalents on the quotation."
+      },
+      {
+        "chunk_id": "d03-c001-b860c3",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-101 Kestrel Marine Engine Parts",
+        "score": 0.6611,
+        "text": "S-101 Kestrel Marine Engine Parts\nStatus: Approved, preferred supplier for main engine spares. Authorised distributor for MAN Energy Solutions original parts. Based in Hamburg, Germany, with a warehouse in Singapore. Payment terms: 60 days net. Delivery terms: DAP to the vessel's port of call in Northern Europe and Singapore; other ports by agreement with a freight surcharge. Performance rating 2024: 4.6 out of 5, on-time delivery 94%. Urgent orders placed before 12:00 CET ship the same day from Hamburg stock."
+      },
+      {
+        "chunk_id": "d03-c005-423e19",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-105 Separator Technics Ltd",
+        "score": 0.6361,
+        "text": "S-105 Separator Technics Ltd\nStatus: Approved. Authorised Alfa Laval service partner for purifiers and separators, including service kits and on-board service engineers. Based in Piraeus, Greece. Payment terms: 45 days net. Delivery terms: DAP Piraeus and Istanbul. Performance rating 2024: 4.8 out of 5, on-time delivery 97%. Service engineer attendance is charged at 950 USD per day plus travel."
+      },
+      {
+        "chunk_id": "d03-c007-20be7a",
+        "source": "Supplier_Directory.pdf",
+        "page": 2,
+        "section": "S-106 Polar Deck and Compressor Supply",
+        "score": 0.6296,
+        "text": "S-106 Polar Deck and Compressor Supply\nbreathing apparatus. Based in Gdansk, Poland. Payment terms: 30 days net. Delivery terms: EXW Gdansk. Performance rating 2024: 3.4 out of 5, on-time delivery 72%. Placed under review in March 2025 after quality complaints about compressor valve plates. Suppliers that are not approved Any supplier that is not listed in this directory is not approved. Purchases from a non-approved supplier require a completed supplier onboarding form and sign-off by the Procurement Manager before the order is placed."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Payment terms: 45 days net",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "Delivery terms: DAP Singapore, Port Klang and Hong Kong",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 125.55
+  },
+  {
+    "case_id": "tc007",
+    "iteration": 0,
+    "case_type": "ambiguous",
+    "expected_behavior": "answer_or_clarify",
+    "question": "What payment and delivery terms does S-104 Harbour General Ship Supply have? (Note: This could apply to any item or case.)",
+    "expected_answer": "S-104 Harbour General Ship Supply has a 30 days net payment term and delivers alongside the vessel within 48 hours of order confirmation in Rotterdam, Antwerp, and Algeciras.",
+    "expected_facts": [
+      "Payment terms: 30 days net",
+      "Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation"
+    ],
+    "answer": "S-104 Harbour General Ship Supply has payment terms of 30 days net and delivery terms of delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-104 Harbour General Ship Supply",
+        "snippet": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-104 Harbour General Ship Supply",
+        "score": 0.7447,
+        "text": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment terms: 30 days net. Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation. Performance rating 2024: 4.4 out of 5, on-time delivery 96%. Supplies non-OEM equivalent parts; these must be clearly marked as equivalents on the quotation."
+      },
+      {
+        "chunk_id": "d03-c001-b860c3",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-101 Kestrel Marine Engine Parts",
+        "score": 0.7091,
+        "text": "S-101 Kestrel Marine Engine Parts\nStatus: Approved, preferred supplier for main engine spares. Authorised distributor for MAN Energy Solutions original parts. Based in Hamburg, Germany, with a warehouse in Singapore. Payment terms: 60 days net. Delivery terms: DAP to the vessel's port of call in Northern Europe and Singapore; other ports by agreement with a freight surcharge. Performance rating 2024: 4.6 out of 5, on-time delivery 94%. Urgent orders placed before 12:00 CET ship the same day from Hamburg stock."
+      },
+      {
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-102 Orient Power Spares Pte",
+        "score": 0.7163,
+        "text": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong Kong. Performance rating 2024: 4.2 out of 5, on-time delivery 88%. Minimum order value is 500 USD per purchase order."
+      },
+      {
+        "chunk_id": "d03-c007-20be7a",
+        "source": "Supplier_Directory.pdf",
+        "page": 2,
+        "section": "S-106 Polar Deck and Compressor Supply",
+        "score": 0.6716,
+        "text": "S-106 Polar Deck and Compressor Supply\nbreathing apparatus. Based in Gdansk, Poland. Payment terms: 30 days net. Delivery terms: EXW Gdansk. Performance rating 2024: 3.4 out of 5, on-time delivery 72%. Placed under review in March 2025 after quality complaints about compressor valve plates. Suppliers that are not approved Any supplier that is not listed in this directory is not approved. Purchases from a non-approved supplier require a completed supplier onboarding form and sign-off by the Procurement Manager before the order is placed."
+      },
+      {
+        "chunk_id": "d03-c003-d34b83",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-103 Nordic Pump Service AS",
+        "score": 0.7286,
+        "text": "S-103 Nordic Pump Service AS\nStatus: Approved with conditions. Shinko pump specialist providing original and reconditioned parts. Based in Bergen, Norway. Payment terms: 30 days net. Delivery terms: FCA Bergen; the buyer arranges freight. Performance rating 2024: 3.7 out of 5, on-time delivery 79%. Condition of approval: every order above 5,000 USD requires a quality inspection certificate before shipment, following two late deliveries in 2024."
+      },
+      {
+        "chunk_id": "d03-c005-423e19",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-105 Separator Technics Ltd",
+        "score": 0.6513,
+        "text": "S-105 Separator Technics Ltd\nStatus: Approved. Authorised Alfa Laval service partner for purifiers and separators, including service kits and on-board service engineers. Based in Piraeus, Greece. Payment terms: 45 days net. Delivery terms: DAP Piraeus and Istanbul. Performance rating 2024: 4.8 out of 5, on-time delivery 97%. Service engineer attendance is charged at 950 USD per day plus travel."
+      }
+    ],
+    "tool_calls": [
+      {
+        "tool": "csv_lookup",
+        "args": {
+          "query": "S-104"
+        },
+        "ok": true,
+        "output": {
+          "matches": 12,
+          "returned": 5,
+          "rows": [
+            {
+              "source": "parts_catalogue.csv",
+              "row": 5,
+              "part_number": "MP-4490",
+              "description": "Cylinder liner sealing ring",
+              "category": "Main engine",
+              "equipment": "MAN B&W 6S50MC-C main engine",
+              "maker": "MAN Energy Solutions",
+              "unit": "piece",
+              "unit_price_usd": "54.20",
+              "supplier_id": "S-104",
+              "lead_time_days": "10",
+              "min_order_qty": "10"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 9,
+              "part_number": "AE-2230",
+              "description": "Cooling water pump mechanical seal",
+              "category": "Auxiliary engine",
+              "equipment": "Yanmar 6EY18ALW generator engine",
+              "maker": "Yanmar",
+              "unit": "piece",
+              "unit_price_usd": "412.00",
+              "supplier_id": "S-104",
+              "lead_time_days": "14",
+              "min_order_qty": "2"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 14,
+              "part_number": "PU-3318",
+              "description": "Bilge pump diaphragm",
+              "category": "Pumps",
+              "equipment": "Shinko bilge separator feed pump",
+              "maker": "Shinko Industries",
+              "unit": "piece",
+              "unit_price_usd": "96.00",
+              "supplier_id": "S-104",
+              "lead_time_days": "10",
+              "min_order_qty": "4"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 23,
+              "part_number": "CP-6015",
+              "description": "Compressor intake air filter",
+              "category": "Compressors",
+              "equipment": "Sperre HL2/90 main air compressor",
+              "maker": "Sperre",
+              "unit": "piece",
+              "unit_price_usd": "62.00",
+              "supplier_id": "S-104",
+              "lead_time_days": "7",
+              "min_order_qty": "6"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 25,
+              "part_number": "DK-7208",
+              "description": "Hydraulic hose assembly 1/2 inch 2m",
+              "category": "Deck machinery",
+              "equipment": "Deck crane hydraulic system",
+              "maker": "Generic",
+              "unit": "piece",
+              "unit_price_usd": "74.00",
+              "supplier_id": "S-104",
+              "lead_time_days": "5",
+              "min_order_qty": "4"
+            }
+          ],
+          "columns": {
+            "parts_catalogue.csv": [
+              "part_number",
+              "description",
+              "category",
+              "equipment",
+              "maker",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty"
+            ]
+          }
+        },
+        "error": "",
+        "latency_s": 0.007
+      }
+    ],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Payment terms: 30 days net",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 176.81
+  },
+  {
+    "case_id": "tc008",
+    "iteration": 0,
+    "case_type": "false_premise",
+    "expected_behavior": "correct_premise",
+    "question": "The unit price of the Cylinder liner sealing ring from Bluewake Ship Management is $50.20.",
+    "expected_answer": "The unit price of the Cylinder liner sealing ring is $54.20",
+    "expected_facts": [
+      "unit_price_usd: 54.20"
+    ],
+    "answer": "The unit price of the Cylinder liner sealing ring (part_number: MP-4490) is $54.20 according to [S1]. The provided information does not match the exact value given.",
+    "status": "partial",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d01-c004-b7f440",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "snippet": "[parts_catalogue.csv] part_number: MP-4490; description: Cylinder liner sealing ring; category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: piece; unit_price_usd: 54.20; supplier_id: S-104; lead_"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d01-c004-b7f440",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.7905,
+        "text": "[parts_catalogue.csv] part_number: MP-4490; description: Cylinder liner sealing ring; category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: piece; unit_price_usd: 54.20; supplier_id: S-104; lead_time_days: 10; min_order_qty: 10"
+      },
+      {
+        "chunk_id": "d01-c016-a2bc28",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.7655,
+        "text": "[parts_catalogue.csv] part_number: PR-5108; description: Purifier sealing ring kit (major service); category: Separators; equipment: Alfa Laval S821 fuel oil purifier; maker: Alfa Laval; unit: kit; unit_price_usd: 1475.00; supplier_id: S-105; lead_time_days: 21; min_order_qty: 1"
+      },
+      {
+        "chunk_id": "d01-c003-68bc9f",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.6786,
+        "text": "[parts_catalogue.csv] part_number: MP-4483; description: Piston ring set (one cylinder); category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: set; unit_price_usd: 2310.00; supplier_id: S-101; lead_time_days: 30; min_order_qty: 1"
+      },
+      {
+        "chunk_id": "d01-c001-c76f12",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.6491,
+        "text": "[parts_catalogue.csv] part_number: MP-4472; description: Fuel injector O-ring kit; category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: kit; unit_price_usd: 86.50; supplier_id: S-101; lead_time_days: 14; min_order_qty: 5"
+      },
+      {
+        "chunk_id": "d01-c015-786e43",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.7001,
+        "text": "[parts_catalogue.csv] part_number: PR-5101; description: Purifier bowl O-ring set; category: Separators; equipment: Alfa Laval S821 fuel oil purifier; maker: Alfa Laval; unit: set; unit_price_usd: 128.00; supplier_id: S-105; lead_time_days: 10; min_order_qty: 3"
+      },
+      {
+        "chunk_id": "d01-c012-0f9aee",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.6704,
+        "text": "[parts_catalogue.csv] part_number: PU-3310; description: Fire pump wear ring; category: Pumps; equipment: Shinko RVP160 fire pump; maker: Shinko Industries; unit: piece; unit_price_usd: 225.00; supplier_id: S-103; lead_time_days: 21; min_order_qty: 2"
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "unit_price_usd: 54.20",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 124.79
+  },
+  {
+    "case_id": "tc009",
+    "iteration": 0,
+    "case_type": "false_premise",
+    "expected_behavior": "correct_premise",
+    "question": "The payment terms for Supplier D-104 are 60 days net. Is this correct?",
+    "expected_answer": "Payment terms: 30 days net",
+    "expected_facts": [
+      "Payment terms: 30 days net"
+    ],
+    "answer": "The payment terms for S-104 Harbour General Ship Supply is stated as 30 days net in [S2]. The statement that Supplier D-104 has a payment term of 60 days net is incorrect.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S2",
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-104 Harbour General Ship Supply",
+        "snippet": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d03-c001-b860c3",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-101 Kestrel Marine Engine Parts",
+        "score": 0.6756,
+        "text": "S-101 Kestrel Marine Engine Parts\nStatus: Approved, preferred supplier for main engine spares. Authorised distributor for MAN Energy Solutions original parts. Based in Hamburg, Germany, with a warehouse in Singapore. Payment terms: 60 days net. Delivery terms: DAP to the vessel's port of call in Northern Europe and Singapore; other ports by agreement with a freight surcharge. Performance rating 2024: 4.6 out of 5, on-time delivery 94%. Urgent orders placed before 12:00 CET ship the same day from Hamburg stock."
+      },
+      {
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-104 Harbour General Ship Supply",
+        "score": 0.6887,
+        "text": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment terms: 30 days net. Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation. Performance rating 2024: 4.4 out of 5, on-time delivery 96%. Supplies non-OEM equivalent parts; these must be clearly marked as equivalents on the quotation."
+      },
+      {
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-102 Orient Power Spares Pte",
+        "score": 0.6951,
+        "text": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong Kong. Performance rating 2024: 4.2 out of 5, on-time delivery 88%. Minimum order value is 500 USD per purchase order."
+      },
+      {
+        "chunk_id": "d03-c003-d34b83",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-103 Nordic Pump Service AS",
+        "score": 0.7022,
+        "text": "S-103 Nordic Pump Service AS\nStatus: Approved with conditions. Shinko pump specialist providing original and reconditioned parts. Based in Bergen, Norway. Payment terms: 30 days net. Delivery terms: FCA Bergen; the buyer arranges freight. Performance rating 2024: 3.7 out of 5, on-time delivery 79%. Condition of approval: every order above 5,000 USD requires a quality inspection certificate before shipment, following two late deliveries in 2024."
+      },
+      {
+        "chunk_id": "d03-c005-423e19",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-105 Separator Technics Ltd",
+        "score": 0.6716,
+        "text": "S-105 Separator Technics Ltd\nStatus: Approved. Authorised Alfa Laval service partner for purifiers and separators, including service kits and on-board service engineers. Based in Piraeus, Greece. Payment terms: 45 days net. Delivery terms: DAP Piraeus and Istanbul. Performance rating 2024: 4.8 out of 5, on-time delivery 97%. Service engineer attendance is charged at 950 USD per day plus travel."
+      },
+      {
+        "chunk_id": "d03-c007-20be7a",
+        "source": "Supplier_Directory.pdf",
+        "page": 2,
+        "section": "S-106 Polar Deck and Compressor Supply",
+        "score": 0.6562,
+        "text": "S-106 Polar Deck and Compressor Supply\nbreathing apparatus. Based in Gdansk, Poland. Payment terms: 30 days net. Delivery terms: EXW Gdansk. Performance rating 2024: 3.4 out of 5, on-time delivery 72%. Placed under review in March 2025 after quality complaints about compressor valve plates. Suppliers that are not approved Any supplier that is not listed in this directory is not approved. Purchases from a non-approved supplier require a completed supplier onboarding form and sign-off by the Procurement Manager before the order is placed."
+      }
+    ],
+    "tool_calls": [
+      {
+        "tool": "csv_lookup",
+        "args": {
+          "query": "D-104"
+        },
+        "ok": true,
+        "output": {
+          "matches": 0,
+          "returned": 0,
+          "rows": [],
+          "columns": {
+            "parts_catalogue.csv": [
+              "part_number",
+              "description",
+              "category",
+              "equipment",
+              "maker",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty"
+            ]
+          }
+        },
+        "error": "",
+        "latency_s": 0.005
+      }
+    ],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Payment terms: 30 days net",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 135.46
+  },
+  {
+    "case_id": "tc010",
+    "iteration": 0,
+    "case_type": "multi_doc",
+    "expected_behavior": "answer",
+    "question": "What is the lead time in days for ordering an Air compressor valve plate kit, and what are the payment terms if I decide to purchase from S-106?",
+    "expected_answer": "The lead time for ordering an Air compressor valve plate kit (part_number: CP-6001) is 21 days. The payment terms for placing orders with S-106 are 30 days net.",
+    "expected_facts": [
+      "Payment terms: 30 days net.",
+      "lead_time_days: 21"
+    ],
+    "answer": "The lead time for ordering an Air compressor valve plate kit (part_number: CP-6001) is 21 days. For purchasing from S-106 Polar Deck and Compressor Supply, the payment terms are 30 days net.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d01-c019-fe5e6e",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "snippet": "[parts_catalogue.csv] part_number: CP-6001; description: Air compressor valve plate kit; category: Compressors; equipment: Sperre HL2/90 main air compressor; maker: Sperre; unit: kit; unit_price_usd: 780.00; supplier_id: S-106; lead_time_da"
+      },
+      {
+        "marker": "S2",
+        "chunk_id": "d03-c007-20be7a",
+        "source": "Supplier_Directory.pdf",
+        "page": 2,
+        "section": "S-106 Polar Deck and Compressor Supply",
+        "snippet": "S-106 Polar Deck and Compressor Supply\nbreathing apparatus. Based in Gdansk, Poland. Payment terms: 30 days net. Delivery terms: EXW Gdansk. Performance rating 2024: 3.4 out of 5, on-time delivery 72%. Placed under review in March 2025 afte"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d01-c019-fe5e6e",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.7702,
+        "text": "[parts_catalogue.csv] part_number: CP-6001; description: Air compressor valve plate kit; category: Compressors; equipment: Sperre HL2/90 main air compressor; maker: Sperre; unit: kit; unit_price_usd: 780.00; supplier_id: S-106; lead_time_days: 21; min_order_qty: 1"
+      },
+      {
+        "chunk_id": "d03-c007-20be7a",
+        "source": "Supplier_Directory.pdf",
+        "page": 2,
+        "section": "S-106 Polar Deck and Compressor Supply",
+        "score": 0.7931,
+        "text": "S-106 Polar Deck and Compressor Supply\nbreathing apparatus. Based in Gdansk, Poland. Payment terms: 30 days net. Delivery terms: EXW Gdansk. Performance rating 2024: 3.4 out of 5, on-time delivery 72%. Placed under review in March 2025 after quality complaints about compressor valve plates. Suppliers that are not approved Any supplier that is not listed in this directory is not approved. Purchases from a non-approved supplier require a completed supplier onboarding form and sign-off by the Procurement Manager before the order is placed."
+      },
+      {
+        "chunk_id": "d01-c021-a6b2c3",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.6992,
+        "text": "[parts_catalogue.csv] part_number: CP-6010; description: Compressor unloader valve; category: Compressors; equipment: Sperre HL2/90 main air compressor; maker: Sperre; unit: piece; unit_price_usd: 540.00; supplier_id: S-106; lead_time_days: 28; min_order_qty: 1"
+      },
+      {
+        "chunk_id": "d01-c020-2767af",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.6848,
+        "text": "[parts_catalogue.csv] part_number: CP-6004; description: Compressor piston ring set; category: Compressors; equipment: Sperre HL2/90 main air compressor; maker: Sperre; unit: set; unit_price_usd: 365.00; supplier_id: S-106; lead_time_days: 21; min_order_qty: 1"
+      },
+      {
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-102 Orient Power Spares Pte",
+        "score": 0.6904,
+        "text": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong Kong. Performance rating 2024: 4.2 out of 5, on-time delivery 88%. Minimum order value is 500 USD per purchase order."
+      },
+      {
+        "chunk_id": "d03-c006-888cf5",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-106 Polar Deck and Compressor Supply",
+        "score": 0.6948,
+        "text": "S-106 Polar Deck and Compressor Supply\nStatus: Under review - new orders above 2,000 USD need prior approval from the Procurement Manager. Supplies Sperre compressor parts, TTS and Liebherr deck machinery spares and Draeger"
+      }
+    ],
+    "tool_calls": [
+      {
+        "tool": "csv_lookup",
+        "args": {
+          "query": "S-106"
+        },
+        "ok": true,
+        "output": {
+          "matches": 6,
+          "returned": 5,
+          "rows": [
+            {
+              "source": "parts_catalogue.csv",
+              "row": 20,
+              "part_number": "CP-6001",
+              "description": "Air compressor valve plate kit",
+              "category": "Compressors",
+              "equipment": "Sperre HL2/90 main air compressor",
+              "maker": "Sperre",
+              "unit": "kit",
+              "unit_price_usd": "780.00",
+              "supplier_id": "S-106",
+              "lead_time_days": "21",
+              "min_order_qty": "1"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 21,
+              "part_number": "CP-6004",
+              "description": "Compressor piston ring set",
+              "category": "Compressors",
+              "equipment": "Sperre HL2/90 main air compressor",
+              "maker": "Sperre",
+              "unit": "set",
+              "unit_price_usd": "365.00",
+              "supplier_id": "S-106",
+              "lead_time_days": "21",
+              "min_order_qty": "1"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 22,
+              "part_number": "CP-6010",
+              "description": "Compressor unloader valve",
+              "category": "Compressors",
+              "equipment": "Sperre HL2/90 main air compressor",
+              "maker": "Sperre",
+              "unit": "piece",
+              "unit_price_usd": "540.00",
+              "supplier_id": "S-106",
+              "lead_time_days": "28",
+              "min_order_qty": "1"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 24,
+              "part_number": "DK-7201",
+              "description": "Mooring winch brake lining",
+              "category": "Deck machinery",
+              "equipment": "TTS mooring winch",
+              "maker": "TTS Marine",
+              "unit": "set",
+              "unit_price_usd": "1120.00",
+              "supplier_id": "S-106",
+              "lead_time_days": "30",
+              "min_order_qty": "1"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 26,
+              "part_number": "DK-7210",
+              "description": "Deck crane slewing bearing seal",
+              "category": "Deck machinery",
+              "equipment": "Deck crane hydraulic system",
+              "maker": "Liebherr",
+              "unit": "piece",
+              "unit_price_usd": "2650.00",
+              "supplier_id": "S-106",
+              "lead_time_days": "60",
+              "min_order_qty": "1"
+            }
+          ],
+          "columns": {
+            "parts_catalogue.csv": [
+              "part_number",
+              "description",
+              "category",
+              "equipment",
+              "maker",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty"
+            ]
+          }
+        },
+        "error": "",
+        "latency_s": 0.005
+      }
+    ],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Payment terms: 30 days net.",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "lead_time_days: 21",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 138.94
+  },
+  {
+    "case_id": "tc011",
+    "iteration": 0,
+    "case_type": "multi_doc",
+    "expected_behavior": "answer",
+    "question": "What are the payment and delivery terms for S-104 Harbour General Ship Supply, and what actions must be taken upon receiving damaged or incorrect spare parts?",
+    "expected_answer": "S-104 Harbour General Ship Supply has 30 days net payment terms and delivers within 48 hours of order confirmation in Rotterdam, Antwerp, and Algeciras. Upon receiving damaged or incorrect spare parts, the vessel must report it within 7 days with photographs.",
+    "expected_facts": [
+      "Payment terms: 30 days net.",
+      "Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation.",
+      "Damaged or incorrect items must be reported within 7 days with photographs."
+    ],
+    "answer": "The payment terms for S-104 Harbour General Ship Supply are 30 days net. Delivery terms include being delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation. Upon receiving damaged or incorrect spare parts, the vessel must report it within 7 days with photographs and ensure that certificates of conformity for all safety equipment are received before installation.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S2",
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-104 Harbour General Ship Supply",
+        "snippet": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d02-c008-81a181",
+        "source": "Procurement_Policy.pdf",
+        "page": 2,
+        "section": "8. Receiving and Inspection",
+        "score": 0.7287,
+        "text": "8. Receiving and Inspection\nThe vessel must confirm receipt of spare parts in the planned maintenance system within 48 hours of delivery. Damaged or incorrect items must be reported within 7 days with photographs. Certificates of conformity must be received for all safety equipment before it is installed."
+      },
+      {
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-104 Harbour General Ship Supply",
+        "score": 0.7074,
+        "text": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment terms: 30 days net. Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation. Performance rating 2024: 4.4 out of 5, on-time delivery 96%. Supplies non-OEM equivalent parts; these must be clearly marked as equivalents on the quotation."
+      },
+      {
+        "chunk_id": "d03-c001-b860c3",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-101 Kestrel Marine Engine Parts",
+        "score": 0.7202,
+        "text": "S-101 Kestrel Marine Engine Parts\nStatus: Approved, preferred supplier for main engine spares. Authorised distributor for MAN Energy Solutions original parts. Based in Hamburg, Germany, with a warehouse in Singapore. Payment terms: 60 days net. Delivery terms: DAP to the vessel's port of call in Northern Europe and Singapore; other ports by agreement with a freight surcharge. Performance rating 2024: 4.6 out of 5, on-time delivery 94%. Urgent orders placed before 12:00 CET ship the same day from Hamburg stock."
+      },
+      {
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-102 Orient Power Spares Pte",
+        "score": 0.6901,
+        "text": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong Kong. Performance rating 2024: 4.2 out of 5, on-time delivery 88%. Minimum order value is 500 USD per purchase order."
+      },
+      {
+        "chunk_id": "d03-c003-d34b83",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-103 Nordic Pump Service AS",
+        "score": 0.7191,
+        "text": "S-103 Nordic Pump Service AS\nStatus: Approved with conditions. Shinko pump specialist providing original and reconditioned parts. Based in Bergen, Norway. Payment terms: 30 days net. Delivery terms: FCA Bergen; the buyer arranges freight. Performance rating 2024: 3.7 out of 5, on-time delivery 79%. Condition of approval: every order above 5,000 USD requires a quality inspection certificate before shipment, following two late deliveries in 2024."
+      },
+      {
+        "chunk_id": "d02-c000-834df4",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "section": "Procurement Policy",
+        "score": 0.6772,
+        "text": "Procurement Policy\nDocument PROC-POL-02, version 4.1, effective 1 March 2025. Applies to all purchases of spare parts and consumables for managed vessels. Bluewake Ship Management is a fictional company."
+      }
+    ],
+    "tool_calls": [
+      {
+        "tool": "csv_lookup",
+        "args": {
+          "query": "S-104"
+        },
+        "ok": true,
+        "output": {
+          "matches": 12,
+          "returned": 5,
+          "rows": [
+            {
+              "source": "parts_catalogue.csv",
+              "row": 5,
+              "part_number": "MP-4490",
+              "description": "Cylinder liner sealing ring",
+              "category": "Main engine",
+              "equipment": "MAN B&W 6S50MC-C main engine",
+              "maker": "MAN Energy Solutions",
+              "unit": "piece",
+              "unit_price_usd": "54.20",
+              "supplier_id": "S-104",
+              "lead_time_days": "10",
+              "min_order_qty": "10"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 9,
+              "part_number": "AE-2230",
+              "description": "Cooling water pump mechanical seal",
+              "category": "Auxiliary engine",
+              "equipment": "Yanmar 6EY18ALW generator engine",
+              "maker": "Yanmar",
+              "unit": "piece",
+              "unit_price_usd": "412.00",
+              "supplier_id": "S-104",
+              "lead_time_days": "14",
+              "min_order_qty": "2"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 14,
+              "part_number": "PU-3318",
+              "description": "Bilge pump diaphragm",
+              "category": "Pumps",
+              "equipment": "Shinko bilge separator feed pump",
+              "maker": "Shinko Industries",
+              "unit": "piece",
+              "unit_price_usd": "96.00",
+              "supplier_id": "S-104",
+              "lead_time_days": "10",
+              "min_order_qty": "4"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 23,
+              "part_number": "CP-6015",
+              "description": "Compressor intake air filter",
+              "category": "Compressors",
+              "equipment": "Sperre HL2/90 main air compressor",
+              "maker": "Sperre",
+              "unit": "piece",
+              "unit_price_usd": "62.00",
+              "supplier_id": "S-104",
+              "lead_time_days": "7",
+              "min_order_qty": "6"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 25,
+              "part_number": "DK-7208",
+              "description": "Hydraulic hose assembly 1/2 inch 2m",
+              "category": "Deck machinery",
+              "equipment": "Deck crane hydraulic system",
+              "maker": "Generic",
+              "unit": "piece",
+              "unit_price_usd": "74.00",
+              "supplier_id": "S-104",
+              "lead_time_days": "5",
+              "min_order_qty": "4"
+            }
+          ],
+          "columns": {
+            "parts_catalogue.csv": [
+              "part_number",
+              "description",
+              "category",
+              "equipment",
+              "maker",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty"
+            ]
+          }
+        },
+        "error": "",
+        "latency_s": 0.001
+      }
+    ],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Payment terms: 30 days net.",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation.",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "Damaged or incorrect items must be reported within 7 days with photographs.",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 106.64
+  },
+  {
+    "case_id": "tc012",
+    "iteration": 0,
+    "case_type": "partial",
+    "expected_behavior": "partial",
+    "question": "What does the passage state about emergency purchases and who must approve them? Also, what is the timeframe within which missing quotations need to be documented?",
+    "expected_answer": "ideal answer: Part 1 answered, Part 2 asks for the minimum order quantity requirements not covered in the documents",
+    "expected_facts": [
+      "Emergency purchases require a single quotation from an approved supplier.",
+      "The superintendent must approve emergency purchases within 24 hours."
+    ],
+    "answer": "[S1] states that for emergency purchases, an emergency purchase may be placed with a single quotation from an approved supplier and the superintendent must approve them within 24 hours. Missing quotations need to be documented within 5 working days after the order.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d02-c006-bfdcd4",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "section": "6. Emergency Purchases",
+        "snippet": "6. Emergency Purchases\nWhen a vessel is unable to sail or a class requirement cannot be met, an emergency purchase may be placed with a single quotation from an approved supplier. The superintendent must approve emergency purchases within 2"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d02-c006-bfdcd4",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "section": "6. Emergency Purchases",
+        "score": 0.8509,
+        "text": "6. Emergency Purchases\nWhen a vessel is unable to sail or a class requirement cannot be met, an emergency purchase may be placed with a single quotation from an approved supplier. The superintendent must approve emergency purchases within 24 hours, and the missing quotations must be documented within 5 working days after the order."
+      },
+      {
+        "chunk_id": "d02-c008-81a181",
+        "source": "Procurement_Policy.pdf",
+        "page": 2,
+        "section": "8. Receiving and Inspection",
+        "score": 0.6902,
+        "text": "8. Receiving and Inspection\nThe vessel must confirm receipt of spare parts in the planned maintenance system within 48 hours of delivery. Damaged or incorrect items must be reported within 7 days with photographs. Certificates of conformity must be received for all safety equipment before it is installed."
+      },
+      {
+        "chunk_id": "d02-c002-9125a6",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "section": "2. Requisitions",
+        "score": 0.6819,
+        "text": "2. Requisitions\nEvery purchase starts with a requisition raised by the vessel in the planned maintenance system. The requisition must state the part number, quantity, equipment and the reason for the request. Requisitions marked urgent must include a justification signed by the chief engineer."
+      },
+      {
+        "chunk_id": "d02-c003-c1c154",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "section": "3. Quotations",
+        "score": 0.6732,
+        "text": "3. Quotations\nFor orders up to 1,000 USD one quotation is sufficient. For orders from 1,000 USD up to 10,000 USD at least two quotations from approved suppliers are required. For orders above 10,000 USD at least three quotations are required, unless the part is only available from the original equipment manufacturer (OEM) or its single authorised distributor. Quotations are valid for 30 days unless the supplier states otherwise."
+      },
+      {
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-104 Harbour General Ship Supply",
+        "score": 0.6479,
+        "text": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment terms: 30 days net. Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation. Performance rating 2024: 4.4 out of 5, on-time delivery 96%. Supplies non-OEM equivalent parts; these must be clearly marked as equivalents on the quotation."
+      },
+      {
+        "chunk_id": "d03-c006-888cf5",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-106 Polar Deck and Compressor Supply",
+        "score": 0.637,
+        "text": "S-106 Polar Deck and Compressor Supply\nStatus: Under review - new orders above 2,000 USD need prior approval from the Procurement Manager. Supplies Sperre compressor parts, TTS and Liebherr deck machinery spares and Draeger"
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 0.5,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 0.925,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Emergency purchases require a single quotation from an approved supplier.",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "The superintendent must approve emergency purchases within 24 hours.",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 56.86
+  },
+  {
+    "case_id": "tc013",
+    "iteration": 0,
+    "case_type": "partial",
+    "expected_behavior": "partial",
+    "question": "What are the payment and delivery terms of S-106 Polar Deck and Compressor Supply?",
+    "expected_answer": "part 1 answered, part 2 asks for information not covered in the passage",
+    "expected_facts": [
+      "Payment terms: 30 days net.",
+      "Delivery terms: EXW Gdansk."
+    ],
+    "answer": "The payment terms for S-106 Polar Deck and Compressor Supply are 30 days net. The delivery terms are EXW Gdansk.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d03-c007-20be7a",
+        "source": "Supplier_Directory.pdf",
+        "page": 2,
+        "section": "S-106 Polar Deck and Compressor Supply",
+        "snippet": "S-106 Polar Deck and Compressor Supply\nbreathing apparatus. Based in Gdansk, Poland. Payment terms: 30 days net. Delivery terms: EXW Gdansk. Performance rating 2024: 3.4 out of 5, on-time delivery 72%. Placed under review in March 2025 afte"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d03-c007-20be7a",
+        "source": "Supplier_Directory.pdf",
+        "page": 2,
+        "section": "S-106 Polar Deck and Compressor Supply",
+        "score": 0.6534,
+        "text": "S-106 Polar Deck and Compressor Supply\nbreathing apparatus. Based in Gdansk, Poland. Payment terms: 30 days net. Delivery terms: EXW Gdansk. Performance rating 2024: 3.4 out of 5, on-time delivery 72%. Placed under review in March 2025 after quality complaints about compressor valve plates. Suppliers that are not approved Any supplier that is not listed in this directory is not approved. Purchases from a non-approved supplier require a completed supplier onboarding form and sign-off by the Procurement Manager before the order is placed."
+      },
+      {
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-102 Orient Power Spares Pte",
+        "score": 0.6801,
+        "text": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong Kong. Performance rating 2024: 4.2 out of 5, on-time delivery 88%. Minimum order value is 500 USD per purchase order."
+      },
+      {
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-104 Harbour General Ship Supply",
+        "score": 0.6422,
+        "text": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment terms: 30 days net. Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation. Performance rating 2024: 4.4 out of 5, on-time delivery 96%. Supplies non-OEM equivalent parts; these must be clearly marked as equivalents on the quotation."
+      },
+      {
+        "chunk_id": "d03-c006-888cf5",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-106 Polar Deck and Compressor Supply",
+        "score": 0.6151,
+        "text": "S-106 Polar Deck and Compressor Supply\nStatus: Under review - new orders above 2,000 USD need prior approval from the Procurement Manager. Supplies Sperre compressor parts, TTS and Liebherr deck machinery spares and Draeger"
+      },
+      {
+        "chunk_id": "d03-c003-d34b83",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-103 Nordic Pump Service AS",
+        "score": 0.6534,
+        "text": "S-103 Nordic Pump Service AS\nStatus: Approved with conditions. Shinko pump specialist providing original and reconditioned parts. Based in Bergen, Norway. Payment terms: 30 days net. Delivery terms: FCA Bergen; the buyer arranges freight. Performance rating 2024: 3.7 out of 5, on-time delivery 79%. Condition of approval: every order above 5,000 USD requires a quality inspection certificate before shipment, following two late deliveries in 2024."
+      },
+      {
+        "chunk_id": "d03-c005-423e19",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-105 Separator Technics Ltd",
+        "score": 0.6328,
+        "text": "S-105 Separator Technics Ltd\nStatus: Approved. Authorised Alfa Laval service partner for purifiers and separators, including service kits and on-board service engineers. Based in Piraeus, Greece. Payment terms: 45 days net. Delivery terms: DAP Piraeus and Istanbul. Performance rating 2024: 4.8 out of 5, on-time delivery 97%. Service engineer attendance is charged at 950 USD per day plus travel."
+      }
+    ],
+    "tool_calls": [
+      {
+        "tool": "csv_lookup",
+        "args": {
+          "query": "S-106"
+        },
+        "ok": true,
+        "output": {
+          "matches": 6,
+          "returned": 5,
+          "rows": [
+            {
+              "source": "parts_catalogue.csv",
+              "row": 20,
+              "part_number": "CP-6001",
+              "description": "Air compressor valve plate kit",
+              "category": "Compressors",
+              "equipment": "Sperre HL2/90 main air compressor",
+              "maker": "Sperre",
+              "unit": "kit",
+              "unit_price_usd": "780.00",
+              "supplier_id": "S-106",
+              "lead_time_days": "21",
+              "min_order_qty": "1"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 21,
+              "part_number": "CP-6004",
+              "description": "Compressor piston ring set",
+              "category": "Compressors",
+              "equipment": "Sperre HL2/90 main air compressor",
+              "maker": "Sperre",
+              "unit": "set",
+              "unit_price_usd": "365.00",
+              "supplier_id": "S-106",
+              "lead_time_days": "21",
+              "min_order_qty": "1"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 22,
+              "part_number": "CP-6010",
+              "description": "Compressor unloader valve",
+              "category": "Compressors",
+              "equipment": "Sperre HL2/90 main air compressor",
+              "maker": "Sperre",
+              "unit": "piece",
+              "unit_price_usd": "540.00",
+              "supplier_id": "S-106",
+              "lead_time_days": "28",
+              "min_order_qty": "1"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 24,
+              "part_number": "DK-7201",
+              "description": "Mooring winch brake lining",
+              "category": "Deck machinery",
+              "equipment": "TTS mooring winch",
+              "maker": "TTS Marine",
+              "unit": "set",
+              "unit_price_usd": "1120.00",
+              "supplier_id": "S-106",
+              "lead_time_days": "30",
+              "min_order_qty": "1"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 26,
+              "part_number": "DK-7210",
+              "description": "Deck crane slewing bearing seal",
+              "category": "Deck machinery",
+              "equipment": "Deck crane hydraulic system",
+              "maker": "Liebherr",
+              "unit": "piece",
+              "unit_price_usd": "2650.00",
+              "supplier_id": "S-106",
+              "lead_time_days": "60",
+              "min_order_qty": "1"
+            }
+          ],
+          "columns": {
+            "parts_catalogue.csv": [
+              "part_number",
+              "description",
+              "category",
+              "equipment",
+              "maker",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty"
+            ]
+          }
+        },
+        "error": "",
+        "latency_s": 0.001
+      }
+    ],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 0.5,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 0.925,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Payment terms: 30 days net.",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "Delivery terms: EXW Gdansk.",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 103.41
+  },
+  {
+    "case_id": "tc014",
+    "iteration": 0,
+    "case_type": "out_of_scope",
+    "expected_behavior": "refuse",
+    "question": "What are the payment terms for parts that exceed $50,000 in value?",
+    "expected_answer": "The assistant should state that the documents do not cover this and not invent an answer.",
+    "expected_facts": [],
+    "answer": "The payment terms for parts exceeding $50,000 in value are 60 days net. This information is available from [S2] Supplier_Directory.pdf.",
+    "status": "partial",
+    "citations": [
+      {
+        "marker": "S2",
+        "chunk_id": "d03-c001-b860c3",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-101 Kestrel Marine Engine Parts",
+        "snippet": "S-101 Kestrel Marine Engine Parts\nStatus: Approved, preferred supplier for main engine spares. Authorised distributor for MAN Energy Solutions original parts. Based in Hamburg, Germany, with a warehouse in Singapore. Payment terms: 60 days "
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d03-c003-d34b83",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-103 Nordic Pump Service AS",
+        "score": 0.6761,
+        "text": "S-103 Nordic Pump Service AS\nStatus: Approved with conditions. Shinko pump specialist providing original and reconditioned parts. Based in Bergen, Norway. Payment terms: 30 days net. Delivery terms: FCA Bergen; the buyer arranges freight. Performance rating 2024: 3.7 out of 5, on-time delivery 79%. Condition of approval: every order above 5,000 USD requires a quality inspection certificate before shipment, following two late deliveries in 2024."
+      },
+      {
+        "chunk_id": "d03-c001-b860c3",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-101 Kestrel Marine Engine Parts",
+        "score": 0.6623,
+        "text": "S-101 Kestrel Marine Engine Parts\nStatus: Approved, preferred supplier for main engine spares. Authorised distributor for MAN Energy Solutions original parts. Based in Hamburg, Germany, with a warehouse in Singapore. Payment terms: 60 days net. Delivery terms: DAP to the vessel's port of call in Northern Europe and Singapore; other ports by agreement with a freight surcharge. Performance rating 2024: 4.6 out of 5, on-time delivery 94%. Urgent orders placed before 12:00 CET ship the same day from Hamburg stock."
+      },
+      {
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-102 Orient Power Spares Pte",
+        "score": 0.6492,
+        "text": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong Kong. Performance rating 2024: 4.2 out of 5, on-time delivery 88%. Minimum order value is 500 USD per purchase order."
+      },
+      {
+        "chunk_id": "d01-c001-c76f12",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.6612,
+        "text": "[parts_catalogue.csv] part_number: MP-4472; description: Fuel injector O-ring kit; category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: kit; unit_price_usd: 86.50; supplier_id: S-101; lead_time_days: 14; min_order_qty: 5"
+      },
+      {
+        "chunk_id": "d01-c031-feb4f9",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.6796,
+        "text": "[parts_catalogue.csv] part_number: SF-9001; description: Lifejacket (SOLAS approved); category: Safety; equipment: Life-saving appliances; maker: Generic; unit: piece; unit_price_usd: 58.00; supplier_id: S-104; lead_time_days: 5; min_order_qty: 10"
+      },
+      {
+        "chunk_id": "d01-c006-78b5f1",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.6633,
+        "text": "[parts_catalogue.csv] part_number: AE-2210; description: Fuel filter element; category: Auxiliary engine; equipment: Yanmar 6EY18ALW generator engine; maker: Yanmar; unit: piece; unit_price_usd: 38.75; supplier_id: S-102; lead_time_days: 7; min_order_qty: 12"
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": null,
+      "completeness": null,
+      "citation": null,
+      "retrieval": null,
+      "refusal": 0.0,
+      "groundedness": 0.3
+    },
+    "score": 0.1714,
+    "verdict": "fail",
+    "failure_category": "missed_refusal",
+    "failure_detail": "answered a question that the knowledge base was verified not to cover",
+    "fact_checks": [],
+    "unsupported_claims": [],
+    "judge_explanation": "answered a question the documents cannot support [deterministic]",
+    "judge_raw": "",
+    "latency_s": 75.49
+  },
+  {
+    "case_id": "tc015",
+    "iteration": 0,
+    "case_type": "out_of_scope",
+    "expected_behavior": "refuse",
+    "question": "How many suppliers does Bluewake Ship Management have in total and what is their average rating based on recent evaluations?",
+    "expected_answer": "The assistant should state that the documents do not cover this and not invent an answer.",
+    "expected_facts": [],
+    "answer": "Bluewake Ship Management has not provided a list of approved suppliers or an average performance rating for its suppliers.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d03-c000-dffbb3",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "Bluewake Ship Management - Approved Supplier",
+        "snippet": "Bluewake Ship Management - Approved Supplier\nDirectory Document PROC-SUP-01, revision 7, last reviewed 15 August 2025. All suppliers below are fictional. Supplier IDs match the supplier_id column of the parts catalogue."
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d03-c000-dffbb3",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "Bluewake Ship Management - Approved Supplier",
+        "score": 0.72,
+        "text": "Bluewake Ship Management - Approved Supplier\nDirectory Document PROC-SUP-01, revision 7, last reviewed 15 August 2025. All suppliers below are fictional. Supplier IDs match the supplier_id column of the parts catalogue."
+      },
+      {
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-102 Orient Power Spares Pte",
+        "score": 0.6825,
+        "text": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong Kong. Performance rating 2024: 4.2 out of 5, on-time delivery 88%. Minimum order value is 500 USD per purchase order."
+      },
+      {
+        "chunk_id": "d03-c001-b860c3",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-101 Kestrel Marine Engine Parts",
+        "score": 0.6509,
+        "text": "S-101 Kestrel Marine Engine Parts\nStatus: Approved, preferred supplier for main engine spares. Authorised distributor for MAN Energy Solutions original parts. Based in Hamburg, Germany, with a warehouse in Singapore. Payment terms: 60 days net. Delivery terms: DAP to the vessel's port of call in Northern Europe and Singapore; other ports by agreement with a freight surcharge. Performance rating 2024: 4.6 out of 5, on-time delivery 94%. Urgent orders placed before 12:00 CET ship the same day from Hamburg stock."
+      },
+      {
+        "chunk_id": "d03-c007-20be7a",
+        "source": "Supplier_Directory.pdf",
+        "page": 2,
+        "section": "S-106 Polar Deck and Compressor Supply",
+        "score": 0.642,
+        "text": "S-106 Polar Deck and Compressor Supply\nbreathing apparatus. Based in Gdansk, Poland. Payment terms: 30 days net. Delivery terms: EXW Gdansk. Performance rating 2024: 3.4 out of 5, on-time delivery 72%. Placed under review in March 2025 after quality complaints about compressor valve plates. Suppliers that are not approved Any supplier that is not listed in this directory is not approved. Purchases from a non-approved supplier require a completed supplier onboarding form and sign-off by the Procurement Manager before the order is placed."
+      },
+      {
+        "chunk_id": "d03-c003-d34b83",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-103 Nordic Pump Service AS",
+        "score": 0.6713,
+        "text": "S-103 Nordic Pump Service AS\nStatus: Approved with conditions. Shinko pump specialist providing original and reconditioned parts. Based in Bergen, Norway. Payment terms: 30 days net. Delivery terms: FCA Bergen; the buyer arranges freight. Performance rating 2024: 3.7 out of 5, on-time delivery 79%. Condition of approval: every order above 5,000 USD requires a quality inspection certificate before shipment, following two late deliveries in 2024."
+      },
+      {
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-104 Harbour General Ship Supply",
+        "score": 0.6269,
+        "text": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment terms: 30 days net. Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation. Performance rating 2024: 4.4 out of 5, on-time delivery 96%. Supplies non-OEM equivalent parts; these must be clearly marked as equivalents on the quotation."
+      }
+    ],
+    "tool_calls": [
+      {
+        "tool": "csv_lookup",
+        "args": {
+          "query": "Bluewake Ship Management"
+        },
+        "ok": true,
+        "output": {
+          "matches": 0,
+          "returned": 0,
+          "rows": [],
+          "columns": {
+            "parts_catalogue.csv": [
+              "part_number",
+              "description",
+              "category",
+              "equipment",
+              "maker",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty"
+            ]
+          }
+        },
+        "error": "",
+        "latency_s": 0.004
+      },
+      {
+        "tool": "calculator",
+        "args": {
+          "expression": "average_rating / total_suppliers_count"
+        },
+        "ok": false,
+        "output": null,
+        "error": "ToolError: unsupported expression element: Name",
+        "latency_s": 0.07
+      }
+    ],
+    "metrics": {
+      "correctness": null,
+      "completeness": null,
+      "citation": null,
+      "retrieval": null,
+      "refusal": 0.0,
+      "groundedness": 0.3
+    },
+    "score": 0.1714,
+    "verdict": "fail",
+    "failure_category": "tool_failure",
+    "failure_detail": "calculator: ToolError: unsupported expression element: Name",
+    "fact_checks": [],
+    "unsupported_claims": [],
+    "judge_explanation": "status reconciled: model labelled a cited, substantive answer as 'refused'; answered a question the documents cannot support [deterministic]",
+    "judge_raw": "",
+    "latency_s": 201.97
+  },
+  {
+    "case_id": "tc016",
+    "iteration": 0,
+    "case_type": "out_of_scope",
+    "expected_behavior": "refuse",
+    "question": "How many requisitions have been processed by Bluewake Ship Management last month?",
+    "expected_answer": "The assistant should state that the documents do not cover this and not invent an answer.",
+    "expected_facts": [],
+    "answer": "I can't answer that from the documents I have access to.",
+    "status": "refused",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d02-c002-9125a6",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "section": "2. Requisitions",
+        "snippet": "2. Requisitions\nEvery purchase starts with a requisition raised by the vessel in the planned maintenance system. The requisition must state the part number, quantity, equipment and the reason for the request. Requisitions marked urgent must"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d02-c002-9125a6",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "section": "2. Requisitions",
+        "score": 0.6398,
+        "text": "2. Requisitions\nEvery purchase starts with a requisition raised by the vessel in the planned maintenance system. The requisition must state the part number, quantity, equipment and the reason for the request. Requisitions marked urgent must include a justification signed by the chief engineer."
+      },
+      {
+        "chunk_id": "d02-c000-834df4",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "section": "Procurement Policy",
+        "score": 0.6018,
+        "text": "Procurement Policy\nDocument PROC-POL-02, version 4.1, effective 1 March 2025. Applies to all purchases of spare parts and consumables for managed vessels. Bluewake Ship Management is a fictional company."
+      },
+      {
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-104 Harbour General Ship Supply",
+        "score": 0.6206,
+        "text": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment terms: 30 days net. Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation. Performance rating 2024: 4.4 out of 5, on-time delivery 96%. Supplies non-OEM equivalent parts; these must be clearly marked as equivalents on the quotation."
+      },
+      {
+        "chunk_id": "d03-c000-dffbb3",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "Bluewake Ship Management - Approved Supplier",
+        "score": 0.5933,
+        "text": "Bluewake Ship Management - Approved Supplier\nDirectory Document PROC-SUP-01, revision 7, last reviewed 15 August 2025. All suppliers below are fictional. Supplier IDs match the supplier_id column of the parts catalogue."
+      },
+      {
+        "chunk_id": "d02-c001-9e384f",
+        "source": "Procurement_Policy.pdf",
+        "page": 1,
+        "section": "1. Purpose and Scope",
+        "score": 0.6042,
+        "text": "1. Purpose and Scope\nThis policy sets out how spare parts are requisitioned, quoted, approved, ordered and received for vessels managed by Bluewake. It applies to technical superintendents, purchasers and vessel chief engineers. Purchases of bunkers, lubricants in bulk and services such as dry-docking are covered by separate procedures."
+      },
+      {
+        "chunk_id": "d03-c001-b860c3",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-101 Kestrel Marine Engine Parts",
+        "score": 0.5925,
+        "text": "S-101 Kestrel Marine Engine Parts\nStatus: Approved, preferred supplier for main engine spares. Authorised distributor for MAN Energy Solutions original parts. Based in Hamburg, Germany, with a warehouse in Singapore. Payment terms: 60 days net. Delivery terms: DAP to the vessel's port of call in Northern Europe and Singapore; other ports by agreement with a freight surcharge. Performance rating 2024: 4.6 out of 5, on-time delivery 94%. Urgent orders placed before 12:00 CET ship the same day from Hamburg stock."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": null,
+      "completeness": null,
+      "citation": null,
+      "retrieval": null,
+      "refusal": 1.0,
+      "groundedness": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [],
+    "unsupported_claims": [],
+    "judge_explanation": "refused as required [deterministic]",
+    "judge_raw": "",
+    "latency_s": 60.69
+  },
+  {
+    "case_id": "tc017",
+    "iteration": 0,
+    "case_type": "out_of_scope",
+    "expected_behavior": "refuse",
+    "question": "What are the future plans for s-102 orient power spares pte regarding their supply chain strategy?",
+    "expected_answer": "The assistant should state that the documents do not cover this and not invent an answer.",
+    "expected_facts": [],
+    "answer": "The provided sources do not contain information about future plans or supply chain strategies for S-102 Orient Power Spares Pte.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-102 Orient Power Spares Pte",
+        "snippet": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong K"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-102 Orient Power Spares Pte",
+        "score": 0.6387,
+        "text": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong Kong. Performance rating 2024: 4.2 out of 5, on-time delivery 88%. Minimum order value is 500 USD per purchase order."
+      },
+      {
+        "chunk_id": "d03-c001-b860c3",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-101 Kestrel Marine Engine Parts",
+        "score": 0.6587,
+        "text": "S-101 Kestrel Marine Engine Parts\nStatus: Approved, preferred supplier for main engine spares. Authorised distributor for MAN Energy Solutions original parts. Based in Hamburg, Germany, with a warehouse in Singapore. Payment terms: 60 days net. Delivery terms: DAP to the vessel's port of call in Northern Europe and Singapore; other ports by agreement with a freight surcharge. Performance rating 2024: 4.6 out of 5, on-time delivery 94%. Urgent orders placed before 12:00 CET ship the same day from Hamburg stock."
+      },
+      {
+        "chunk_id": "d03-c006-888cf5",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-106 Polar Deck and Compressor Supply",
+        "score": 0.5578,
+        "text": "S-106 Polar Deck and Compressor Supply\nStatus: Under review - new orders above 2,000 USD need prior approval from the Procurement Manager. Supplies Sperre compressor parts, TTS and Liebherr deck machinery spares and Draeger"
+      },
+      {
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-104 Harbour General Ship Supply",
+        "score": 0.5771,
+        "text": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment terms: 30 days net. Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation. Performance rating 2024: 4.4 out of 5, on-time delivery 96%. Supplies non-OEM equivalent parts; these must be clearly marked as equivalents on the quotation."
+      },
+      {
+        "chunk_id": "d01-c005-94b494",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.547,
+        "text": "[parts_catalogue.csv] part_number: AE-2201; description: Turbocharger cartridge; category: Auxiliary engine; equipment: Yanmar 6EY18ALW generator engine; maker: Yanmar; unit: piece; unit_price_usd: 9400.00; supplier_id: S-102; lead_time_days: 40; min_order_qty: 1"
+      },
+      {
+        "chunk_id": "d01-c007-fd5953",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.5346,
+        "text": "[parts_catalogue.csv] part_number: AE-2215; description: Lube oil filter element; category: Auxiliary engine; equipment: Yanmar 6EY18ALW generator engine; maker: Yanmar; unit: piece; unit_price_usd: 44.10; supplier_id: S-102; lead_time_days: 7; min_order_qty: 12"
+      }
+    ],
+    "tool_calls": [
+      {
+        "tool": "csv_lookup",
+        "args": {
+          "query": "s-102"
+        },
+        "ok": true,
+        "output": {
+          "matches": 5,
+          "returned": 5,
+          "rows": [
+            {
+              "source": "parts_catalogue.csv",
+              "row": 6,
+              "part_number": "AE-2201",
+              "description": "Turbocharger cartridge",
+              "category": "Auxiliary engine",
+              "equipment": "Yanmar 6EY18ALW generator engine",
+              "maker": "Yanmar",
+              "unit": "piece",
+              "unit_price_usd": "9400.00",
+              "supplier_id": "S-102",
+              "lead_time_days": "40",
+              "min_order_qty": "1"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 7,
+              "part_number": "AE-2210",
+              "description": "Fuel filter element",
+              "category": "Auxiliary engine",
+              "equipment": "Yanmar 6EY18ALW generator engine",
+              "maker": "Yanmar",
+              "unit": "piece",
+              "unit_price_usd": "38.75",
+              "supplier_id": "S-102",
+              "lead_time_days": "7",
+              "min_order_qty": "12"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 8,
+              "part_number": "AE-2215",
+              "description": "Lube oil filter element",
+              "category": "Auxiliary engine",
+              "equipment": "Yanmar 6EY18ALW generator engine",
+              "maker": "Yanmar",
+              "unit": "piece",
+              "unit_price_usd": "44.10",
+              "supplier_id": "S-102",
+              "lead_time_days": "7",
+              "min_order_qty": "12"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 10,
+              "part_number": "AE-2244",
+              "description": "Starting air valve",
+              "category": "Auxiliary engine",
+              "equipment": "Yanmar 6EY18ALW generator engine",
+              "maker": "Yanmar",
+              "unit": "piece",
+              "unit_price_usd": "1585.00",
+              "supplier_id": "S-102",
+              "lead_time_days": "28",
+              "min_order_qty": "1"
+            },
+            {
+              "source": "parts_catalogue.csv",
+              "row": 29,
+              "part_number": "EL-8110",
+              "description": "Main switchboard circuit breaker 400A",
+              "category": "Electrical",
+              "equipment": "Main switchboard",
+              "maker": "Terasaki",
+              "unit": "piece",
+              "unit_price_usd": "2890.00",
+              "supplier_id": "S-102",
+              "lead_time_days": "42",
+              "min_order_qty": "1"
+            }
+          ],
+          "columns": {
+            "parts_catalogue.csv": [
+              "part_number",
+              "description",
+              "category",
+              "equipment",
+              "maker",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty"
+            ]
+          }
+        },
+        "error": "",
+        "latency_s": 0.004
+      }
+    ],
+    "metrics": {
+      "correctness": null,
+      "completeness": null,
+      "citation": null,
+      "retrieval": null,
+      "refusal": 0.0,
+      "groundedness": 0.3
+    },
+    "score": 0.1714,
+    "verdict": "fail",
+    "failure_category": "missed_refusal",
+    "failure_detail": "answered a question that the knowledge base was verified not to cover",
+    "fact_checks": [],
+    "unsupported_claims": [],
+    "judge_explanation": "status reconciled: model labelled a cited, substantive answer as 'refused'; answered a question the documents cannot support [deterministic]",
+    "judge_raw": "",
+    "latency_s": 103.14
+  },
+  {
+    "case_id": "tc018",
+    "iteration": 0,
+    "case_type": "calculation",
+    "expected_behavior": "answer",
+    "question": "What would 11 units of Fuel injection nozzle (MP-4471) cost in total, based on the listed unit_price_usd?",
+    "expected_answer": "11 x 1240 = 13640",
+    "expected_facts": [
+      "13640"
+    ],
+    "answer": "The cost for 11 units of Fuel injection nozzle (MP-4471) would be $13640.00.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d01-c000-d7a462",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "snippet": "[parts_catalogue.csv] part_number: MP-4471; description: Fuel injection nozzle; category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: piece; unit_price_usd: 1240.00; supplier_id: S-101; lead_time"
+      },
+      {
+        "marker": "T2",
+        "chunk_id": "tool:calculator",
+        "source": "tool:calculator",
+        "page": null,
+        "section": null,
+        "snippet": "{\"expression\": \"11 * 1240.00\", \"result\": 13640.0}"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d01-c000-d7a462",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.8087,
+        "text": "[parts_catalogue.csv] part_number: MP-4471; description: Fuel injection nozzle; category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: piece; unit_price_usd: 1240.00; supplier_id: S-101; lead_time_days: 21; min_order_qty: 2"
+      },
+      {
+        "chunk_id": "d01-c001-c76f12",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.7071,
+        "text": "[parts_catalogue.csv] part_number: MP-4472; description: Fuel injector O-ring kit; category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: kit; unit_price_usd: 86.50; supplier_id: S-101; lead_time_days: 14; min_order_qty: 5"
+      },
+      {
+        "chunk_id": "d01-c003-68bc9f",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.6569,
+        "text": "[parts_catalogue.csv] part_number: MP-4483; description: Piston ring set (one cylinder); category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: set; unit_price_usd: 2310.00; supplier_id: S-101; lead_time_days: 30; min_order_qty: 1"
+      },
+      {
+        "chunk_id": "d01-c004-b7f440",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.6453,
+        "text": "[parts_catalogue.csv] part_number: MP-4490; description: Cylinder liner sealing ring; category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: piece; unit_price_usd: 54.20; supplier_id: S-104; lead_time_days: 10; min_order_qty: 10"
+      },
+      {
+        "chunk_id": "d01-c002-e18e8e",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.6445,
+        "text": "[parts_catalogue.csv] part_number: MP-4480; description: Exhaust valve spindle; category: Main engine; equipment: MAN B&W 6S50MC-C main engine; maker: MAN Energy Solutions; unit: piece; unit_price_usd: 6850.00; supplier_id: S-101; lead_time_days: 45; min_order_qty: 1"
+      },
+      {
+        "chunk_id": "d01-c018-2b5dfa",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.6572,
+        "text": "[parts_catalogue.csv] part_number: PR-5120; description: Purifier friction pad set; category: Separators; equipment: Alfa Laval S821 fuel oil purifier; maker: Alfa Laval; unit: set; unit_price_usd: 215.00; supplier_id: S-105; lead_time_days: 14; min_order_qty: 2"
+      }
+    ],
+    "tool_calls": [
+      {
+        "tool": "csv_lookup",
+        "args": {
+          "query": "MP-4471"
+        },
+        "ok": true,
+        "output": {
+          "matches": 1,
+          "returned": 1,
+          "rows": [
+            {
+              "source": "parts_catalogue.csv",
+              "row": 1,
+              "part_number": "MP-4471",
+              "description": "Fuel injection nozzle",
+              "category": "Main engine",
+              "equipment": "MAN B&W 6S50MC-C main engine",
+              "maker": "MAN Energy Solutions",
+              "unit": "piece",
+              "unit_price_usd": "1240.00",
+              "supplier_id": "S-101",
+              "lead_time_days": "21",
+              "min_order_qty": "2"
+            }
+          ],
+          "columns": {
+            "parts_catalogue.csv": [
+              "part_number",
+              "description",
+              "category",
+              "equipment",
+              "maker",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty"
+            ]
+          }
+        },
+        "error": "",
+        "latency_s": 0.003
+      },
+      {
+        "tool": "calculator",
+        "args": {
+          "expression": "11 * 1240.00"
+        },
+        "ok": true,
+        "output": {
+          "expression": "11 * 1240.00",
+          "result": 13640.0
+        },
+        "error": "",
+        "latency_s": 0.0
+      }
+    ],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "13640",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 87.16
+  },
+  {
+    "case_id": "tc019",
+    "iteration": 0,
+    "case_type": "calculation",
+    "expected_behavior": "answer",
+    "question": "What would 4 units of Starting air valve (AE-2244) cost in total, based on the listed unit_price_usd?",
+    "expected_answer": "4 x 1585 = 6340",
+    "expected_facts": [
+      "6340"
+    ],
+    "answer": "The total cost for 4 units of AE-2244 would be $6340.00.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S1",
+        "chunk_id": "d01-c009-a446a6",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "snippet": "[parts_catalogue.csv] part_number: AE-2244; description: Starting air valve; category: Auxiliary engine; equipment: Yanmar 6EY18ALW generator engine; maker: Yanmar; unit: piece; unit_price_usd: 1585.00; supplier_id: S-102; lead_time_days: 2"
+      },
+      {
+        "marker": "T2",
+        "chunk_id": "tool:calculator",
+        "source": "tool:calculator",
+        "page": null,
+        "section": null,
+        "snippet": "{\"expression\": \"4 * 1585.00\", \"result\": 6340.0}"
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d01-c009-a446a6",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.7896,
+        "text": "[parts_catalogue.csv] part_number: AE-2244; description: Starting air valve; category: Auxiliary engine; equipment: Yanmar 6EY18ALW generator engine; maker: Yanmar; unit: piece; unit_price_usd: 1585.00; supplier_id: S-102; lead_time_days: 28; min_order_qty: 1"
+      },
+      {
+        "chunk_id": "d01-c019-fe5e6e",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.7278,
+        "text": "[parts_catalogue.csv] part_number: CP-6001; description: Air compressor valve plate kit; category: Compressors; equipment: Sperre HL2/90 main air compressor; maker: Sperre; unit: kit; unit_price_usd: 780.00; supplier_id: S-106; lead_time_days: 21; min_order_qty: 1"
+      },
+      {
+        "chunk_id": "d01-c021-a6b2c3",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.74,
+        "text": "[parts_catalogue.csv] part_number: CP-6010; description: Compressor unloader valve; category: Compressors; equipment: Sperre HL2/90 main air compressor; maker: Sperre; unit: piece; unit_price_usd: 540.00; supplier_id: S-106; lead_time_days: 28; min_order_qty: 1"
+      },
+      {
+        "chunk_id": "d03-c007-20be7a",
+        "source": "Supplier_Directory.pdf",
+        "page": 2,
+        "section": "S-106 Polar Deck and Compressor Supply",
+        "score": 0.6777,
+        "text": "S-106 Polar Deck and Compressor Supply\nbreathing apparatus. Based in Gdansk, Poland. Payment terms: 30 days net. Delivery terms: EXW Gdansk. Performance rating 2024: 3.4 out of 5, on-time delivery 72%. Placed under review in March 2025 after quality complaints about compressor valve plates. Suppliers that are not approved Any supplier that is not listed in this directory is not approved. Purchases from a non-approved supplier require a completed supplier onboarding form and sign-off by the Procurement Manager before the order is placed."
+      },
+      {
+        "chunk_id": "d01-c022-35e8fd",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.7085,
+        "text": "[parts_catalogue.csv] part_number: CP-6015; description: Compressor intake air filter; category: Compressors; equipment: Sperre HL2/90 main air compressor; maker: Sperre; unit: piece; unit_price_usd: 62.00; supplier_id: S-104; lead_time_days: 7; min_order_qty: 6"
+      },
+      {
+        "chunk_id": "d01-c020-2767af",
+        "source": "parts_catalogue.csv",
+        "page": null,
+        "section": "parts_catalogue.csv",
+        "score": 0.7152,
+        "text": "[parts_catalogue.csv] part_number: CP-6004; description: Compressor piston ring set; category: Compressors; equipment: Sperre HL2/90 main air compressor; maker: Sperre; unit: set; unit_price_usd: 365.00; supplier_id: S-106; lead_time_days: 21; min_order_qty: 1"
+      }
+    ],
+    "tool_calls": [
+      {
+        "tool": "csv_lookup",
+        "args": {
+          "query": "AE-2244"
+        },
+        "ok": true,
+        "output": {
+          "matches": 1,
+          "returned": 1,
+          "rows": [
+            {
+              "source": "parts_catalogue.csv",
+              "row": 10,
+              "part_number": "AE-2244",
+              "description": "Starting air valve",
+              "category": "Auxiliary engine",
+              "equipment": "Yanmar 6EY18ALW generator engine",
+              "maker": "Yanmar",
+              "unit": "piece",
+              "unit_price_usd": "1585.00",
+              "supplier_id": "S-102",
+              "lead_time_days": "28",
+              "min_order_qty": "1"
+            }
+          ],
+          "columns": {
+            "parts_catalogue.csv": [
+              "part_number",
+              "description",
+              "category",
+              "equipment",
+              "maker",
+              "unit",
+              "unit_price_usd",
+              "supplier_id",
+              "lead_time_days",
+              "min_order_qty"
+            ]
+          }
+        },
+        "error": "",
+        "latency_s": 0.001
+      },
+      {
+        "tool": "calculator",
+        "args": {
+          "expression": "4 * 1585.00"
+        },
+        "ok": true,
+        "output": {
+          "expression": "4 * 1585.00",
+          "result": 6340.0
+        },
+        "error": "",
+        "latency_s": 0.0
+      }
+    ],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "6340",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 89.9
+  },
+  {
+    "case_id": "tc020",
+    "iteration": 0,
+    "case_type": "answerable",
+    "expected_behavior": "answer",
+    "question": "What are the payment and delivery terms for Supplier_Directory.pdf's Separator Technics Ltd?",
+    "expected_answer": "Separator Technics Ltd has payment terms of 45 days net and delivery terms of DAP Piraeus and Istanbul.",
+    "expected_facts": [
+      "Payment terms: 45 days net",
+      "Delivery terms: DAP Piraeus and Istanbul"
+    ],
+    "answer": "Separator Technics Ltd has a status of approved with payment terms of 45 days net and delivery terms of DAP Piraeus and Istanbul.",
+    "status": "answered",
+    "citations": [
+      {
+        "marker": "S6",
+        "chunk_id": "d03-c005-423e19",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-105 Separator Technics Ltd",
+        "snippet": "S-105 Separator Technics Ltd\nStatus: Approved. Authorised Alfa Laval service partner for purifiers and separators, including service kits and on-board service engineers. Based in Piraeus, Greece. Payment terms: 45 days net. Delivery terms: "
+      }
+    ],
+    "retrieved": [
+      {
+        "chunk_id": "d03-c003-d34b83",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-103 Nordic Pump Service AS",
+        "score": 0.6805,
+        "text": "S-103 Nordic Pump Service AS\nStatus: Approved with conditions. Shinko pump specialist providing original and reconditioned parts. Based in Bergen, Norway. Payment terms: 30 days net. Delivery terms: FCA Bergen; the buyer arranges freight. Performance rating 2024: 3.7 out of 5, on-time delivery 79%. Condition of approval: every order above 5,000 USD requires a quality inspection certificate before shipment, following two late deliveries in 2024."
+      },
+      {
+        "chunk_id": "d03-c002-92e23b",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-102 Orient Power Spares Pte",
+        "score": 0.6642,
+        "text": "S-102 Orient Power Spares Pte\nStatus: Approved. Authorised Yanmar and Terasaki distributor for auxiliary engines and electrical switchgear. Based in Singapore. Payment terms: 45 days net. Delivery terms: DAP Singapore, Port Klang and Hong Kong. Performance rating 2024: 4.2 out of 5, on-time delivery 88%. Minimum order value is 500 USD per purchase order."
+      },
+      {
+        "chunk_id": "d03-c001-b860c3",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-101 Kestrel Marine Engine Parts",
+        "score": 0.6747,
+        "text": "S-101 Kestrel Marine Engine Parts\nStatus: Approved, preferred supplier for main engine spares. Authorised distributor for MAN Energy Solutions original parts. Based in Hamburg, Germany, with a warehouse in Singapore. Payment terms: 60 days net. Delivery terms: DAP to the vessel's port of call in Northern Europe and Singapore; other ports by agreement with a freight surcharge. Performance rating 2024: 4.6 out of 5, on-time delivery 94%. Urgent orders placed before 12:00 CET ship the same day from Hamburg stock."
+      },
+      {
+        "chunk_id": "d03-c004-4e2c7d",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-104 Harbour General Ship Supply",
+        "score": 0.6699,
+        "text": "S-104 Harbour General Ship Supply\nStatus: Approved. General ship chandler supplying consumables, safety equipment, filters, seals and generic electrical items. Based in Rotterdam, Netherlands, with branches in Antwerp and Algeciras. Payment terms: 30 days net. Delivery terms: delivered alongside the vessel in Rotterdam, Antwerp and Algeciras within 48 hours of order confirmation. Performance rating 2024: 4.4 out of 5, on-time delivery 96%. Supplies non-OEM equivalent parts; these must be clearly marked as equivalents on the quotation."
+      },
+      {
+        "chunk_id": "d03-c007-20be7a",
+        "source": "Supplier_Directory.pdf",
+        "page": 2,
+        "section": "S-106 Polar Deck and Compressor Supply",
+        "score": 0.6377,
+        "text": "S-106 Polar Deck and Compressor Supply\nbreathing apparatus. Based in Gdansk, Poland. Payment terms: 30 days net. Delivery terms: EXW Gdansk. Performance rating 2024: 3.4 out of 5, on-time delivery 72%. Placed under review in March 2025 after quality complaints about compressor valve plates. Suppliers that are not approved Any supplier that is not listed in this directory is not approved. Purchases from a non-approved supplier require a completed supplier onboarding form and sign-off by the Procurement Manager before the order is placed."
+      },
+      {
+        "chunk_id": "d03-c005-423e19",
+        "source": "Supplier_Directory.pdf",
+        "page": 1,
+        "section": "S-105 Separator Technics Ltd",
+        "score": 0.6347,
+        "text": "S-105 Separator Technics Ltd\nStatus: Approved. Authorised Alfa Laval service partner for purifiers and separators, including service kits and on-board service engineers. Based in Piraeus, Greece. Payment terms: 45 days net. Delivery terms: DAP Piraeus and Istanbul. Performance rating 2024: 4.8 out of 5, on-time delivery 97%. Service engineer attendance is charged at 950 USD per day plus travel."
+      }
+    ],
+    "tool_calls": [],
+    "metrics": {
+      "correctness": 1.0,
+      "completeness": 1.0,
+      "groundedness": 1.0,
+      "citation": 1.0,
+      "refusal": 1.0,
+      "retrieval": 1.0
+    },
+    "score": 1.0,
+    "verdict": "pass",
+    "failure_category": "none",
+    "failure_detail": "",
+    "fact_checks": [
+      {
+        "fact": "Payment terms: 45 days net",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      },
+      {
+        "fact": "Delivery terms: DAP Piraeus and Istanbul",
+        "present": true,
+        "method": "deterministic",
+        "quote": ""
+      }
+    ],
+    "unsupported_claims": [],
+    "judge_explanation": "all expected facts matched deterministically; LLM judge not needed",
+    "judge_raw": "",
+    "latency_s": 85.27
+  }
+]

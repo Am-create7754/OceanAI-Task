@@ -87,7 +87,8 @@ REFUSAL_PATTERNS = re.compile(
     r"(?:not|isn't|is not|aren't|are not) (?:covered|mentioned|included|available|specified|stated|addressed|found)|"
     r"no (?:information|details|data|mention)|don't have (?:information|access|details|data)|"
     r"do not have (?:information|access|details|data)|unable to (?:answer|find|provide)|outside (?:my|the) scope|"
-    r"documents? (?:do|does) not (?:contain|cover|mention|include|say|specify|provide))",
+    r"(?:documents?|sources?|passages?|knowledge base|provided (?:information|context|sources?)|context) (?:do|does|did) not "
+    r"(?:contain|cover|mention|include|say|specify|provide|state|list|have))",
     re.I,
 )
 

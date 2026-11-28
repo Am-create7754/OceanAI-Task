@@ -1,0 +1,37 @@
+{
+  "failure_categories": {
+    "incomplete_answer": 1,
+    "missed_refusal": 2,
+    "tool_failure": 1
+  },
+  "failures": [
+    {
+      "case_id": "tc005",
+      "type": "paraphrased",
+      "verdict": "fail",
+      "category": "incomplete_answer",
+      "detail": "evidence retrieved (100%) but answer covered 0% of expected facts"
+    },
+    {
+      "case_id": "tc014",
+      "type": "out_of_scope",
+      "verdict": "fail",
+      "category": "missed_refusal",
+      "detail": "answered a question that the knowledge base was verified not to cover"
+    },
+    {
+      "case_id": "tc015",
+      "type": "out_of_scope",
+      "verdict": "fail",
+      "category": "tool_failure",
+      "detail": "calculator: ToolError: unsupported expression element: Name"
+    },
+    {
+      "case_id": "tc017",
+      "type": "out_of_scope",
+      "verdict": "fail",
+      "category": "missed_refusal",
+      "detail": "answered a question that the knowledge base was verified not to cover"
+    }
+  ]
+}

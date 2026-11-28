@@ -50,6 +50,37 @@ def test_ollama_plain_text_reads_until_done(monkeypatch):
     assert r.text == "Hello world" and r.tokens_in == 12
 
 
+def test_rate_limit_waits_and_retries(monkeypatch):
+    from forgeai.llm.base import LLMResponse, RateLimited
+
+    sleeps = []
+    monkeypatch.setattr("forgeai.llm.base.time.sleep", lambda s: sleeps.append(s))
+
+    class Flaky:
+        name, model, n = "api", "m", 0
+
+        def complete(self, messages, **kw):
+            self.n += 1
+            if self.n <= 4:  # more 429s than normal retries: must still succeed
+                raise RateLimited("slow down", retry_after=3)
+            return LLMResponse(text="ok", model="m")
+
+    assert TrackedLLM(Flaky(), retries=1).complete([{"role": "user", "content": "x"}]).text == "ok"
+    assert sleeps == [3, 3, 3, 3]
+
+
+def test_retry_after_header_parsing():
+    from forgeai.llm.providers import _retry_after
+
+    class R:
+        def __init__(self, h):
+            self.headers = h
+
+    assert _retry_after(R({"retry-after": "7"})) == 7.0
+    assert _retry_after(R({"x-ratelimit-reset-tokens": "1m2.5s"})) == 62.5
+    assert _retry_after(R({})) == 10.0
+
+
 def test_extract_json_variants():
     assert extract_json('Sure! ```json\n{"a": 1,}\n```') == {"a": 1}
     assert extract_json('prefix {"a": [1, 2]} suffix') == {"a": [1, 2]}

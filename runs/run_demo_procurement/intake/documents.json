@@ -1,0 +1,81 @@
+[
+  {
+    "doc_id": "d01",
+    "filename": "parts_catalogue.csv",
+    "doc_type": "csv",
+    "path": "C:\\Users\\amber\\OneDrive\\Desktop\\OceanAI\\runs\\run_demo_procurement\\input\\documents\\parts_catalogue.csv",
+    "sha256": "a267a326e11e3661be2fd205717c10fae720b2170829a4a8b9b8480310872529",
+    "size_bytes": 3977,
+    "pages": 0,
+    "chunks": 35,
+    "status": "ok",
+    "message": "",
+    "headings": [],
+    "csv_columns": [
+      "part_number",
+      "description",
+      "category",
+      "equipment",
+      "maker",
+      "unit",
+      "unit_price_usd",
+      "supplier_id",
+      "lead_time_days",
+      "min_order_qty"
+    ],
+    "csv_rows": 35,
+    "summary": ""
+  },
+  {
+    "doc_id": "d02",
+    "filename": "Procurement_Policy.pdf",
+    "doc_type": "pdf",
+    "path": "C:\\Users\\amber\\OneDrive\\Desktop\\OceanAI\\runs\\run_demo_procurement\\input\\documents\\Procurement_Policy.pdf",
+    "sha256": "ab0ac6fba5abe84367b2d3a5fe8190b2b1304d8e8737fc2cdd583a1a3a2be145",
+    "size_bytes": 4638,
+    "pages": 2,
+    "chunks": 10,
+    "status": "ok",
+    "message": "",
+    "headings": [
+      "Bluewake Ship Management - Spare Parts",
+      "Procurement Policy",
+      "1. Purpose and Scope",
+      "2. Requisitions",
+      "3. Quotations",
+      "4. Approval Limits",
+      "5. OEM and Equivalent Parts",
+      "6. Emergency Purchases",
+      "7. Lead Times and Planning",
+      "8. Receiving and Inspection",
+      "9. Prohibited Practices"
+    ],
+    "csv_columns": [],
+    "csv_rows": 0,
+    "summary": ""
+  },
+  {
+    "doc_id": "d03",
+    "filename": "Supplier_Directory.pdf",
+    "doc_type": "pdf",
+    "path": "C:\\Users\\amber\\OneDrive\\Desktop\\OceanAI\\runs\\run_demo_procurement\\input\\documents\\Supplier_Directory.pdf",
+    "sha256": "b7dd3810d949f5674999591be83b058c837b7c78e5afddb7f1d7e5a4dc9efdb1",
+    "size_bytes": 4414,
+    "pages": 2,
+    "chunks": 8,
+    "status": "ok",
+    "message": "",
+    "headings": [
+      "Bluewake Ship Management - Approved Supplier",
+      "S-101 Kestrel Marine Engine Parts",
+      "S-102 Orient Power Spares Pte",
+      "S-103 Nordic Pump Service AS",
+      "S-104 Harbour General Ship Supply",
+      "S-105 Separator Technics Ltd",
+      "S-106 Polar Deck and Compressor Supply"
+    ],
+    "csv_columns": [],
+    "csv_rows": 0,
+    "summary": ""
+  }
+]

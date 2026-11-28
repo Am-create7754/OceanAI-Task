@@ -11,7 +11,8 @@ from pathlib import Path
 try:  # optional dependency at import time
     from dotenv import load_dotenv
 
-    load_dotenv()
+    # The project's .env wins over machine-wide variables (e.g. an old OPENAI_API_KEY set in Windows).
+    load_dotenv(Path(__file__).resolve().parent.parent / ".env", override=True)
 except Exception:  # pragma: no cover - dotenv missing is not fatal
     pass
 

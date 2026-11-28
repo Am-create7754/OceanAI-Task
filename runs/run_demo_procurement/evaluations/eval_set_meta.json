@@ -1,0 +1,27 @@
+{
+  "target_size": 20,
+  "distribution": {
+    "answerable": 5,
+    "paraphrased": 2,
+    "ambiguous": 1,
+    "false_premise": 2,
+    "multi_doc": 2,
+    "partial": 2,
+    "out_of_scope": 4,
+    "calculation": 2
+  },
+  "rejected_candidates": [
+    {
+      "stage": "ambiguous",
+      "question": "What is the unit price of the Cylinder liner sealing ring?",
+      "reason": "rewrite identical to original"
+    },
+    {
+      "stage": "out_of_scope",
+      "question": "What are the lead times for parts that have been in stock longer than 6 months?",
+      "reason": "verifier found an answer in the documents: \"For parts with a lead time of more than 30 days, the order must be placed at least 15 days before the planned delivery p\""
+    }
+  ],
+  "limitations": [],
+  "generated_at": "2026-11-28T13:10:35+00:00"
+}
