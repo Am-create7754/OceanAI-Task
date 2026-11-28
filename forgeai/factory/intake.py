@@ -279,6 +279,8 @@ def analyze_brief(
             continue
         if not _REQUESTER_Q.search(key):  # an end-user query ("What is the policy on X?"), not a requester decision
             continue
+        if re.search(r"(?<![\w-])[XY](?![\w-])|\.\.\.", a.question):  # copied the prompt's placeholder example ("questions about X")
+            continue
         seen.add(key)
         questions.append(
             ClarifyingQuestion(
