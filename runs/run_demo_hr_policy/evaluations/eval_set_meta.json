@@ -1,0 +1,46 @@
+{
+  "target_size": 20,
+  "distribution": {
+    "answerable": 7,
+    "paraphrased": 2,
+    "ambiguous": 2,
+    "false_premise": 2,
+    "multi_doc": 2,
+    "partial": 2,
+    "out_of_scope": 3
+  },
+  "rejected_candidates": [
+    {
+      "stage": "answerable",
+      "question": "What is the contribution rate of the company's pension plan and when do employees become eligible to enroll?",
+      "reason": "no key fact verifiable in source passage (unverified: ['company contributions', 'vest immediately', 'probation period'])"
+    },
+    {
+      "stage": "multi_doc",
+      "question": "What is the policy regarding overtime pay for employees who work more than their contracted hours as per the Working Hours Policy, and how are breaks handled in accordance with Harbourline Shore Services' Workplace Guidelines?",
+      "reason": "facts not verifiable in both passages (A ok=[], B ok=[])"
+    },
+    {
+      "stage": "out_of_scope",
+      "question": "...How many sick days have I used in total this year?",
+      "reason": "verifier found an answer in the documents: \"Unused sick leave does not carry over to the next year.\""
+    },
+    {
+      "stage": "out_of_scope",
+      "question": "...Can you tell me the exact number of unused annual leave that will be carried over to next year?",
+      "reason": "verifier found an answer in the documents: \"Employees may carry over a maximum of 5 unused annual leave days into the next calendar year.\""
+    },
+    {
+      "stage": "out_of_scope",
+      "question": "...Can you provide details on the benefits package for a Level 2 employee?",
+      "reason": "verifier found an answer in the documents: \"The company contributes 6% of basic salary.\""
+    },
+    {
+      "stage": "out_of_scope",
+      "question": "...Can you explain the standard working hours for a Level 4 employee?",
+      "reason": "verifier found an answer in the documents: \"The standard working week is 40 hours, Monday to Friday. Core hours are 10:00 to 15:00, during which all full-time emplo\""
+    }
+  ],
+  "limitations": [],
+  "generated_at": "2026-11-28T10:09:43+00:00"
+}

@@ -1,0 +1,38 @@
+[
+  {
+    "text": "Added topic 'standard working hours' so that uploaded document Attendance_Policy.pdf is covered",
+    "reason": "intake draft listed no topic for this document",
+    "confidence": "medium",
+    "origin": "documents"
+  },
+  {
+    "text": "Added topic 'lunch breaks' so that uploaded document Attendance_Policy.pdf is covered",
+    "reason": "intake draft listed no topic for this document",
+    "confidence": "medium",
+    "origin": "documents"
+  },
+  {
+    "text": "Added topic 'health insurance' so that uploaded document Employee_Benefits.pdf is covered",
+    "reason": "intake draft listed no topic for this document",
+    "confidence": "medium",
+    "origin": "documents"
+  },
+  {
+    "text": "Added topic 'pension plan' so that uploaded document Employee_Benefits.pdf is covered",
+    "reason": "intake draft listed no topic for this document",
+    "confidence": "medium",
+    "origin": "documents"
+  },
+  {
+    "text": "Use the latest available version, HR-POL-01, version 3.2",
+    "reason": "No requester available to answer: What is the current version of the Leave Policy?",
+    "confidence": "low",
+    "origin": "autonomous_default"
+  },
+  {
+    "text": "Temporary and agency staff are not eligible unless stated in the documents.",
+    "reason": "No requester available to answer: Are temporary and agency staff eligible for benefits?",
+    "confidence": "low",
+    "origin": "autonomous_default"
+  }
+]

@@ -1,0 +1,22 @@
+2026-11-28 14:44:38,895 INFO [forgeai.pipeline] === stage document_analysis started
+2026-11-28 14:44:39,402 INFO [forgeai.documents.corpus] ingested 4 usable documents, 0 rejected
+2026-11-28 14:45:42,854 INFO [forgeai.pipeline] === stage document_analysis completed in 64s: 4 usable documents, 38 chunks
+2026-11-28 14:45:42,888 INFO [forgeai.pipeline] === stage intake started
+2026-11-28 14:51:44,408 INFO [forgeai.pipeline] === stage intake completed in 362s: 2 clarifying questions; 14 topics; method=llm
+2026-11-28 14:51:44,520 INFO [forgeai.documents.corpus] ingested 4 usable documents, 0 rejected
+2026-11-28 14:51:44,542 INFO [forgeai.pipeline] === stage groundability started
+2026-11-28 15:12:21,219 INFO [forgeai.pipeline] === stage groundability completed in 1237s: {'supported': 18, 'partially_supported': 0, 'unsupported': 2, 'requires_clarification': 0} coverage=100%
+2026-11-28 15:12:21,266 INFO [forgeai.pipeline] === stage requirements started
+2026-11-28 15:12:21,345 INFO [forgeai.pipeline] === stage requirements completed in 0s: 14 must-answer, 4 must-refuse, 2 gaps flagged
+2026-11-28 15:12:21,394 INFO [forgeai.pipeline] === stage agent_generation started
+2026-11-28 15:14:56,385 INFO [forgeai.pipeline] === stage agent_generation completed in 155s: HRAssistantPro; tools: none; top_k=6, threshold=0.618
+2026-11-28 15:14:56,449 INFO [forgeai.pipeline] === stage eval_generation started
+2026-11-28 15:39:43,360 INFO [forgeai.pipeline] === stage eval_generation completed in 1487s: 20 verified cases {'answerable': 7, 'paraphrased': 2, 'ambiguous': 2, 'false_premise': 2, 'multi_doc': 2, 'partial': 2, 'out_of_scope': 3}; 6 candidates rejected
+2026-11-28 15:41:42,484 INFO [forgeai.pipeline] === stage initial_evaluation started
+2026-11-28 16:05:48,335 INFO [forgeai.pipeline] === stage initial_evaluation completed in 1446s: overall 90.7%, pass 16/20
+2026-11-28 16:05:48,368 INFO [forgeai.pipeline] === stage failure_diagnosis started
+2026-11-28 16:05:48,400 INFO [forgeai.pipeline] === stage failure_diagnosis completed in 0s: 4 non-passing cases: {'wrong_refusal': 2, 'missed_refusal': 1, 'incomplete_answer': 1}
+2026-11-28 16:05:48,451 INFO [forgeai.pipeline] === stage optimization started
+2026-11-28 16:57:14,688 INFO [forgeai.pipeline] === stage optimization completed in 3086s: 2 iteration(s); best v1 90.7% -> 90.7%
+2026-11-28 16:57:14,776 INFO [forgeai.pipeline] === stage report started
+2026-11-28 16:57:14,937 INFO [forgeai.pipeline] === stage report completed in 0s: USABLE WITH SUPERVISION: 90.7% overall, 16/20 passed

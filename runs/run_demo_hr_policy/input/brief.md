@@ -1,0 +1,1 @@
+Create an assistant that answers employee questions about leave policies, attendance, benefits, and workplace procedures for our shore-based staff. It should provide clear answers based only on official documents, cite its sources, and refuse unsupported questions. Employees also often ask about salary bands and promotion timelines, so it should handle those too.

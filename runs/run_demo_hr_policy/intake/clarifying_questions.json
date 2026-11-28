@@ -1,0 +1,18 @@
+[
+  {
+    "id": "q1",
+    "question": "What is the current version of the Leave Policy?",
+    "why": "The brief does not specify a current version.",
+    "field": "scope",
+    "default_assumption": "Use the latest available version, HR-POL-01, version 3.2",
+    "answer": null
+  },
+  {
+    "id": "q2",
+    "question": "Are temporary and agency staff eligible for benefits?",
+    "why": "The brief does not specify eligibility criteria.",
+    "field": "audience",
+    "default_assumption": "Temporary and agency staff are not eligible unless stated in the documents.",
+    "answer": null
+  }
+]

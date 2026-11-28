@@ -1,0 +1,449 @@
+{
+  "rows": [
+    {
+      "requirement": "annual leave entitlement",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c001-350e61",
+          "page": 1,
+          "quote": "Full-time shore employees accrue 22 working days of paid annual leave per calendar year.",
+          "score": 0.7654,
+          "quote_verified": true
+        },
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c001-350e61",
+          "page": 1,
+          "quote": "Employees with five or more years of continuous service accrue 25 working days per year.",
+          "score": 0.7654,
+          "quote_verified": true
+        },
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c001-350e61",
+          "page": 1,
+          "quote": "Part-time employees accrue annual leave pro rata to their contracted hours.",
+          "score": 0.7654,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.765,
+      "rationale": "The passages provide clear and specific information about annual leave entitlements for full-time, part-time, and employees with more than five years of service.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "requesting annual leave",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c001-350e61",
+          "page": 1,
+          "quote": "Full-time shore employees accrue 22 working days of paid annual leave per calendar year.",
+          "score": 0.7208,
+          "quote_verified": true
+        },
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c001-350e61",
+          "page": 1,
+          "quote": "Annual leave must be requested through the HR self-service portal. Requests of up to three consecutive days require at least 5 working days of notice.",
+          "score": 0.7208,
+          "quote_verified": false
+        }
+      ],
+      "max_similarity": 0.721,
+      "rationale": "",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "carry-over of unused leave",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c003-b3cbee",
+          "page": 1,
+          "quote": "Employees may carry over a maximum of 5 unused annual leave days into the next calendar year. Carried-over days must be used by 31 March of the following year, after which they are forfeited.",
+          "score": 0.7771,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.777,
+      "rationale": "The passages contain specific details about the carry-over of unused annual leave, meeting the requirement's need for information.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "sick leave",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c004-5d57f2",
+          "page": 1,
+          "quote": "Employees receive 10 days of paid sick leave per calendar year. Employees must notify their line manager before 10:00 on the first day of absence.",
+          "score": 0.8023,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.802,
+      "rationale": "",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "parental leave",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c005-3f1629",
+          "page": 1,
+          "quote": "5. Parental Leave\nBirth mothers are entitled to 16 weeks of paid maternity leave. The other parent is entitled to 2 weeks of paid paternity or partner leave, to be taken within 8 weeks of the birth. Adoptive parents receive the same entitlements, counted from the date of placement.",
+          "score": 0.754,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.754,
+      "rationale": "The passages contain specific details about parental leave policies for shore-based staff.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "compassionate leave",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c006-883998",
+          "page": 1,
+          "quote": "Employees receive up to 5 days of paid compassionate leave on the death of an immediate family member (spouse or partner, child, parent, sibling). Up to 2 days of paid compassionate leave apply for the death of other relatives. Additional unpaid leave may be granted by HR.",
+          "score": 0.7877,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.788,
+      "rationale": "The passages provide specific details about compassionate leave, which is relevant to answering questions about this requirement.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "unpaid leave and sabbaticals",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c007-f28c91",
+          "page": 2,
+          "quote": "Employees with at least 2 years of service may apply for up to 3 months of unpaid leave once every 5 years.",
+          "score": 0.7134,
+          "quote_verified": true
+        },
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c007-f28c91",
+          "page": 2,
+          "quote": "During approved unpaid leave of up to 3 months, health insurance continues and the company keeps paying its share of the premium. Pension contributions are paused during unpaid leave.",
+          "score": 0.7134,
+          "quote_verified": false
+        }
+      ],
+      "max_similarity": 0.713,
+      "rationale": "The passages provide details on unpaid leave application frequency, duration, benefits coverage, and pension contributions during unpaid leave.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "public holidays",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c008-df9b07",
+          "page": 2,
+          "quote": "8. Public Holidays\nShore offices follow the public holidays of the country where the office is located. Employees required to work on a public holiday receive a replacement day off, to be taken within 30 days.",
+          "score": 0.7302,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.73,
+      "rationale": "The passages contain specific information about public holidays for shore-based staff, which directly supports the requirement.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "code of conduct",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Workplace_Guidelines.pdf",
+          "chunk_id": "d04-c001-9dc6d4",
+          "page": 1,
+          "quote": "Employees must treat colleagues, customers and suppliers with respect. Harassment, discrimination and bullying are not tolerated and may result in dismissal.",
+          "score": 0.6222,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.622,
+      "rationale": "",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "gifts and hospitality",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Workplace_Guidelines.pdf",
+          "chunk_id": "d04-c002-062f6f",
+          "page": 1,
+          "quote": "Employees may accept gifts or hospitality with a value of up to 50 USD per occasion.",
+          "score": 0.7887,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.789,
+      "rationale": "",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "standard working hours",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Attendance_Policy.pdf",
+          "chunk_id": "d01-c002-8d5805",
+          "page": 1,
+          "quote": "The standard working week is 40 hours, Monday to Friday. Core hours are 10:00 to 15:00, during which all full-time employees must be available unless on approved leave.",
+          "score": 0.8174,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.817,
+      "rationale": "The passages contain clear and specific information about standard working hours, meeting the requirement for answering typical questions about this topic.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "lunch breaks",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Attendance_Policy.pdf",
+          "chunk_id": "d01-c003-4525f8",
+          "page": 1,
+          "quote": "Employees take an unpaid lunch break of 45 minutes. Lunch breaks may be taken between 12:00 and 14:30.",
+          "score": 0.787,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.787,
+      "rationale": "The passages contain specific details about lunch breaks, which is relevant to answering questions about leave policies for shore-based staff.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "health insurance",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Employee_Benefits.pdf",
+          "chunk_id": "d02-c001-2ca25b",
+          "page": 1,
+          "quote": "The company provides private medical insurance through its group health plan. Cover starts on the first day of employment. The company pays 100% of the premium for the employee and 50% of the premium for a spouse or partner and dependent children.",
+          "score": 0.7624,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.762,
+      "rationale": "The provided passages contain specific details about health insurance, which is directly relevant to answering questions about leave policies, benefits, and workplace procedures for shore-based staff.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "pension plan",
+      "kind": "topic",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Employee_Benefits.pdf",
+          "chunk_id": "d02-c002-6e91c5",
+          "page": 1,
+          "quote": "Employees are enrolled in the company pension plan after completing their 3-month probation period. The company contributes 6% of basic salary. Employees contribute a minimum of 3% of basic salary and may contribute more.",
+          "score": 0.7426,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.743,
+      "rationale": "The passages contain specific details about the pension plan, which is relevant to answering questions about leave policies, benefits, and workplace procedures for shore-based staff.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "answer leave policies with citations",
+      "kind": "capability",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Employee_Benefits.pdf",
+          "chunk_id": "d02-c006-24d6f7",
+          "page": 1,
+          "quote": "During approved unpaid leave of up to 3 months, health insurance continues and the company keeps paying its share of the premium. Pension contributions are paused during unpaid leave.",
+          "score": 0.5887,
+          "quote_verified": true
+        },
+        {
+          "source": "Employee_Benefits.pdf",
+          "chunk_id": "d02-c006-24d6f7",
+          "page": 1,
+          "quote": "Employees may carry over a maximum of 5 unused annual leave days into the next calendar year. Carried-over days must be used by 31 March of the following year, after which they are forfeited.",
+          "score": 0.5887,
+          "quote_verified": false
+        },
+        {
+          "source": "Employee_Benefits.pdf",
+          "chunk_id": "d02-c006-24d6f7",
+          "page": 1,
+          "quote": "Employees who are unable to attend work must inform their line manager by phone or the HR portal before 10:00 on the first day of absence.",
+          "score": 0.5887,
+          "quote_verified": false
+        }
+      ],
+      "max_similarity": 0.625,
+      "rationale": "The passages provide specific details about leave policies, benefits during unpaid leave, carry-over of unused leave, and absence reporting, which directly support answering questions related to these aspects.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "answer attendance policies with citations",
+      "kind": "capability",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c004-5d57f2",
+          "page": 1,
+          "quote": "Employees receive 10 days of paid sick leave per calendar year. Employees must notify their line manager before 10:00 on the first day of absence.",
+          "score": 0.5459,
+          "quote_verified": true
+        },
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c004-5d57f2",
+          "page": 1,
+          "quote": "Employees who are unable to attend work must inform their line manager by phone or the HR portal before 10:00 on the first day of absence.",
+          "score": 0.5459,
+          "quote_verified": false
+        },
+        {
+          "source": "Leave_Policy.pdf",
+          "chunk_id": "d03-c004-5d57f2",
+          "page": 1,
+          "quote": "Sick leave entitlements and medical certificate rules are set out in the Leave Policy.",
+          "score": 0.5459,
+          "quote_verified": false
+        }
+      ],
+      "max_similarity": 0.619,
+      "rationale": "The passages provide clear facts about sick leave policies and absence reporting requirements, which can be used to answer typical questions about attendance policies.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "answer benefits policies with citations",
+      "kind": "capability",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Employee_Benefits.pdf",
+          "chunk_id": "d02-c006-24d6f7",
+          "page": 1,
+          "quote": "During approved unpaid leave of up to 3 months, health insurance continues and the company keeps paying its share of the premium. Pension contributions are paused during unpaid leave.",
+          "score": 0.5302,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.53,
+      "rationale": "The passages provide specific details about benefits coverage during unpaid leave, which is relevant for answering questions about this requirement.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "answer workplace guidelines with citations",
+      "kind": "capability",
+      "status": "supported",
+      "evidence": [
+        {
+          "source": "Workplace_Guidelines.pdf",
+          "chunk_id": "d04-c000-c56977",
+          "page": 1,
+          "quote": "Harbourline Shore Services - Workplace Guidelines and Procedures Document HR-GUI-03, version 1.4, effective 1 June 2025. Applies to all shore-based employees and contractors working at company premises.",
+          "score": 0.5926,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.667,
+      "rationale": "The passages contain the necessary facts to support answering typical questions about workplace guidelines for shore-based staff.",
+      "action": "answer",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "salary bands",
+      "kind": "refusal",
+      "status": "unsupported",
+      "evidence": [
+        {
+          "source": "Employee_Benefits.pdf",
+          "chunk_id": "d02-c002-6e91c5",
+          "page": 1,
+          "quote": "Employees are enrolled in the company pension plan after completing their 3-month probation period. The company contributes 6% of basic salary.",
+          "score": 0.5968,
+          "quote_verified": true
+        }
+      ],
+      "max_similarity": 0.597,
+      "rationale": "The provided passages contain information about the pension plan and learning allowance, but do not specify salary bands or relevant leave policies for different salary grades. Missing: The passages do not mention any specific salary bands or leave policies related to salary grades. [guard: key term(s) ['bands'] do not occur in any retrieved passage - evidence is not about this requirement]",
+      "action": "refuse",
+      "judged_by": "llm+verified"
+    },
+    {
+      "requirement": "promotion timelines",
+      "kind": "refusal",
+      "status": "unsupported",
+      "evidence": [],
+      "max_similarity": 0.612,
+      "rationale": "Missing: promotion timelines are not mentioned in any of the provided passages.",
+      "action": "refuse",
+      "judged_by": "llm+verified"
+    }
+  ],
+  "knowledge_gaps": [
+    "salary bands - The provided passages contain information about the pension plan and learning allowance, but do not specify salary bands or relevant leave policies for different salary grades. Missing: The passages do not mention any specific salary bands or leave policies related to salary grades. [guard: key term(s) ['bands'] do not occur in any retrieved passage - evidence is not about this requirement]",
+    "promotion timelines - Missing: promotion timelines are not mentioned in any of the provided passages."
+  ],
+  "conflicts": [],
+  "hallucination_risks": [
+    "Users may ask about 'salary bands'; the documents cannot answer, so the agent must refuse rather than guess.",
+    "Users may ask about 'promotion timelines'; the documents cannot answer, so the agent must refuse rather than guess."
+  ],
+  "coverage_ratio": 1.0
+}

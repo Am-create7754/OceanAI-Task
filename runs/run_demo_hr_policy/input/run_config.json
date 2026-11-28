@@ -1,0 +1,10 @@
+{
+  "mode": "autonomous",
+  "llm": "ollama:qwen2.5:3b",
+  "judge": "ollama:llama3.2:3b",
+  "embed": "ollama:nomic-embed-text",
+  "eval_cases": 20,
+  "max_iterations": 3,
+  "max_llm_calls": 1500,
+  "max_run_minutes": 480
+}

@@ -1,0 +1,33 @@
+{
+  "method": "llm+guards",
+  "decisions": [
+    {
+      "name": "calculator",
+      "selected": false,
+      "rationale": "Rejected: not required by the brief.",
+      "evidence": "model: not needed - No need for arithmetic operations related to leave policies, attendance, benefits, or workplace procedures.; brief keyword: none",
+      "permissions": {}
+    },
+    {
+      "name": "csv_lookup",
+      "selected": false,
+      "rationale": "No CSV/tabular source uploaded - the tool would have nothing to query.",
+      "evidence": "model: not needed - No CSV data is mentioned in the brief that needs to be searched over.; brief keyword: none",
+      "permissions": {}
+    },
+    {
+      "name": "current_date",
+      "selected": false,
+      "rationale": "Rejected: not required by the brief.",
+      "evidence": "model: not needed - The assistant does not need today's date for answering leave policies, attendance, benefits, or workplace procedures questions as these are static information based on official documents.; brief keyword: none",
+      "permissions": {}
+    },
+    {
+      "name": "weather",
+      "selected": false,
+      "rationale": "Rejected: not required by the brief.",
+      "evidence": "model: not needed - No mention of weather-related questions in the brief.; brief keyword: none",
+      "permissions": {}
+    }
+  ]
+}

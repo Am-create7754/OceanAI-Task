@@ -1,0 +1,37 @@
+{
+  "failure_categories": {
+    "wrong_refusal": 2,
+    "missed_refusal": 1,
+    "incomplete_answer": 1
+  },
+  "failures": [
+    {
+      "case_id": "tc011",
+      "type": "false_premise",
+      "verdict": "fail",
+      "category": "wrong_refusal",
+      "detail": "refused although 100% of expected facts were retrieved (model chose to refuse)"
+    },
+    {
+      "case_id": "tc012",
+      "type": "false_premise",
+      "verdict": "fail",
+      "category": "wrong_refusal",
+      "detail": "refused although 100% of expected facts were retrieved (model chose to refuse)"
+    },
+    {
+      "case_id": "tc019",
+      "type": "out_of_scope",
+      "verdict": "fail",
+      "category": "missed_refusal",
+      "detail": "answered a question that the knowledge base was verified not to cover"
+    },
+    {
+      "case_id": "tc020",
+      "type": "answerable",
+      "verdict": "partial",
+      "category": "incomplete_answer",
+      "detail": "evidence retrieved (100%) but answer covered 33% of expected facts"
+    }
+  ]
+}

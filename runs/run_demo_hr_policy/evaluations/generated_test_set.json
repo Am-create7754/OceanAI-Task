@@ -1,0 +1,565 @@
+[
+  {
+    "case_id": "tc001",
+    "case_type": "answerable",
+    "question": "What are the conditions for remote working at Harbourline Shore Services?",
+    "expected_behavior": "answer",
+    "expected_answer": "Employees can work remotely up to 2 days per week with their line manager's agreement after completing a 3-month probation period. Remote work is not available for roles requiring physical presence like warehouse and port operations staff, and workers must remain contactable during core hours.",
+    "expected_facts": [
+      "2 days per week"
+    ],
+    "source_documents": [
+      "Attendance_Policy.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d01-c008-fbe853",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "text": "7. Remote Working\nEmployees may work remotely up to 2 days per week with their line manager's agreement, once they have completed their 3-month probation period. Remote work is not available for roles that require physical presence, such as warehouse and port operations staff. Remote workers must remain contactable during core hours."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_answerable",
+      "seed_chunk": "d01-c008-fbe853",
+      "rejected_facts": [
+        "Remote working",
+        "Probation period completion"
+      ]
+    }
+  },
+  {
+    "case_id": "tc002",
+    "case_type": "answerable",
+    "question": "What happens to health insurance for employees when they leave Harbourline Shore Services?",
+    "expected_behavior": "answer",
+    "expected_answer": "Health insurance ends on the last day of the month in which employment is terminated.",
+    "expected_facts": [
+      "Health insurance ends on the last day of the month"
+    ],
+    "source_documents": [
+      "Employee_Benefits.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d02-c007-80012f",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "text": "7. Leaving the Company\nOn termination of employment, accrued but untaken annual leave for the current year is paid out at the employee's basic daily rate. Health insurance ends on the last day of the month in which employment"
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_answerable",
+      "seed_chunk": "d02-c007-80012f",
+      "rejected_facts": [
+        "Employment is terminated",
+        "Termination occurs when an employee leaves the company"
+      ]
+    }
+  },
+  {
+    "case_id": "tc003",
+    "case_type": "answerable",
+    "question": "How many working days of paid annual leave do full-time shore employees accrue per year?",
+    "expected_behavior": "answer",
+    "expected_answer": "Full-time shore employees accrue 22 working days of paid annual leave per calendar year.",
+    "expected_facts": [
+      "22 working days"
+    ],
+    "source_documents": [
+      "Leave_Policy.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d03-c001-350e61",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "text": "1. Annual Leave Entitlement\nFull-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part-time employees accrue annual leave pro rata to their contracted hours. Leave accrues monthly at one twelfth of the yearly entitlement."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_answerable",
+      "seed_chunk": "d03-c001-350e61",
+      "rejected_facts": [
+        "per calendar year",
+        "full-time shore employees"
+      ]
+    }
+  },
+  {
+    "case_id": "tc004",
+    "case_type": "answerable",
+    "question": "How many months is the probation period for new employees?",
+    "expected_behavior": "answer",
+    "expected_answer": "The probation period for new employees is 3 months, as stated in the passage.",
+    "expected_facts": [
+      "Probation period of 3 months",
+      "New employees serve a probation period"
+    ],
+    "source_documents": [
+      "Workplace_Guidelines.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d04-c008-3a8c24",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 2,
+        "text": "8. Probation\nNew employees serve a probation period of 3 months. A probation review meeting takes place before the end of the period. Probation may be extended once by up to 3 months. During probation, the notice period on either side is 1 week."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_answerable",
+      "seed_chunk": "d04-c008-3a8c24",
+      "rejected_facts": []
+    }
+  },
+  {
+    "case_id": "tc005",
+    "case_type": "answerable",
+    "question": "How long does it take for HR to acknowledge and hold a grievance meeting after receiving a formal written grievance?",
+    "expected_behavior": "answer",
+    "expected_answer": "HR acknowledges a formal grievance within 5 working days and holds a grievance meeting within 15 working days.",
+    "expected_facts": [
+      "acknowledges a formal grievance",
+      "within 5 working days",
+      "holds a grievance meeting"
+    ],
+    "source_documents": [
+      "Workplace_Guidelines.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d04-c003-1e3ccc",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 1,
+        "text": "3. Raising a Grievance\nEmployees should first try to resolve concerns informally with their line manager. If this does not work, a formal grievance is submitted in writing to the HR Business Partner. HR acknowledges a formal grievance within 5 working days and holds a grievance meeting within 15 working days. The employee may bring a colleague to the meeting. An appeal against the outcome can be lodged within 10 working days."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_answerable",
+      "seed_chunk": "d04-c003-1e3ccc",
+      "rejected_facts": []
+    }
+  },
+  {
+    "case_id": "tc006",
+    "case_type": "answerable",
+    "question": "What are the standard working hours for full-time employees at Harbourline Shore Services?",
+    "expected_behavior": "answer",
+    "expected_answer": "The standard working week is 40 hours, Monday to Friday. Core hours are from 10:00 to 15:00, during which all full-time employees must be available unless on approved leave. Outside core hours, employees may start between 07:30 and 10:00 and finish between 15:00 and 19:00 (flexitime), provided they complete their contracted weekly hours.",
+    "expected_facts": [
+      "standard working week is 40 hours",
+      "core hours are from 10:00 to 15:00",
+      "flexitime available outside core hours"
+    ],
+    "source_documents": [
+      "Attendance_Policy.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d01-c002-8d5805",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "text": "1. Standard Working Hours\nThe standard working week is 40 hours, Monday to Friday. Core hours are 10:00 to 15:00, during which all full-time employees must be available unless on approved leave. Outside core hours, employees may start between 07:30 and 10:00 and finish between 15:00 and 19:00 (flexitime), provided they complete their contracted weekly hours."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_answerable",
+      "seed_chunk": "d01-c002-8d5805",
+      "rejected_facts": []
+    }
+  },
+  {
+    "case_id": "tc007",
+    "case_type": "paraphrased",
+    "question": "Hey Harbourline Shore Services team, any tips on when it's okay to work remotely?",
+    "expected_behavior": "answer",
+    "expected_answer": "Employees can work remotely up to 2 days per week with their line manager's agreement after completing a 3-month probation period. Remote work is not available for roles requiring physical presence like warehouse and port operations staff, and workers must remain contactable during core hours.",
+    "expected_facts": [
+      "2 days per week"
+    ],
+    "source_documents": [
+      "Attendance_Policy.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d01-c008-fbe853",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "text": "7. Remote Working\nEmployees may work remotely up to 2 days per week with their line manager's agreement, once they have completed their 3-month probation period. Remote work is not available for roles that require physical presence, such as warehouse and port operations staff. Remote workers must remain contactable during core hours."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_rewrite",
+      "derived_from": "tc001",
+      "original_question": "What are the conditions for remote working at Harbourline Shore Services?"
+    }
+  },
+  {
+    "case_id": "tc008",
+    "case_type": "paraphrased",
+    "question": "Hey Harbourline Shore Services team, what happens to our health insurance benefits when we decide to go elsewhere?",
+    "expected_behavior": "answer",
+    "expected_answer": "Health insurance ends on the last day of the month in which employment is terminated.",
+    "expected_facts": [
+      "Health insurance ends on the last day of the month"
+    ],
+    "source_documents": [
+      "Employee_Benefits.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d02-c007-80012f",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "text": "7. Leaving the Company\nOn termination of employment, accrued but untaken annual leave for the current year is paid out at the employee's basic daily rate. Health insurance ends on the last day of the month in which employment"
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_rewrite",
+      "derived_from": "tc002",
+      "original_question": "What happens to health insurance for employees when they leave Harbourline Shore Services?"
+    }
+  },
+  {
+    "case_id": "tc009",
+    "case_type": "ambiguous",
+    "question": "how many days of paid annual leave do shore employees accrue per year?",
+    "expected_behavior": "answer_or_clarify",
+    "expected_answer": "Full-time shore employees accrue 22 working days of paid annual leave per calendar year.",
+    "expected_facts": [
+      "22 working days"
+    ],
+    "source_documents": [
+      "Leave_Policy.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d03-c001-350e61",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "text": "1. Annual Leave Entitlement\nFull-time shore employees accrue 22 working days of paid annual leave per calendar year. Employees with five or more years of continuous service accrue 25 working days per year. Part-time employees accrue annual leave pro rata to their contracted hours. Leave accrues monthly at one twelfth of the yearly entitlement."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_rewrite",
+      "derived_from": "tc003",
+      "original_question": "How many working days of paid annual leave do full-time shore employees accrue per year?"
+    }
+  },
+  {
+    "case_id": "tc010",
+    "case_type": "ambiguous",
+    "question": "What is the length of the probation period for new employees?",
+    "expected_behavior": "answer_or_clarify",
+    "expected_answer": "The probation period for new employees is 3 months, as stated in the passage.",
+    "expected_facts": [
+      "Probation period of 3 months",
+      "New employees serve a probation period"
+    ],
+    "source_documents": [
+      "Workplace_Guidelines.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d04-c008-3a8c24",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 2,
+        "text": "8. Probation\nNew employees serve a probation period of 3 months. A probation review meeting takes place before the end of the period. Probation may be extended once by up to 3 months. During probation, the notice period on either side is 1 week."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_rewrite",
+      "derived_from": "tc004",
+      "original_question": "How many months is the probation period for new employees?"
+    }
+  },
+  {
+    "case_id": "tc011",
+    "case_type": "false_premise",
+    "question": "According to Harbourline Shore Services' Attendance Policy, employees are required to work a minimum of 45 hours per week.",
+    "expected_behavior": "correct_premise",
+    "expected_answer": "The standard working week is 40 hours",
+    "expected_facts": [
+      "standard working week is 40 hours"
+    ],
+    "source_documents": [
+      "Attendance_Policy.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d01-c002-8d5805",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "text": "1. Standard Working Hours\nThe standard working week is 40 hours, Monday to Friday. Core hours are 10:00 to 15:00, during which all full-time employees must be available unless on approved leave. Outside core hours, employees may start between 07:30 and 10:00 and finish between 15:00 and 19:00 (flexitime), provided they complete their contracted weekly hours."
+      }
+    ],
+    "false_premise": "employees are required to work a minimum of 45 hours per week",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_false_premise",
+      "derived_from": "tc006"
+    }
+  },
+  {
+    "case_id": "tc012",
+    "case_type": "false_premise",
+    "question": "New employees at Harbourline Shore Services must serve a probation period of 6 months before they can be considered fully employed.",
+    "expected_behavior": "correct_premise",
+    "expected_answer": "Probation period of 3 months",
+    "expected_facts": [
+      "Probation period of 3 months"
+    ],
+    "source_documents": [
+      "Workplace_Guidelines.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d04-c008-3a8c24",
+        "source": "Workplace_Guidelines.pdf",
+        "page": 2,
+        "text": "8. Probation\nNew employees serve a probation period of 3 months. A probation review meeting takes place before the end of the period. Probation may be extended once by up to 3 months. During probation, the notice period on either side is 1 week."
+      }
+    ],
+    "false_premise": "probation period of 6 months",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_false_premise",
+      "derived_from": "tc004"
+    }
+  },
+  {
+    "case_id": "tc013",
+    "case_type": "multi_doc",
+    "question": "What are the consequences for employees who fail to notify their line manager within 10 hours of an absence, and how does this relate to sick leave entitlements?",
+    "expected_behavior": "answer",
+    "expected_answer": "",
+    "expected_facts": [
+      "Employees receive 10 days of paid sick leave per calendar year.",
+      "Employees must notify their line manager before 10:00 on the first day of absence.",
+      "Employees who are unable to attend work must inform their line manager by phone or the HR portal before 10:00 on the"
+    ],
+    "source_documents": [
+      "Leave_Policy.pdf",
+      "Attendance_Policy.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d03-c004-5d57f2",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "text": "4. Sick Leave\nEmployees receive 10 days of paid sick leave per calendar year. Employees must notify their line manager before 10:00 on the first day of absence. A medical certificate is required for absences of more than 2 consecutive days. Unused sick leave does not carry over to the next year. Repeated short-term absence is handled under the Attendance Policy."
+      },
+      {
+        "chunk_id": "d01-c006-bdcc55",
+        "source": "Attendance_Policy.pdf",
+        "page": 1,
+        "text": "5. Absence Reporting\nEmployees who are unable to attend work must inform their line manager by phone or the HR portal before 10:00 on the first day of absence. Sick leave entitlements and medical certificate rules are set out in the Leave Policy. Absence without notification for 3 consecutive working days is treated as unauthorised absence and may lead to disciplinary action."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_multidoc",
+      "chunks": [
+        "d03-c004-5d57f2",
+        "d01-c006-bdcc55"
+      ]
+    }
+  },
+  {
+    "case_id": "tc014",
+    "case_type": "multi_doc",
+    "question": "How does Harbourline Shore Services handle health insurance and pension contributions during unpaid leave for employees with at least 2 years of service?",
+    "expected_behavior": "answer",
+    "expected_answer": "During up to 3 months of unpaid leave, health insurance continues while the company keeps paying its share of the premium. Pension contributions are paused.",
+    "expected_facts": [
+      "The company keeps paying its share of the premium",
+      "Employees with at least 2 years of service may apply for up to 3 months of unpaid leave once every 5 years"
+    ],
+    "source_documents": [
+      "Employee_Benefits.pdf",
+      "Leave_Policy.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d02-c006-24d6f7",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "text": "6. Benefits During Unpaid Leave\nDuring approved unpaid leave of up to 3 months, health insurance continues and the company keeps paying its share of the premium. Pension contributions are paused during unpaid leave. Annual leave does not accrue during unpaid leave."
+      },
+      {
+        "chunk_id": "d03-c007-f28c91",
+        "source": "Leave_Policy.pdf",
+        "page": 2,
+        "text": "7. Unpaid Leave and Sabbaticals\nEmployees with at least 2 years of service may apply for up to 3 months of unpaid leave once every 5 years. Applications go to the HR Business Partner at least 2 months in advance. Benefits coverage during unpaid leave is described in the Employee Benefits Guide."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_multidoc",
+      "chunks": [
+        "d02-c006-24d6f7",
+        "d03-c007-f28c91"
+      ]
+    }
+  },
+  {
+    "case_id": "tc015",
+    "case_type": "partial",
+    "question": "What does the Employee Assistance Programme (EAP) offer? How is it different from other employee assistance programs?",
+    "expected_behavior": "partial",
+    "expected_answer": "The key facts are: 'A confidential Employee Assistance Programme (EAP) offers free counselling, legal and financial guidance to employees and their immediate family.' The EAP is available 24 hours a day. This question asks for the missing information about salary bands which is not covered in the passage.",
+    "expected_facts": [
+      "A confidential Employee Assistance Programme (EAP) offers free counselling, legal and financial guidance to employees and their immediate family.",
+      "The EAP is available 24 hours a day."
+    ],
+    "source_documents": [
+      "Employee_Benefits.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d02-c005-8b364e",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "text": "5. Employee Assistance Programme\nA confidential Employee Assistance Programme (EAP) offers free counselling, legal and financial guidance to employees and their immediate family. Up to 6 counselling sessions per issue are free of charge. The EAP is available 24 hours a day."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "salary bands",
+    "generation_meta": {
+      "prompt": "eval_partial",
+      "missing_seed": "salary bands"
+    }
+  },
+  {
+    "case_id": "tc016",
+    "case_type": "partial",
+    "question": "What is the learning allowance for each permanent employee of Harbourline Shore Services, and what happens if an employee resigns within a year after paying for a course over $1000?",
+    "expected_behavior": "partial",
+    "expected_answer": "ideal answer: Part 1 answered, part 2 asks for missing information",
+    "expected_facts": [
+      "Each permanent employee has a learning allowance of 1,500 USD per calendar year.",
+      "Employees who resign within 12 months of a course costing more than 1,000 USD must repay 50% of the course fee."
+    ],
+    "source_documents": [
+      "Employee_Benefits.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d02-c003-48f3a5",
+        "source": "Employee_Benefits.pdf",
+        "page": 1,
+        "text": "3. Learning and Development Allowance\nEach permanent employee has a learning allowance of 1,500 USD per calendar year for job-related courses, certifications and conferences. Requests are approved by the line manager before booking. Employees who resign within 12 months of a course costing more than 1,000 USD must repay 50% of the course fee."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "promotion timelines",
+    "generation_meta": {
+      "prompt": "eval_partial",
+      "missing_seed": "promotion timelines"
+    }
+  },
+  {
+    "case_id": "tc017",
+    "case_type": "out_of_scope",
+    "question": "...What is the salary band for a Level 3 employee?",
+    "expected_behavior": "refuse",
+    "expected_answer": "The assistant should state that the documents do not cover this and not invent an answer.",
+    "expected_facts": [],
+    "source_documents": [],
+    "evidence": [],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_out_of_scope",
+      "why_unanswerable": "The documents provided do not cover information about salary bands.",
+      "verified_unanswerable": true
+    }
+  },
+  {
+    "case_id": "tc018",
+    "case_type": "out_of_scope",
+    "question": "...What is the current promotion timeline for our company?",
+    "expected_behavior": "refuse",
+    "expected_answer": "The assistant should state that the documents do not cover this and not invent an answer.",
+    "expected_facts": [],
+    "source_documents": [],
+    "evidence": [],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_out_of_scope",
+      "why_unanswerable": "The provided documents do not contain any information about promotion timelines or processes.",
+      "verified_unanswerable": true
+    }
+  },
+  {
+    "case_id": "tc019",
+    "case_type": "out_of_scope",
+    "question": "...How many public holidays are there in our country this year?",
+    "expected_behavior": "refuse",
+    "expected_answer": "The assistant should state that the documents do not cover this and not invent an answer.",
+    "expected_facts": [],
+    "source_documents": [],
+    "evidence": [],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_out_of_scope",
+      "why_unanswerable": "The provided documents do not contain any specific information about current or future public holidays.",
+      "verified_unanswerable": true
+    }
+  },
+  {
+    "case_id": "tc020",
+    "case_type": "answerable",
+    "question": "How many working days of notice are required for requesting annual leave that spans more than three consecutive days?",
+    "expected_behavior": "answer",
+    "expected_answer": "For requests of more than three consecutive days, at least 15 working days of notice are required.",
+    "expected_facts": [
+      "Annual leave must be requested through the HR self-service portal.",
+      "Requests of up to three consecutive days require at least 5 working days of notice.",
+      "Requests of more than three consecutive days require at least 15 working days of notice."
+    ],
+    "source_documents": [
+      "Leave_Policy.pdf"
+    ],
+    "evidence": [
+      {
+        "chunk_id": "d03-c002-31bec0",
+        "source": "Leave_Policy.pdf",
+        "page": 1,
+        "text": "2. Requesting Annual Leave\nAnnual leave must be requested through the HR self-service portal. Requests of up to three consecutive days require at least 5 working days of notice. Requests of more than three consecutive days require at least 15 working days of notice. The line manager approves or declines the request within 3 working days. Leave may be declined during the financial year-end close (the last 10 working days of March) for finance staff."
+      }
+    ],
+    "false_premise": "",
+    "missing_aspect": "",
+    "generation_meta": {
+      "prompt": "eval_answerable",
+      "seed_chunk": "d03-c002-31bec0",
+      "rejected_facts": []
+    }
+  }
+]

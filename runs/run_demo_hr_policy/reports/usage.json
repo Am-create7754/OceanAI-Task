@@ -1,0 +1,63 @@
+{
+  "calls": 123,
+  "tokens_in": 133379,
+  "tokens_out": 10506,
+  "llm_seconds": 7691.0,
+  "wall_seconds": 7956.2,
+  "by_purpose": {
+    "intake": {
+      "calls": 1,
+      "tokens_in": 1525,
+      "tokens_out": 454,
+      "seconds": 361.5
+    },
+    "groundability": {
+      "calls": 20,
+      "tokens_in": 13740,
+      "tokens_out": 2900,
+      "seconds": 1193.0
+    },
+    "tool_selection": {
+      "calls": 1,
+      "tokens_in": 603,
+      "tokens_out": 170,
+      "seconds": 65.1
+    },
+    "agent_generation": {
+      "calls": 1,
+      "tokens_in": 516,
+      "tokens_out": 396,
+      "seconds": 89.6
+    },
+    "eval_generation": {
+      "calls": 20,
+      "tokens_in": 5227,
+      "tokens_out": 1918,
+      "seconds": 1198.9
+    },
+    "eval_verification": {
+      "calls": 7,
+      "tokens_in": 3408,
+      "tokens_out": 158,
+      "seconds": 271.1
+    },
+    "judge": {
+      "calls": 14,
+      "tokens_in": 11240,
+      "tokens_out": 990,
+      "seconds": 832.1
+    },
+    "agent_answer": {
+      "calls": 56,
+      "tokens_in": 95558,
+      "tokens_out": 3350,
+      "seconds": 3546.0
+    },
+    "optimizer_critic": {
+      "calls": 3,
+      "tokens_in": 1562,
+      "tokens_out": 170,
+      "seconds": 133.8
+    }
+  }
+}

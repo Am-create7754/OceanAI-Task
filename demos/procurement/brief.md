@@ -1,0 +1,1 @@
+Create an assistant for procurement staff that helps identify spare parts, search the parts catalogue, answer supplier-related questions, and explain procurement policy, including working out order totals from catalogue prices. It must not invent stock availability, prices, or supplier information. Staff will also ask whether parts are in stock right now.
