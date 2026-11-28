@@ -10,6 +10,17 @@ from pydantic import BaseModel
 from forgeai.storage.db import Database
 
 
+def _plain(data: Any) -> Any:
+    """Recursively convert pydantic models nested in dicts/lists (e.g. {"initial": Scorecard}) to JSON data."""
+    if isinstance(data, BaseModel):
+        return data.model_dump(mode="json")
+    if isinstance(data, dict):
+        return {k: _plain(v) for k, v in data.items()}
+    if isinstance(data, (list, tuple)):
+        return [_plain(v) for v in data]
+    return data
+
+
 class ArtifactStore:
     def __init__(self, run_dir: Path, run_id: str, db: Optional[Database] = None):
         self.root = Path(run_dir)
@@ -33,12 +44,7 @@ class ArtifactStore:
         return p
 
     def write_json(self, rel: str, data: Any, kind: str = "json") -> Path:
-        if isinstance(data, BaseModel):
-            payload = data.model_dump(mode="json")
-        elif isinstance(data, list) and data and isinstance(data[0], BaseModel):
-            payload = [d.model_dump(mode="json") for d in data]
-        else:
-            payload = data
+        payload = _plain(data)
         p = self.path(rel)
         p.write_text(json.dumps(payload, indent=2, ensure_ascii=False, default=str), encoding="utf-8")
         self._register(rel, kind)

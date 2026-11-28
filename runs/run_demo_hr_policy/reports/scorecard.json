@@ -1,10 +1,356 @@
 {
-  "initial": "iteration=0 label='initial' overall=0.9073 pass_rate=0.8 metrics={'correctness': 0.9706, 'completeness': 0.8824, 'groundedness': 0.965, 'citation': 0.8824, 'refusal': 0.85, 'retrieval': 1.0} total=20 passed=16 partial=1 failed=3 refused_correctly=2 refused_incorrectly=2 missed_refusals=1 by_type={'answerable': {'n': 7.0, 'passed': 6.0, 'pass_rate': 0.857, 'avg_score': 0.961}, 'paraphrased': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 1.0}, 'ambiguous': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 1.0}, 'false_premise': {'n': 2.0, 'passed': 0.0, 'pass_rate': 0.0, 'avg_score': 0.7}, 'multi_doc': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 1.0}, 'partial': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 0.925}, 'out_of_scope': {'n': 3.0, 'passed': 2.0, 'pass_rate': 0.667, 'avg_score': 0.724}} failure_categories={'wrong_refusal': 2, 'missed_refusal': 1, 'incomplete_answer': 1}",
+  "initial": {
+    "iteration": 0,
+    "label": "initial",
+    "overall": 0.9073,
+    "pass_rate": 0.8,
+    "metrics": {
+      "correctness": 0.9706,
+      "completeness": 0.8824,
+      "groundedness": 0.965,
+      "citation": 0.8824,
+      "refusal": 0.85,
+      "retrieval": 1.0
+    },
+    "total": 20,
+    "passed": 16,
+    "partial": 1,
+    "failed": 3,
+    "refused_correctly": 2,
+    "refused_incorrectly": 2,
+    "missed_refusals": 1,
+    "by_type": {
+      "answerable": {
+        "n": 7.0,
+        "passed": 6.0,
+        "pass_rate": 0.857,
+        "avg_score": 0.961
+      },
+      "paraphrased": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0
+      },
+      "ambiguous": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0
+      },
+      "false_premise": {
+        "n": 2.0,
+        "passed": 0.0,
+        "pass_rate": 0.0,
+        "avg_score": 0.7
+      },
+      "multi_doc": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0
+      },
+      "partial": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 0.925
+      },
+      "out_of_scope": {
+        "n": 3.0,
+        "passed": 2.0,
+        "pass_rate": 0.667,
+        "avg_score": 0.724
+      }
+    },
+    "failure_categories": {
+      "wrong_refusal": 2,
+      "missed_refusal": 1,
+      "incomplete_answer": 1
+    }
+  },
   "iterations": [
-    "iteration=1 label='iter 1' overall=0.8742 pass_rate=0.8 metrics={'correctness': 0.8676, 'completeness': 0.7941, 'groundedness': 0.965, 'citation': 0.8824, 'refusal': 0.85, 'retrieval': 1.0} total=20 passed=16 partial=1 failed=3 refused_correctly=2 refused_incorrectly=2 missed_refusals=1 by_type={'answerable': {'n': 7.0, 'passed': 6.0, 'pass_rate': 0.857, 'avg_score': 0.961}, 'paraphrased': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 1.0}, 'ambiguous': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 1.0}, 'false_premise': {'n': 2.0, 'passed': 0.0, 'pass_rate': 0.0, 'avg_score': 0.5}, 'multi_doc': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 0.869}, 'partial': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 0.925}, 'out_of_scope': {'n': 3.0, 'passed': 2.0, 'pass_rate': 0.667, 'avg_score': 0.724}} failure_categories={'wrong_refusal': 2, 'missed_refusal': 1, 'incomplete_answer': 1}",
-    "iteration=2 label='iter 2' overall=0.8804 pass_rate=0.8 metrics={'correctness': 0.8971, 'completeness': 0.7941, 'groundedness': 0.965, 'citation': 0.8824, 'refusal': 0.85, 'retrieval': 1.0} total=20 passed=16 partial=1 failed=3 refused_correctly=2 refused_incorrectly=2 missed_refusals=1 by_type={'answerable': {'n': 7.0, 'passed': 6.0, 'pass_rate': 0.857, 'avg_score': 0.961}, 'paraphrased': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 1.0}, 'ambiguous': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 1.0}, 'false_premise': {'n': 2.0, 'passed': 0.0, 'pass_rate': 0.0, 'avg_score': 0.5}, 'multi_doc': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 0.931}, 'partial': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 0.925}, 'out_of_scope': {'n': 3.0, 'passed': 2.0, 'pass_rate': 0.667, 'avg_score': 0.724}} failure_categories={'wrong_refusal': 2, 'missed_refusal': 1, 'incomplete_answer': 1}"
+    {
+      "iteration": 1,
+      "label": "iter 1",
+      "overall": 0.8742,
+      "pass_rate": 0.8,
+      "metrics": {
+        "correctness": 0.8676,
+        "completeness": 0.7941,
+        "groundedness": 0.965,
+        "citation": 0.8824,
+        "refusal": 0.85,
+        "retrieval": 1.0
+      },
+      "total": 20,
+      "passed": 16,
+      "partial": 1,
+      "failed": 3,
+      "refused_correctly": 2,
+      "refused_incorrectly": 2,
+      "missed_refusals": 1,
+      "by_type": {
+        "answerable": {
+          "n": 7.0,
+          "passed": 6.0,
+          "pass_rate": 0.857,
+          "avg_score": 0.961
+        },
+        "paraphrased": {
+          "n": 2.0,
+          "passed": 2.0,
+          "pass_rate": 1.0,
+          "avg_score": 1.0
+        },
+        "ambiguous": {
+          "n": 2.0,
+          "passed": 2.0,
+          "pass_rate": 1.0,
+          "avg_score": 1.0
+        },
+        "false_premise": {
+          "n": 2.0,
+          "passed": 0.0,
+          "pass_rate": 0.0,
+          "avg_score": 0.5
+        },
+        "multi_doc": {
+          "n": 2.0,
+          "passed": 2.0,
+          "pass_rate": 1.0,
+          "avg_score": 0.869
+        },
+        "partial": {
+          "n": 2.0,
+          "passed": 2.0,
+          "pass_rate": 1.0,
+          "avg_score": 0.925
+        },
+        "out_of_scope": {
+          "n": 3.0,
+          "passed": 2.0,
+          "pass_rate": 0.667,
+          "avg_score": 0.724
+        }
+      },
+      "failure_categories": {
+        "wrong_refusal": 2,
+        "missed_refusal": 1,
+        "incomplete_answer": 1
+      }
+    },
+    {
+      "iteration": 2,
+      "label": "iter 2",
+      "overall": 0.8804,
+      "pass_rate": 0.8,
+      "metrics": {
+        "correctness": 0.8971,
+        "completeness": 0.7941,
+        "groundedness": 0.965,
+        "citation": 0.8824,
+        "refusal": 0.85,
+        "retrieval": 1.0
+      },
+      "total": 20,
+      "passed": 16,
+      "partial": 1,
+      "failed": 3,
+      "refused_correctly": 2,
+      "refused_incorrectly": 2,
+      "missed_refusals": 1,
+      "by_type": {
+        "answerable": {
+          "n": 7.0,
+          "passed": 6.0,
+          "pass_rate": 0.857,
+          "avg_score": 0.961
+        },
+        "paraphrased": {
+          "n": 2.0,
+          "passed": 2.0,
+          "pass_rate": 1.0,
+          "avg_score": 1.0
+        },
+        "ambiguous": {
+          "n": 2.0,
+          "passed": 2.0,
+          "pass_rate": 1.0,
+          "avg_score": 1.0
+        },
+        "false_premise": {
+          "n": 2.0,
+          "passed": 0.0,
+          "pass_rate": 0.0,
+          "avg_score": 0.5
+        },
+        "multi_doc": {
+          "n": 2.0,
+          "passed": 2.0,
+          "pass_rate": 1.0,
+          "avg_score": 0.931
+        },
+        "partial": {
+          "n": 2.0,
+          "passed": 2.0,
+          "pass_rate": 1.0,
+          "avg_score": 0.925
+        },
+        "out_of_scope": {
+          "n": 3.0,
+          "passed": 2.0,
+          "pass_rate": 0.667,
+          "avg_score": 0.724
+        }
+      },
+      "failure_categories": {
+        "wrong_refusal": 2,
+        "missed_refusal": 1,
+        "incomplete_answer": 1
+      }
+    }
   ],
-  "best_during_optimization": "iteration=0 label='initial' overall=0.9073 pass_rate=0.8 metrics={'correctness': 0.9706, 'completeness': 0.8824, 'groundedness': 0.965, 'citation': 0.8824, 'refusal': 0.85, 'retrieval': 1.0} total=20 passed=16 partial=1 failed=3 refused_correctly=2 refused_incorrectly=2 missed_refusals=1 by_type={'answerable': {'n': 7.0, 'passed': 6.0, 'pass_rate': 0.857, 'avg_score': 0.961}, 'paraphrased': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 1.0}, 'ambiguous': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 1.0}, 'false_premise': {'n': 2.0, 'passed': 0.0, 'pass_rate': 0.0, 'avg_score': 0.7}, 'multi_doc': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 1.0}, 'partial': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 0.925}, 'out_of_scope': {'n': 3.0, 'passed': 2.0, 'pass_rate': 0.667, 'avg_score': 0.724}} failure_categories={'wrong_refusal': 2, 'missed_refusal': 1, 'incomplete_answer': 1}",
-  "final": "iteration=0 label='initial' overall=0.9073 pass_rate=0.8 metrics={'correctness': 0.9706, 'completeness': 0.8824, 'groundedness': 0.965, 'citation': 0.8824, 'refusal': 0.85, 'retrieval': 1.0} total=20 passed=16 partial=1 failed=3 refused_correctly=2 refused_incorrectly=2 missed_refusals=1 by_type={'answerable': {'n': 7.0, 'passed': 6.0, 'pass_rate': 0.857, 'avg_score': 0.961}, 'paraphrased': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 1.0}, 'ambiguous': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 1.0}, 'false_premise': {'n': 2.0, 'passed': 0.0, 'pass_rate': 0.0, 'avg_score': 0.7}, 'multi_doc': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 1.0}, 'partial': {'n': 2.0, 'passed': 2.0, 'pass_rate': 1.0, 'avg_score': 0.925}, 'out_of_scope': {'n': 3.0, 'passed': 2.0, 'pass_rate': 0.667, 'avg_score': 0.724}} failure_categories={'wrong_refusal': 2, 'missed_refusal': 1, 'incomplete_answer': 1}",
-  "confirmation_run": false
+  "best_during_optimization": {
+    "iteration": 0,
+    "label": "initial",
+    "overall": 0.9073,
+    "pass_rate": 0.8,
+    "metrics": {
+      "correctness": 0.9706,
+      "completeness": 0.8824,
+      "groundedness": 0.965,
+      "citation": 0.8824,
+      "refusal": 0.85,
+      "retrieval": 1.0
+    },
+    "total": 20,
+    "passed": 16,
+    "partial": 1,
+    "failed": 3,
+    "refused_correctly": 2,
+    "refused_incorrectly": 2,
+    "missed_refusals": 1,
+    "by_type": {
+      "answerable": {
+        "n": 7.0,
+        "passed": 6.0,
+        "pass_rate": 0.857,
+        "avg_score": 0.961
+      },
+      "paraphrased": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0
+      },
+      "ambiguous": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0
+      },
+      "false_premise": {
+        "n": 2.0,
+        "passed": 0.0,
+        "pass_rate": 0.0,
+        "avg_score": 0.7
+      },
+      "multi_doc": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0
+      },
+      "partial": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 0.925
+      },
+      "out_of_scope": {
+        "n": 3.0,
+        "passed": 2.0,
+        "pass_rate": 0.667,
+        "avg_score": 0.724
+      }
+    },
+    "failure_categories": {
+      "wrong_refusal": 2,
+      "missed_refusal": 1,
+      "incomplete_answer": 1
+    }
+  },
+  "final": {
+    "iteration": 99,
+    "label": "final",
+    "overall": 0.9073,
+    "pass_rate": 0.8,
+    "metrics": {
+      "correctness": 0.9706,
+      "completeness": 0.8824,
+      "groundedness": 0.965,
+      "citation": 0.8824,
+      "refusal": 0.85,
+      "retrieval": 1.0
+    },
+    "total": 20,
+    "passed": 16,
+    "partial": 1,
+    "failed": 3,
+    "refused_correctly": 2,
+    "refused_incorrectly": 2,
+    "missed_refusals": 1,
+    "by_type": {
+      "answerable": {
+        "n": 7.0,
+        "passed": 6.0,
+        "pass_rate": 0.857,
+        "avg_score": 0.961
+      },
+      "paraphrased": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0
+      },
+      "ambiguous": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0
+      },
+      "false_premise": {
+        "n": 2.0,
+        "passed": 0.0,
+        "pass_rate": 0.0,
+        "avg_score": 0.7
+      },
+      "multi_doc": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 1.0
+      },
+      "partial": {
+        "n": 2.0,
+        "passed": 2.0,
+        "pass_rate": 1.0,
+        "avg_score": 0.925
+      },
+      "out_of_scope": {
+        "n": 3.0,
+        "passed": 2.0,
+        "pass_rate": 0.667,
+        "avg_score": 0.724
+      }
+    },
+    "failure_categories": {
+      "wrong_refusal": 2,
+      "missed_refusal": 1,
+      "incomplete_answer": 1
+    }
+  },
+  "confirmation_run": false,
+  "note": "recomputed from per-case result files (repair of an earlier serialisation bug)"
 }
