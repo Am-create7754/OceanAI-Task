@@ -26,7 +26,6 @@ CSS = f"""
 html, body, [class*="css"], .stMarkdown, .stText {{ font-family: 'Inter', system-ui, sans-serif; }}
 code, pre, .mono {{ font-family: 'JetBrains Mono', ui-monospace, monospace !important; }}
 .block-container {{ padding-top: 4.5rem; padding-bottom: 3rem; max-width: 1320px; }}
-[data-testid="stSidebar"] {{ background: #0a1020; border-right: 1px solid {BORDER}; }}
 [data-testid="stSidebar"] .stMarkdown p {{ color: {MUTED}; }}
 h1, h2, h3 {{ letter-spacing: -0.01em; }}
 h1 {{ font-weight: 700; font-size: 1.75rem !important; }}
@@ -107,13 +106,30 @@ a[data-testid="stPageLink-NavLink"]:hover {{ border-color: {ACCENT}; background:
 .fg-flow .l {{ color: {TEXT}; font-size: .86rem; font-weight: 600; margin-top: 2px; }}
 .fg-flow .d {{ color: {MUTED}; font-size: .75rem; margin-top: 2px; line-height: 1.35; }}
 
-/* floating sidebar: overlays the page instead of pushing it, so the main area always uses the full width */
-section[data-testid="stSidebar"] {{ position: fixed !important; top: 0; left: 0; bottom: 0; height: 100vh !important; z-index: 999990;
-    box-shadow: 12px 0 40px rgba(0,0,0,.55); }}
-section[data-testid="stSidebar"][aria-expanded="false"] {{ box-shadow: none; }}
+/* glass sidebar: a slim, see-through panel that blends into the page instead of a solid block.
+   It still pushes the page when open (Streamlit default) and gives the full width back when closed. */
+section[data-testid="stSidebar"] {{
+    background: linear-gradient(180deg, rgba(56,189,248,.045), rgba(11,18,32,.12) 40%, rgba(11,18,32,.04)) !important;
+    backdrop-filter: blur(16px) saturate(140%); -webkit-backdrop-filter: blur(16px) saturate(140%);
+    border-right: 1px solid rgba(148,180,230,.10) !important; }}
+section[data-testid="stSidebar"][data-collapsed="false"] {{ min-width: 250px !important; max-width: 250px !important; width: 250px !important; }}
+[data-testid="stSidebarContent"] {{ background: transparent !important; }}
 [data-testid="stSidebarResizeHandle"] {{ display: none; }}
-[data-testid="stMain"] {{ margin-left: 0 !important; }}
-.stMain iframe[height="0"], div[data-testid="stIFrame"]:has(iframe[height="0"]) {{ position: absolute; width: 0; height: 0; border: 0; }}
+[data-testid="stSidebarHeader"] {{ padding-bottom: .4rem; }}
+/* section labels: small, quiet */
+[data-testid="stNavSectionHeader"] {{ color: rgba(139,154,180,.75) !important; font-size: .68rem !important; font-weight: 600 !important;
+    text-transform: uppercase; letter-spacing: .12em; margin: 14px 0 4px 6px !important; }}
+[data-testid="stNavSectionHeader"] * {{ font-size: .68rem !important; color: rgba(139,154,180,.75) !important; }}
+/* nav links: transparent until hovered; the current page gets a slim cyan bar */
+[data-testid="stSidebarNavLink"] {{ background: transparent !important; border-radius: 8px; border-left: 2px solid transparent;
+    padding-top: 6px !important; padding-bottom: 6px !important; transition: background .15s ease, border-color .15s ease; }}
+[data-testid="stSidebarNavLink"] span {{ color: rgba(203,213,230,.78) !important; font-size: .9rem; }}
+[data-testid="stSidebarNavLink"]:hover {{ background: rgba(56,189,248,.06) !important; }}
+[data-testid="stSidebarNavLink"]:hover span {{ color: {TEXT} !important; }}
+[data-testid="stSidebarNavLink"][aria-current="page"] {{ background: rgba(56,189,248,.09) !important; border-left-color: {ACCENT}; }}
+[data-testid="stSidebarNavLink"][aria-current="page"] span {{ color: {TEXT} !important; font-weight: 600; }}
+[data-testid="stSidebarNavSeparator"] {{ border-color: rgba(148,180,230,.08) !important; }}
+[data-testid="stSidebarUserContent"] {{ padding-top: .5rem; }}
 
 /* sidebar brand */
 .fg-brand {{ display: flex; align-items: center; gap: 10px; padding: 2px 0 10px; }}
@@ -121,7 +137,7 @@ section[data-testid="stSidebar"][aria-expanded="false"] {{ box-shadow: none; }}
                   display: flex; align-items: center; justify-content: center; color: #06101f; font-weight: 800; font-size: 1rem; }}
 .fg-brand .nm {{ color: {TEXT}; font-weight: 700; font-size: 1.02rem; line-height: 1.1; }}
 .fg-brand .tg {{ color: {MUTED}; font-size: .74rem; }}
-.fg-side-note {{ color: {MUTED}; font-size: .76rem; line-height: 1.45; border-top: 1px solid {BORDER}; padding-top: 10px; margin-top: 6px; }}
+.fg-side-note {{ color: rgba(139,154,180,.8); font-size: .74rem; line-height: 1.45; border-top: 1px solid rgba(148,180,230,.08); padding-top: 10px; margin-top: 6px; }}
 .fg-side-note a {{ color: {ACCENT}; text-decoration: none; }}
 .fg-showing {{ background: rgba(56,189,248,.07); border: 1px solid #22355c; border-radius: 8px; padding: 7px 12px; color: #c3cee0; font-size: .85rem; margin: -4px 0 14px; }}
 .fg-showing b {{ color: {TEXT}; }}

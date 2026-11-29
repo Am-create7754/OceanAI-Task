@@ -42,30 +42,4 @@ st.sidebar.markdown(
     '<a href="https://github.com/Am-create7754/OceanAI-Task" target="_blank">Source code on GitHub &rarr;</a></div>',
     unsafe_allow_html=True,
 )
-# Floating menu behaviour: close the sidebar after a page is picked, or when clicking outside it.
-# (Installed once on the parent page; the tiny component iframe itself is hidden by CSS.)
-import streamlit.components.v1 as components  # noqa: E402
-
-components.html(
-    """<script>
-const doc = window.parent.document;
-if (!window.parent.__fgFloatingMenu) {
-  window.parent.__fgFloatingMenu = true;
-  const close = () => {
-    const sb = doc.querySelector('section[data-testid="stSidebar"]');
-    const btn = doc.querySelector('[data-testid="stSidebarCollapseButton"] button');
-    if (sb && btn && sb.getBoundingClientRect().left >= 0 && sb.getBoundingClientRect().width > 50) btn.click();
-  };
-  doc.addEventListener('click', (e) => {
-    const sb = doc.querySelector('section[data-testid="stSidebar"]');
-    if (!sb) return;
-    const inNav = e.target.closest('[data-testid="stSidebarNav"] a');
-    const outside = !sb.contains(e.target) && !e.target.closest('[data-testid="stExpandSidebarButton"], [data-baseweb="popover"], [role="listbox"], [role="option"]');
-    if (inNav) setTimeout(close, 200);
-    else if (outside) close();
-  }, true);
-}
-</script>""",
-    height=0,
-)
 nav.run()
