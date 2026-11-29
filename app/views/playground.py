@@ -91,7 +91,7 @@ for m in st.session_state[key]:
         if m["role"] == "assistant":
             render_details(m["resp"])
 
-if prompt := (st.chat_input("Ask the agent anything about its documents...") or st.session_state.pop("pending_q", None)):
+if prompt := (st.chat_input("Ask the agent anything about its documents...") or st.session_state.get("pending_q")):
     with st.chat_message("user"):
         st.markdown(prompt)
     history = [{"role": m["role"], "content": m["content"]} for m in st.session_state[key]]
@@ -102,6 +102,7 @@ if prompt := (st.chat_input("Ask the agent anything about its documents...") or 
         st.markdown(resp["answer"])
         render_details(resp)
     st.session_state[key] += [{"role": "user", "content": prompt}, {"role": "assistant", "content": resp["answer"], "resp": resp}]
+    st.session_state.pop("pending_q", None)  # cleared only after the answer is stored, so an interrupted run retries
     sid = st.session_state[f"sess_{aid}"]
     data.db().add_message(aid, sid, "user", prompt)
     data.db().add_message(aid, sid, "assistant", resp["answer"], {k: resp[k] for k in ("status", "citations", "tool_calls", "gate")})
