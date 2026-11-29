@@ -21,28 +21,35 @@ if not summary:
 
 iters = summary["iterations"]
 init = summary["initial_score"]
-theme.kpi_row([
-    ("Initial score", theme.pct(init), "before optimization"),
-    ("Best score", theme.pct(summary["best_score"]), f"version {summary['best_version']}"),
-    ("Iterations", f"{len(iters)}/3", f"{sum(i['accepted'] for i in iters)} accepted"),
-    ("Regressions disclosed", str(sum(len(i['regressions']) for i in iters)), "cases that passed before and failed after"),
-])
-st.write("")
-xs, ys, colors, texts = ["Initial"], [init], [theme.SERIES[0]], ["start"]
-for i in iters:
-    if i.get("new_score") is None:
-        continue
-    xs.append(f"Iter {i['iteration']}")
-    ys.append(i["new_score"])
-    texts.append("accepted" if i["accepted"] else "reverted")
-fig = go.Figure()
-fig.add_scatter(x=xs, y=ys, mode="lines+markers+text", line=dict(color=theme.SERIES[0], width=2),
-                marker=dict(size=10, color=[theme.STATUS["good"] if t == "accepted" else theme.STATUS["bad"] if t == "reverted" else theme.SERIES[0] for t in texts],
-                            line=dict(color=theme.SURFACE, width=2)),
-                text=texts, textposition="top center", textfont=dict(color=theme.MUTED, size=11), hovertemplate="%{x}: %{y:.1%} (%{text})<extra></extra>", name="Overall score")
-fig.update_yaxes(tickformat=".0%", range=[0, 1.05])
-fig.update_layout(title="Overall score per evaluation round (reverted rounds do not replace the best version)")
-st.plotly_chart(theme.style_fig(fig, 300, legend=False), use_container_width=True)
+accepted_n = sum(i["accepted"] for i in iters)
+regress_n = sum(len(i["regressions"]) for i in iters)
+gain = summary["best_score"] - init
+with st.container(key="focus_opt"):
+    theme.focus_head("Did self-improvement help?",
+                     "After the first test, ForgeAI diagnoses why answers failed, makes one or two small targeted fixes, and re-runs every test. "
+                     "A fix is kept only if the score really goes up - otherwise the better version is kept and the attempt is reported.")
+    o1, o2, o3 = st.columns(3, gap="large")
+    o1.markdown(theme.big_stat("Score", f"{init * 100:.1f}% → {summary['best_score'] * 100:.1f}%",
+                               (f"+{gain * 100:.1f} pts kept" if gain > 0.0005 else "first version kept - no fix beat it")), unsafe_allow_html=True)
+    o2.markdown(theme.big_stat("Fix attempts", f"{len(iters)} of max 3", f"{accepted_n} accepted &middot; {len(iters) - accepted_n} rejected"),
+                unsafe_allow_html=True)
+    o3.markdown(theme.big_stat("New failures caused", str(regress_n), "cases that passed before and failed after (always disclosed)"),
+                unsafe_allow_html=True)
+    xs, ys, colors, texts = ["Initial"], [init], [theme.SERIES[0]], ["start"]
+    for i in iters:
+        if i.get("new_score") is None:
+            continue
+        xs.append(f"Iter {i['iteration']}")
+        ys.append(i["new_score"])
+        texts.append("accepted" if i["accepted"] else "reverted")
+    fig = go.Figure()
+    fig.add_scatter(x=xs, y=ys, mode="lines+markers+text", line=dict(color=theme.SERIES[0], width=2),
+                    marker=dict(size=10, color=[theme.STATUS["good"] if t == "accepted" else theme.STATUS["bad"] if t == "reverted" else theme.SERIES[0] for t in texts],
+                                line=dict(color=theme.SURFACE, width=2)),
+                    text=texts, textposition="top center", textfont=dict(color=theme.MUTED, size=11), hovertemplate="%{x}: %{y:.1%} (%{text})<extra></extra>", name="Overall score")
+    fig.update_yaxes(tickformat=".0%", range=[0, 1.05])
+    fig.update_layout(title="Overall score per evaluation round (reverted rounds do not replace the best version)")
+    st.plotly_chart(theme.style_fig(fig, 300, legend=False), use_container_width=True)
 
 if diag:
     with st.expander("Initial failure diagnosis"):

@@ -14,6 +14,25 @@ if run is None:
     st.stop()
 root = data.run_dir(run)
 report = data.read_text(run, "reports/final_report.md")
+
+# Focal point: the verdict, in plain words, before the full report.
+if report and run.get("overall_score") is not None:
+    import html
+    import re
+
+    still_fails = re.findall(r"^### ([a-z_]+) - (\d+) case", report, re.M)
+    with st.container(key="focus_report"):
+        theme.focus_head("The verdict", "ForgeAI's honest summary of this agent. It never claims 100% - it tells you what still fails and why.")
+        v1, v2, v3 = st.columns([1.3, 1, 1.4], gap="large")
+        v1.markdown(theme.big_stat("Quality rating", (run.get("verdict") or "-").title(), "from fixed, published thresholds"), unsafe_allow_html=True)
+        v2.markdown(theme.big_stat("Final score", theme.pct(run["overall_score"]),
+                                   f"{theme.pct(run.get('pass_rate'))} of test questions fully passed"), unsafe_allow_html=True)
+        fails = ", ".join(f"{n} &times; {html.escape(c.replace('_', ' '))}" for c, n in still_fails) or "nothing"
+        v3.markdown(theme.big_stat("Still failing", str(sum(int(n) for _, n in still_fails)), f"{fails} - explained in the report below"),
+                    unsafe_allow_html=True)
+        st.download_button("Download the full report", report, file_name=f"{run['run_id']}_final_report.md", icon=":material/download:")
+    st.write("")
+
 tab1, tab2 = st.tabs(["Final report", "All artifacts"])
 with tab1:
     if report:

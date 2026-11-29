@@ -48,13 +48,38 @@ def live() -> None:
     r = data.db().get_run(run["run_id"])
     stages = data.db().stages(run["run_id"])
     usage = json.loads(r["usage_json"]) if r.get("usage_json") else {}
-    done = sum(s["status"] == "completed" for s in stages)
-    theme.kpi_row([
-        ("Status", r["status"].split(":")[-1].replace("_", " "), r["run_id"]),
-        ("Stages complete", f"{done}/{len(stages)}", ""),
-        ("LLM calls", str(usage.get("calls", 0)), f"{usage.get('tokens_in', 0):,} in / {usage.get('tokens_out', 0):,} out tokens"),
-        ("Final score", theme.pct(r["overall_score"]), r["verdict"] or "pending"),
-    ])
+    done = sum(s["status"] in ("completed", "skipped") for s in stages)
+    current = next((s for s in stages if s["status"] == "running"), None)
+    status = r["status"]
+    with st.container(key="focus_progress"):
+        a, b = st.columns([3, 2], gap="large")
+        with a:
+            if status == "completed":
+                headline, note = "Your agent is ready", f"{r['agent_name'] or 'Agent'} finished all {len(stages)} steps."
+            elif status == "failed":
+                headline, note = "The build stopped", "See the error below and the log on the right."
+            elif status == "awaiting_input":
+                headline, note = "Waiting for your answers", "Answer the questions below to continue."
+            else:
+                label = STAGE_LABELS.get(current["stage"], current["stage"]) if current else "Starting"
+                headline, note = f"Now: {label}", html.escape((current or {}).get("summary") or "working...")
+            st.markdown(theme.big_stat("Build progress", headline, note), unsafe_allow_html=True)
+            st.markdown(f'<div class="fg-progress"><span style="width:{done / max(1, len(stages)) * 100:.0f}%"></span></div>'
+                        f'<div class="fg-big-note">{done} of {len(stages)} steps done &middot; {usage.get("calls", 0)} model calls</div>',
+                        unsafe_allow_html=True)
+        with b:
+            if r["overall_score"] is not None:
+                st.markdown(theme.big_stat("Final score", theme.pct(r["overall_score"]), html.escape(r["verdict"] or "")), unsafe_allow_html=True)
+            else:
+                st.markdown(theme.big_stat("Final score", "-", "appears when the report is written"), unsafe_allow_html=True)
+            if status == "completed":
+                c1, c2 = st.columns(2)
+                if c1.button("Chat with it", type="primary", use_container_width=True, key="mon_chat"):
+                    st.session_state["active_run"] = run["run_id"]
+                    st.switch_page("views/playground.py")
+                if c2.button("Read report", use_container_width=True, key="mon_report"):
+                    st.session_state["active_run"] = run["run_id"]
+                    st.switch_page("views/artifacts.py")
     if r.get("error"):
         st.error(r["error"])
     st.write("")
@@ -81,17 +106,16 @@ def live() -> None:
                 st.json(usage["by_purpose"])
 
 
-live()
-
 # ---------------------------------------------------------------- interactive checkpoint
 r = data.db().get_run(run["run_id"])
 if r["status"] == "awaiting_input":
-    st.divider()
-    st.subheader("Clarifying questions and requirements approval")
-    st.caption("Answer what you can (blank keeps the stated default assumption). You may edit the drafted requirements before the agent is generated.")
     qs = data.read_json(run, "intake/clarifying_questions.json") or []
     draft = data.read_json(run, "requirements/requirements_draft.json") or {}
-    with st.form("answers"):
+    focus_box = st.container(key="focus_answers")
+    focus_box.markdown('<div class="fg-focus-title">ForgeAI has a few questions before it builds</div>'
+                       '<div class="fg-focus-sub">Answer what you can - a blank answer keeps the default shown in the (?) help. '
+                       'You can also edit the drafted requirements, then press Approve.</div>', unsafe_allow_html=True)
+    with focus_box.form("answers", border=False):
         answers = {}
         for q in qs:
             answers[q["id"]] = st.text_input(q["question"], help=f"Why: {q.get('why', '')}. Default: {q.get('default_assumption', '')}")
@@ -118,3 +142,6 @@ if r["status"] == "awaiting_input":
                           "--cases", str(cfg.get("eval_cases", 24))], cwd=str(ROOT_DIR), stdout=log, stderr=subprocess.STDOUT, creationflags=flags)
         st.success("Requirements approved - generation continues in the background.")
         st.rerun()
+
+st.write("")
+live()

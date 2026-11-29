@@ -79,7 +79,7 @@ a[data-testid="stPageLink-NavLink"]:hover {{ border-color: {ACCENT}; background:
 .fg-chip b {{ color: {ACCENT}; font-weight: 600; }}
 
 /* step cards */
-.fg-step {{ background: {PANEL}; border: 1px solid {BORDER}; border-radius: 12px; padding: 16px 18px; min-height: 150px; }}
+.fg-step {{ background: {PANEL}; border: 1px solid {BORDER}; border-radius: 12px; padding: 16px 18px; height: 215px; overflow: hidden; box-sizing: border-box; }}
 .fg-step .num {{ width: 28px; height: 28px; border-radius: 50%; background: rgba(56,189,248,.15); color: {ACCENT};
                  display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: .85rem; margin-right: 8px; }}
 .fg-step .t {{ font-weight: 650; color: {TEXT}; font-size: 1rem; }}
@@ -87,16 +87,18 @@ a[data-testid="stPageLink-NavLink"]:hover {{ border-color: {ACCENT}; background:
 .fg-step p {{ color: #aab6cc; font-size: .88rem; margin: 10px 0 0; line-height: 1.5; }}
 
 /* agent cards */
-.fg-agent {{ background: {PANEL}; border: 1px solid {BORDER}; border-radius: 14px; padding: 18px 18px 14px; min-height: 255px; }}
+.fg-agent {{ background: {PANEL}; border: 1px solid {BORDER}; border-radius: 14px; padding: 18px 18px 16px; height: 300px; box-sizing: border-box;
+             display: flex; flex-direction: column; overflow: hidden; margin-bottom: 10px; }}
 .fg-agent .top {{ display: flex; justify-content: space-between; align-items: start; gap: 8px; }}
 .fg-agent .name {{ font-size: 1.12rem; font-weight: 700; color: {TEXT}; }}
 .fg-agent .kind {{ color: {MUTED}; font-size: .8rem; margin-top: 2px; }}
 .fg-agent .score {{ font-size: 2rem; font-weight: 700; color: {TEXT}; line-height: 1; margin-top: 14px; font-variant-numeric: tabular-nums; }}
 .fg-agent .delta {{ color: {MUTED}; font-size: .8rem; margin-left: 6px; }}
 .fg-agent .brief {{ color: #aab6cc; font-size: .84rem; margin-top: 10px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }}
-.fg-agent .tags {{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }}
+.fg-agent .tags {{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: auto; padding-top: 10px; max-height: 64px; overflow: hidden; }}
 .fg-tag {{ background: #0f1830; border: 1px solid {BORDER}; color: #c3cee0; border-radius: 6px; padding: 2px 8px; font-size: .74rem; }}
 .fg-bar {{ height: 6px; background: #1a2540; border-radius: 4px; margin-top: 8px; overflow: hidden; }}
+@media (max-width: 1100px) {{ .fg-agent, .fg-step {{ height: auto; min-height: 0; }} }}
 .fg-bar > span {{ display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #3987e5); border-radius: 4px; }}
 
 /* pipeline (numbered) */
@@ -105,6 +107,18 @@ a[data-testid="stPageLink-NavLink"]:hover {{ border-color: {ACCENT}; background:
 .fg-flow .n {{ color: {ACCENT}; font-size: .72rem; font-weight: 700; letter-spacing: .08em; }}
 .fg-flow .l {{ color: {TEXT}; font-size: .86rem; font-weight: 600; margin-top: 2px; }}
 .fg-flow .d {{ color: {MUTED}; font-size: .75rem; margin-top: 2px; line-height: 1.35; }}
+
+/* focus panel: the one most important thing on a page (wrap with st.container(key="focus_<name>")) */
+[class*="st-key-focus"] {{ background: linear-gradient(135deg, rgba(56,189,248,.10), rgba(17,26,46,.92) 55%);
+    border: 1px solid rgba(56,189,248,.40); border-radius: 16px; padding: 20px 22px 16px;
+    box-shadow: 0 0 0 4px rgba(56,189,248,.06), 0 12px 40px rgba(0,0,0,.35); }}
+.fg-focus-title {{ font-size: 1.2rem; font-weight: 700; color: {TEXT}; margin: 0 0 2px; }}
+.fg-focus-sub {{ color: #aab6cc; font-size: .88rem; margin: 0 0 12px; }}
+.fg-big-num {{ font-size: 2.6rem; font-weight: 750; color: {TEXT}; line-height: 1.05; font-variant-numeric: tabular-nums; }}
+.fg-big-label {{ color: {MUTED}; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; font-weight: 600; }}
+.fg-big-note {{ color: #aab6cc; font-size: .86rem; margin-top: 4px; }}
+.fg-progress {{ height: 8px; background: #1a2540; border-radius: 6px; overflow: hidden; margin: 10px 0 4px; }}
+.fg-progress > span {{ display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #3987e5); border-radius: 6px; transition: width .4s ease; }}
 
 /* glass sidebar: a slim, see-through panel that blends into the page instead of a solid block.
    It still pushes the page when open (Streamlit default) and gives the full width back when closed. */
@@ -184,6 +198,17 @@ def pill(status: str, label: Optional[str] = None) -> str:
     c = STATUS[tone]
     return (f'<span class="fg-pill" style="color:{c};border-color:{c}55;background:{c}14">'
             f'<span class="dot" style="background:{c}"></span>{html.escape(label or default)}</span>')
+
+
+def focus_head(title: str, sub: str = "") -> None:
+    """Title + one-line explanation at the top of a focus panel."""
+    st.markdown(f'<div class="fg-focus-title">{html.escape(title)}</div>' + (f'<div class="fg-focus-sub">{sub}</div>' if sub else ""),
+                unsafe_allow_html=True)
+
+
+def big_stat(label: str, value: str, note: str = "") -> str:
+    return (f'<div class="fg-big-label">{html.escape(label)}</div><div class="fg-big-num">{html.escape(value)}</div>'
+            + (f'<div class="fg-big-note">{note}</div>' if note else ""))
 
 
 def empty(msg: str) -> None:

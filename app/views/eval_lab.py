@@ -40,12 +40,22 @@ results = by_iter[it]
 card = scorecard(results, it)
 base = scorecard(by_iter[iters[0]], iters[0])
 
-theme.kpi_row([
-    ("Overall score", theme.pct(card.overall), f"{(card.overall - base.overall) * 100:+.1f} pts vs initial" if it != iters[0] else "weighted composite"),
-    ("Passed", f"{card.passed}/{card.total}", f"{card.partial} partial · {card.failed} failed"),
-    ("Refusals", f"{card.refused_correctly} correct", f"{card.missed_refusals} missed · {card.refused_incorrectly} wrongly refused"),
-    ("Citation quality", theme.pct(card.metrics.get("citation")), "valid markers mapped to real chunks"),
-])
+types = sorted({r.case_type.replace("_", " ") for r in results})
+with st.container(key="focus_eval"):
+    theme.focus_head("How well did the agent do on its own exam?",
+                     f"ForgeAI wrote {card.total} test questions from the documents ({', '.join(types)}), "
+                     "had the agent answer them, and graded every answer against the source text.")
+    e1, e2, e3, e4 = st.columns(4, gap="large")
+    e1.markdown(theme.big_stat("Overall score", theme.pct(card.overall),
+                               f"{(card.overall - base.overall) * 100:+.1f} pts vs first test" if it != iters[0] else "weighted across 6 checks"),
+                unsafe_allow_html=True)
+    e2.markdown(theme.big_stat("Questions passed", f"{card.passed}/{card.total}", f"{card.partial} partial &middot; {card.failed} failed"),
+                unsafe_allow_html=True)
+    e3.markdown(theme.big_stat("Refused correctly", f"{card.refused_correctly}", f"{card.missed_refusals} missed &middot; {card.refused_incorrectly} refused wrongly"),
+                unsafe_allow_html=True)
+    e4.markdown(theme.big_stat("Real citations", theme.pct(card.metrics.get("citation")), "sources mapped to the passages it read"),
+                unsafe_allow_html=True)
+    st.caption("Click any question in the table below to see the expected answer, the agent's answer, the evidence, and the judge's reasoning.")
 st.write("")
 c1, c2 = st.columns([3, 2], gap="large")
 with c1:

@@ -17,8 +17,30 @@ if not req:
     theme.empty("Requirements have not been produced for this run yet.")
     st.stop()
 
-st.markdown(f'<div class="fg-quote">{html.escape(data.read_text(run, "input/brief.md") or "")}</div>', unsafe_allow_html=True)
+st.markdown(f'<div class="fg-quote"><b>The brief:</b> {html.escape(data.read_text(run, "input/brief.md") or "")}</div>', unsafe_allow_html=True)
 st.write("")
+
+# Focal point: what the documents can and cannot support (the groundability guard's verdict).
+mx = data.read_json(run, "groundability/matrix.json")
+if mx:
+    rows = mx["rows"]
+    sup = [r for r in rows if r["status"] == "supported"]
+    part = [r for r in rows if r["status"] in ("partially_supported", "requires_clarification")]
+    uns = [r for r in rows if r["status"] == "unsupported"]
+    with st.container(key="focus_ground"):
+        theme.focus_head("Can the documents really support this agent?",
+                         "Before building anything, ForgeAI checked every requested topic against the documents. "
+                         "Anything the documents can't support becomes a topic the agent must refuse - so it can't make things up.")
+        g1, g2, g3 = st.columns(3, gap="large")
+        g1.markdown(theme.big_stat("Supported", str(len(sup)), "backed by quotes found in the documents"), unsafe_allow_html=True)
+        g2.markdown(theme.big_stat("Partly supported", str(len(part)), "answered with a note on what's missing"), unsafe_allow_html=True)
+        g3.markdown(theme.big_stat("Not supported", str(len(uns)), "the agent will refuse these"), unsafe_allow_html=True)
+        if uns:
+            st.markdown("**Flagged as not supported:** " + " ".join(
+                f'<span class="fg-pill" style="color:{theme.STATUS["bad"]};border-color:{theme.STATUS["bad"]}55;background:{theme.STATUS["bad"]}14">'
+                f'{html.escape(r["requirement"])}</span>' for r in uns), unsafe_allow_html=True)
+        st.caption("Full evidence for every topic is in the 'Groundability matrix' tab below.")
+    st.write("")
 theme.kpi_row([
     ("Agent", req.get("agent_name", "-"), "approved by human" if req.get("approved_by_human") else "autonomous / not reviewed"),
     ("Must-answer topics", str(len(req.get("must_answer_topics", []))), ""),

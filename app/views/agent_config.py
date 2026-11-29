@@ -18,12 +18,27 @@ if not a:
     theme.empty("No agent definition yet for this run.")
     st.stop()
 
-theme.kpi_row([
-    ("Agent", a["name"], f"{a['agent_id']} · v{a['version']}"),
-    ("Model", a["generation"]["model"], f"{a['generation']['provider']} · temp {a['generation']['temperature']}"),
-    ("Tools attached", str(len(a["tools"])), ", ".join(t["name"] for t in a["tools"]) or "none"),
-    ("Knowledge", f"{len(a['knowledge_sources'])} docs", f"{sum(k['chunks'] for k in a['knowledge_sources'])} chunks"),
-])
+import html  # noqa: E402
+
+with st.container(key="focus_agent"):
+    theme.focus_head(f"{a['name']}", html.escape(a["description"]))
+    f1, f2, f3 = st.columns(3, gap="large")
+    f1.markdown(theme.big_stat("Knows", f"{len(a['knowledge_sources'])} documents",
+                               html.escape(", ".join(k["filename"] for k in a["knowledge_sources"]))), unsafe_allow_html=True)
+    f2.markdown(theme.big_stat("Answers about", f"{len(a['supported_topics']) + len(a['partially_supported_topics'])} topics",
+                               f"and refuses {len(a['refusal_topics'])} kinds of question"), unsafe_allow_html=True)
+    f3.markdown(theme.big_stat("Model", a["generation"]["model"].split("/")[-1],
+                               f"top-{a['retrieval']['top_k']} passages per question &middot; refusal gate {a['retrieval']['similarity_threshold']:.2f}"),
+                unsafe_allow_html=True)
+    st.markdown("**Tools - ForgeAI attaches only what this brief needs:**")
+    chips = []
+    for d in a["tool_decisions"]:
+        ok = d["selected"]
+        c = theme.STATUS["good"] if ok else theme.STATUS["idle"]
+        chips.append(f'<span class="fg-pill" title="{html.escape(d["rationale"])}" style="color:{c};border-color:{c}55;background:{c}14">'
+                     f'{"✓" if ok else "✗"} {d["name"]}</span>')
+    st.markdown(" ".join(chips), unsafe_allow_html=True)
+    st.caption("Hover a tool for the reason it was attached or rejected. Full details are in the 'Tools' tab below.")
 st.write("")
 tabs = st.tabs(["Overview", "System prompt", "Knowledge", "Retrieval", "Tools", "Safety", "Output contract", "Raw JSON"])
 with tabs[0]:

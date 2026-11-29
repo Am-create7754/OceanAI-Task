@@ -64,12 +64,27 @@ calc = [c["question"] for c in test_set if c["case_type"] == "calculation"]
 answerable = [c["question"] for c in test_set if c["case_type"] in ("answerable", "multi_doc")]
 refusable = [c["question"] for c in test_set if c["case_type"] == "out_of_scope"]
 picks = list(dict.fromkeys(calc[:1] + answerable[:3]))[:3] + refusable[:1] if answerable else []
+st.markdown(
+    """<style>
+[data-testid="stChatInput"] { border: 1px solid rgba(56,189,248,.55) !important; border-radius: 14px !important;
+    box-shadow: 0 0 0 4px rgba(56,189,248,.08), 0 8px 30px rgba(0,0,0,.35) !important; }
+[data-testid="stChatInput"] textarea { font-size: 1rem !important; }
+.st-key-focus_chat div.stButton > button { text-align: left; min-height: 64px; white-space: normal; line-height: 1.35;
+    background: rgba(15,24,48,.85); border: 1px solid #22355c; }
+.st-key-focus_chat div.stButton > button:hover { border-color: #38bdf8; }
+</style>""",
+    unsafe_allow_html=True,
+)
 if picks:
-    st.markdown("**Not sure what to ask? Click one** (the last one is something the documents don't cover - watch it refuse):")
-    qcols = st.columns(len(picks))
-    for n, (qc, q) in enumerate(zip(qcols, picks)):
-        if qc.button(q[:90] + ("..." if len(q) > 90 else ""), key=f"sugg_{aid}_{n}", use_container_width=True):
-            st.session_state["pending_q"] = q
+    with st.container(key="focus_chat"):
+        theme.focus_head("Try a question", "Click one to ask it, or type your own in the box at the bottom. "
+                         "The last one is something the documents don't cover - watch it refuse politely.")
+        qcols = st.columns(len(picks))
+        for n, (qc, q) in enumerate(zip(qcols, picks)):
+            label = ("🚫 " if n == len(picks) - 1 and refusable else "💬 ") + q[:95] + ("..." if len(q) > 95 else "")
+            if qc.button(label, key=f"sugg_{aid}_{n}", use_container_width=True):
+                st.session_state["pending_q"] = q
+    st.write("")
 
 key = f"chat_{aid}"
 st.session_state.setdefault(key, [])
