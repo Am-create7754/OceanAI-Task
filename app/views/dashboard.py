@@ -113,7 +113,7 @@ for col, n, title, t, body in (
      "Click <b>Read report</b>. You'll see the score, what still fails and why, and the limitations. "
      "A 90% that explains its 10% beats a fake 100%."),
     (s3, 3, "Build your own", "10-15 min",
-     "Open <b>Build an agent</b>, click <b>Use this sample</b> (no upload needed) and press <b>Build my agent</b>. "
+     "Open <b>Build an agent</b>, describe the assistant you want and upload its documents (no files handy? try a ready-made example at the bottom), then press <b>Build my agent</b>. "
      "Each step lights up on the Run Monitor as it finishes."),
 ):
     col.markdown(f'<div class="fg-step"><span class="num">{n}</span><span class="t">{title}</span><span class="time">{t}</span><p>{body}</p></div>',
