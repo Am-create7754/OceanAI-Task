@@ -25,12 +25,12 @@ CSS = f"""
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap');
 html, body, [class*="css"], .stMarkdown, .stText {{ font-family: 'Inter', system-ui, sans-serif; }}
 code, pre, .mono {{ font-family: 'JetBrains Mono', ui-monospace, monospace !important; }}
-.block-container {{ padding-top: 2.2rem; padding-bottom: 3rem; max-width: 1320px; }}
+.block-container {{ padding-top: 4.5rem; padding-bottom: 3rem; max-width: 1320px; }}
 [data-testid="stSidebar"] {{ background: #0a1020; border-right: 1px solid {BORDER}; }}
 [data-testid="stSidebar"] .stMarkdown p {{ color: {MUTED}; }}
 h1, h2, h3 {{ letter-spacing: -0.01em; }}
 h1 {{ font-weight: 700; font-size: 1.75rem !important; }}
-.fg-eyebrow {{ color: {ACCENT}; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .2rem; }}
+.fg-eyebrow {{ color: {ACCENT}; font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; margin-bottom: .2rem; margin-top: .25rem; line-height: 1.4; }}
 .fg-sub {{ color: {MUTED}; margin-top: -.4rem; margin-bottom: 1.2rem; font-size: .95rem; }}
 .fg-card {{ background: {PANEL}; border: 1px solid {BORDER}; border-radius: 10px; padding: 16px 18px; height: 100%; }}
 .fg-kpi-label {{ color: {MUTED}; font-size: .78rem; font-weight: 500; text-transform: uppercase; letter-spacing: .06em; }}
