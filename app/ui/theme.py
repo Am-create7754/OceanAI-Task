@@ -107,6 +107,14 @@ a[data-testid="stPageLink-NavLink"]:hover {{ border-color: {ACCENT}; background:
 .fg-flow .l {{ color: {TEXT}; font-size: .86rem; font-weight: 600; margin-top: 2px; }}
 .fg-flow .d {{ color: {MUTED}; font-size: .75rem; margin-top: 2px; line-height: 1.35; }}
 
+/* floating sidebar: overlays the page instead of pushing it, so the main area always uses the full width */
+section[data-testid="stSidebar"] {{ position: fixed !important; top: 0; left: 0; bottom: 0; height: 100vh !important; z-index: 999990;
+    box-shadow: 12px 0 40px rgba(0,0,0,.55); }}
+section[data-testid="stSidebar"][aria-expanded="false"] {{ box-shadow: none; }}
+[data-testid="stSidebarResizeHandle"] {{ display: none; }}
+[data-testid="stMain"] {{ margin-left: 0 !important; }}
+.stMain iframe[height="0"], div[data-testid="stIFrame"]:has(iframe[height="0"]) {{ position: absolute; width: 0; height: 0; border: 0; }}
+
 /* sidebar brand */
 .fg-brand {{ display: flex; align-items: center; gap: 10px; padding: 2px 0 10px; }}
 .fg-brand .logo {{ width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #38bdf8, #3987e5);
