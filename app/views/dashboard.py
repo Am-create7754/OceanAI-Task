@@ -37,7 +37,7 @@ with st.container(border=True):
             "files, then press **Build my agent** and watch every step on the Run Monitor."
         )
         st.page_link("views/create.py", label="Build an agent", icon=":material/add_circle:")
-    with st.expander("What is ForgeAI doing behind the scenes? (plain-English version)"):
+    with st.expander("What is ForgeAI doing behind the scenes?"):
         st.markdown(
             "1. **Reads your brief and documents** and writes down exactly what the assistant must answer and refuse.\n"
             "2. **Checks the documents can really support it.** If you ask for something the documents don't contain "
