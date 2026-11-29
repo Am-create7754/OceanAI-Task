@@ -21,7 +21,7 @@ settings = get_settings()
 samples = json.loads((ROOT_DIR / "demos" / "samples.json").read_text(encoding="utf-8"))
 
 # ---------------------------------------------------------------- one-click samples
-st.markdown("**No documents handy? Start from a sample** - it fills in the brief and uses documents that are already here, so you don't need to upload anything.")
+st.markdown("**Two ways to start:** upload your own documents below, or click **Use this sample** - it fills in the brief and uses example documents that are already on the server, so you don't need to upload anything.")
 cols = st.columns(len(samples))
 for col, smp in zip(cols, samples):
     with col:
@@ -41,12 +41,19 @@ with c1:
     brief = st.text_area("1. Agent brief - what should the assistant do?", height=150, key="brief_text",
                          placeholder="e.g. I need an assistant that answers HR policy questions for shore staff using our documents. It should cite the documents and refuse questions the policies don't cover.")
     sample_docs = st.session_state.get("sample_docs")
-    files = st.file_uploader("2. Knowledge documents", type=sorted({k.lstrip(".") for k in SUPPORTED}), accept_multiple_files=True,
+    files = st.file_uploader("2. Knowledge documents - upload files from your computer", type=sorted({k.lstrip(".") for k in SUPPORTED}),
+                             accept_multiple_files=True,
                              help="PDF, TXT, Markdown, CSV or DOCX. Empty, duplicate or unreadable files are skipped with a warning.")
     if files:
         st.caption(f"{len(files)} file(s) uploaded: " + ", ".join(f"{f.name} ({f.size / 1024:.0f} KB)" for f in files))
     elif sample_docs:
-        st.info(f"Using the sample documents from `{sample_docs}` (upload your own files to replace them).")
+        names = sorted(p.name for p in (ROOT_DIR / sample_docs).iterdir() if p.is_file())
+        st.success(
+            f"**The sample's {len(names)} documents are ready - nothing to upload.** They are already on the server: "
+            + ", ".join(names)
+            + ".  \nWant to try your own instead? Just upload your files above and they will be used instead of the sample.",
+            icon=":material/check_circle:",
+        )
         if st.button("Clear sample"):
             st.session_state.pop("sample_docs", None)
             st.session_state["brief_text"] = ""
