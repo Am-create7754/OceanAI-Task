@@ -11,7 +11,7 @@ from forgeai.agent.runtime import AgentRuntime
 from forgeai.config import ROOT_DIR, get_settings
 from ui import data, theme
 
-theme.header("Runtime", "Agent Playground", "The same generic runtime the evaluations use: retrieval, authorised tools, relevance gate, grounded answer, real citations.")
+theme.header("Chat", "Chat with an agent", "Pick an agent ForgeAI built and ask it anything about its documents. Every answer shows where it came from.")
 agents = data.db().list_agents()
 if not agents:
     theme.empty("No agents yet.")
@@ -19,7 +19,16 @@ if not agents:
 ids = [a["agent_id"] for a in agents]
 active = st.session_state.get("active_run")
 default = next((i for i, a in enumerate(agents) if a["run_id"] == active), next((i for i, a in enumerate(agents) if a["run_id"] == "run_demo_procurement"), 0))
-aid = st.sidebar.selectbox("Agent", ids, index=default, format_func=lambda i: next(f"{a['name']} ({i}, v{a['version']})" for a in agents if a["agent_id"] == i))
+
+
+def _label(i: str) -> str:
+    a = next(x for x in agents if x["agent_id"] == i)
+    score = f" - {a['score'] * 100:.0f}%" if a.get("score") is not None else ""
+    return f"{a['name']}{score}"
+
+
+aid = st.segmented_control("Agent", ids, default=ids[default], format_func=_label, key="agent_pick", label_visibility="collapsed") or ids[default]
+st.session_state["active_run"] = next(a["run_id"] for a in agents if a["agent_id"] == aid)
 meta = next(a for a in agents if a["agent_id"] == aid)
 path = Path(meta["definition_path"])
 path = path if path.is_absolute() else ROOT_DIR / path
@@ -37,10 +46,16 @@ except Exception as exc:
     st.stop()
 for w in rt.load_warnings:
     st.warning(w)
-st.caption(f"**{rt.agent.name}** · tools: {', '.join(rt.allowed_tools) or 'none'} · top-k {rt.agent.retrieval.top_k} · gate {rt.agent.retrieval.similarity_threshold:.3f} · model {rt.llm.model}")
+st.markdown(
+    f'<div class="fg-showing"><b>{html.escape(rt.agent.name)}</b> &middot; {html.escape(rt.agent.description[:160])}<br>'
+    f'<span style="color:{theme.MUTED}">Knows: {", ".join(k.filename for k in rt.agent.knowledge_sources)} &middot; '
+    f'tools: {", ".join(rt.allowed_tools) or "none"} &middot; model: {html.escape(rt.llm.model)}</span></div>',
+    unsafe_allow_html=True,
+)
 if rt.substitutions:
-    st.info("This agent was built with local models that are not available on this server, so it is running with the "
-            "server's models instead (its instructions, documents and tools are unchanged): " + "; ".join(rt.substitutions))
+    with st.expander("Note: this agent is running on the server's cloud models"):
+        st.caption("It was built with local models that aren't available on this server, so it runs with the server's models instead. "
+                   "Its instructions, documents and tools are unchanged. Details: " + "; ".join(rt.substitutions))
 
 # Suggested questions come from this agent's own generated test set (not hand-written): 3 it should answer, 1 it should refuse.
 run_row = data.db().get_run(meta["run_id"]) if meta.get("run_id") else None
@@ -59,8 +74,9 @@ if picks:
 key = f"chat_{aid}"
 st.session_state.setdefault(key, [])
 st.session_state.setdefault(f"sess_{aid}", uuid.uuid4().hex[:8])
-if st.sidebar.button("Clear conversation"):
+if st.session_state[key] and st.button("Clear conversation", icon=":material/delete_sweep:"):
     st.session_state[key] = []
+    st.rerun()
 
 
 def render_details(resp: dict) -> None:
@@ -68,7 +84,7 @@ def render_details(resp: dict) -> None:
         for c in resp["citations"]:
             st.markdown(f'<div class="fg-cite"><b>[{c["marker"]}]</b> {html.escape(c["source"])}{" p." + str(c["page"]) if c.get("page") else ""}'
                         f'{" - " + html.escape(c["section"]) if c.get("section") else ""}<br><span style="color:{theme.MUTED}">{html.escape(c["snippet"][:220])}</span></div>', unsafe_allow_html=True)
-    with st.expander("Debug: retrieval, tools, gate"):
+    with st.expander("How it answered: passages it read, tools it used, safety checks"):
         if resp.get("gate"):
             st.info(resp["gate"])
         if resp.get("invalid_citations"):
@@ -83,6 +99,8 @@ def render_details(resp: dict) -> None:
         st.caption(f"latency {resp.get('latency_s', 0):.1f}s")
 
 
+if not st.session_state[key]:
+    theme.empty("Ask a question below, or click one of the suggestions above. Answers take a few seconds.")
 for m in st.session_state[key]:
     with st.chat_message(m["role"]):
         if m["role"] == "assistant":

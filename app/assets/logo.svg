@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="220" height="44" viewBox="0 0 220 44">
+  <defs>
+    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#38bdf8"/>
+      <stop offset="1" stop-color="#3987e5"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="4" width="36" height="36" rx="9" fill="url(#g)"/>
+  <path d="M13 31V13h13M13 22h9" stroke="#06101f" stroke-width="3.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+  <circle cx="29" cy="29" r="3" fill="#06101f"/>
+  <text x="48" y="29" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="21" font-weight="700" fill="#e2e8f0">ForgeAI</text>
+  <text x="137" y="29" font-family="Inter, Segoe UI, Arial, sans-serif" font-size="12" font-weight="500" fill="#8b9ab4">agent factory</text>
+</svg>

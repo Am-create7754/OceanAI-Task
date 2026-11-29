@@ -56,6 +56,67 @@ div[data-testid="stMetric"] {{ background: {PANEL}; border: 1px solid {BORDER}; 
 div[data-testid="stExpander"] {{ border: 1px solid {BORDER}; border-radius: 8px; }}
 .stTabs [data-baseweb="tab-list"] {{ gap: 4px; }}
 .stTabs [data-baseweb="tab"] {{ padding: 6px 14px; }}
+
+/* ---- polish ---------------------------------------------------------------- */
+.stApp {{ background: radial-gradient(1200px 500px at 15% -10%, rgba(56,189,248,.10), transparent 60%),
+                     radial-gradient(900px 400px at 95% 0%, rgba(57,135,229,.08), transparent 60%), {SURFACE}; }}
+header[data-testid="stHeader"] {{ background: transparent; }}
+footer, [data-testid="stStatusWidget"] {{ visibility: hidden; }}
+.fg-card {{ transition: border-color .15s ease, transform .15s ease; }}
+.fg-card:hover {{ border-color: #2c3d63; }}
+div.stButton > button, a[data-testid="stPageLink-NavLink"] {{ border-radius: 8px; }}
+div.stButton > button[kind="primary"] {{ background: linear-gradient(90deg, #38bdf8, #3987e5); border: 0; color: #06101f; font-weight: 650; }}
+div.stButton > button[kind="primary"]:hover {{ filter: brightness(1.08); }}
+a[data-testid="stPageLink-NavLink"] {{ background: #0f1830; border: 1px solid {BORDER}; padding: 6px 12px; }}
+a[data-testid="stPageLink-NavLink"]:hover {{ border-color: {ACCENT}; background: #12203d; }}
+
+/* hero */
+.fg-hero {{ background: linear-gradient(135deg, rgba(56,189,248,.10), rgba(57,135,229,.04) 45%, rgba(17,26,46,.6));
+           border: 1px solid #22355c; border-radius: 16px; padding: 28px 30px 22px; margin-bottom: 14px; }}
+.fg-hero h1 {{ font-size: 2.15rem !important; margin: 4px 0 6px; line-height: 1.15; }}
+.fg-hero .lead {{ color: #c3cee0; font-size: 1.05rem; max-width: 860px; line-height: 1.55; }}
+.fg-chips {{ display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }}
+.fg-chip {{ background: rgba(15,24,48,.85); border: 1px solid {BORDER}; color: #c3cee0; border-radius: 999px; padding: 4px 12px; font-size: .8rem; }}
+.fg-chip b {{ color: {ACCENT}; font-weight: 600; }}
+
+/* step cards */
+.fg-step {{ background: {PANEL}; border: 1px solid {BORDER}; border-radius: 12px; padding: 16px 18px; min-height: 150px; }}
+.fg-step .num {{ width: 28px; height: 28px; border-radius: 50%; background: rgba(56,189,248,.15); color: {ACCENT};
+                 display: inline-flex; align-items: center; justify-content: center; font-weight: 700; font-size: .85rem; margin-right: 8px; }}
+.fg-step .t {{ font-weight: 650; color: {TEXT}; font-size: 1rem; }}
+.fg-step .time {{ color: {MUTED}; font-size: .78rem; margin-left: 6px; }}
+.fg-step p {{ color: #aab6cc; font-size: .88rem; margin: 10px 0 0; line-height: 1.5; }}
+
+/* agent cards */
+.fg-agent {{ background: {PANEL}; border: 1px solid {BORDER}; border-radius: 14px; padding: 18px 18px 14px; min-height: 255px; }}
+.fg-agent .top {{ display: flex; justify-content: space-between; align-items: start; gap: 8px; }}
+.fg-agent .name {{ font-size: 1.12rem; font-weight: 700; color: {TEXT}; }}
+.fg-agent .kind {{ color: {MUTED}; font-size: .8rem; margin-top: 2px; }}
+.fg-agent .score {{ font-size: 2rem; font-weight: 700; color: {TEXT}; line-height: 1; margin-top: 14px; font-variant-numeric: tabular-nums; }}
+.fg-agent .delta {{ color: {MUTED}; font-size: .8rem; margin-left: 6px; }}
+.fg-agent .brief {{ color: #aab6cc; font-size: .84rem; margin-top: 10px; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }}
+.fg-agent .tags {{ display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }}
+.fg-tag {{ background: #0f1830; border: 1px solid {BORDER}; color: #c3cee0; border-radius: 6px; padding: 2px 8px; font-size: .74rem; }}
+.fg-bar {{ height: 6px; background: #1a2540; border-radius: 4px; margin-top: 8px; overflow: hidden; }}
+.fg-bar > span {{ display: block; height: 100%; background: linear-gradient(90deg, #38bdf8, #3987e5); border-radius: 4px; }}
+
+/* pipeline (numbered) */
+.fg-flow {{ display: grid; grid-template-columns: repeat(auto-fit, minmax(120px, 1fr)); gap: 8px; margin: 6px 0 2px; }}
+.fg-flow .s {{ background: {PANEL}; border: 1px solid {BORDER}; border-radius: 10px; padding: 10px 10px 9px; }}
+.fg-flow .n {{ color: {ACCENT}; font-size: .72rem; font-weight: 700; letter-spacing: .08em; }}
+.fg-flow .l {{ color: {TEXT}; font-size: .86rem; font-weight: 600; margin-top: 2px; }}
+.fg-flow .d {{ color: {MUTED}; font-size: .75rem; margin-top: 2px; line-height: 1.35; }}
+
+/* sidebar brand */
+.fg-brand {{ display: flex; align-items: center; gap: 10px; padding: 2px 0 10px; }}
+.fg-brand .logo {{ width: 34px; height: 34px; border-radius: 9px; background: linear-gradient(135deg, #38bdf8, #3987e5);
+                  display: flex; align-items: center; justify-content: center; color: #06101f; font-weight: 800; font-size: 1rem; }}
+.fg-brand .nm {{ color: {TEXT}; font-weight: 700; font-size: 1.02rem; line-height: 1.1; }}
+.fg-brand .tg {{ color: {MUTED}; font-size: .74rem; }}
+.fg-side-note {{ color: {MUTED}; font-size: .76rem; line-height: 1.45; border-top: 1px solid {BORDER}; padding-top: 10px; margin-top: 6px; }}
+.fg-side-note a {{ color: {ACCENT}; text-decoration: none; }}
+.fg-showing {{ background: rgba(56,189,248,.07); border: 1px solid #22355c; border-radius: 8px; padding: 7px 12px; color: #c3cee0; font-size: .85rem; margin: -4px 0 14px; }}
+.fg-showing b {{ color: {TEXT}; }}
 </style>
 """
 

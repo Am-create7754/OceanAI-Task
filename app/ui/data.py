@@ -60,6 +60,10 @@ def select_run(key: str = "run_select") -> Optional[dict[str, Any]]:
     ids = [r["run_id"] for r in all_runs]
     current = st.session_state.get("active_run")
     idx = ids.index(current) if current in ids else 0
-    chosen = st.sidebar.selectbox("Factory run", ids, index=idx, format_func=lambda i: run_label(next(r for r in all_runs if r["run_id"] == i)), key=key)
+    chosen = st.sidebar.selectbox("Showing run", ids, index=idx, format_func=lambda i: run_label(next(r for r in all_runs if r["run_id"] == i)), key=key)
     st.session_state["active_run"] = chosen
-    return next(r for r in all_runs if r["run_id"] == chosen)
+    run = next(r for r in all_runs if r["run_id"] == chosen)
+    score = f" &middot; final score {run['overall_score'] * 100:.1f}%" if run.get("overall_score") is not None else ""
+    st.markdown(f'<div class="fg-showing">Showing: <b>{run.get("agent_name") or run["run_id"]}</b>{score} '
+                f'&middot; <span style="color:#8b9ab4">switch with "Showing run" in the left sidebar</span></div>', unsafe_allow_html=True)
+    return run
